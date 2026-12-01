@@ -45,6 +45,25 @@ export async function GET(request) {
           email: 1,
           referredBy: 1,
           investmentPlans: 1,
+          activePlanName: {
+            $let: {
+              vars: {
+                activePlans: {
+                  $filter: {
+                    input: { $ifNull: ['$investmentPlans', []] },
+                    as: 'p',
+                    cond: { $eq: ['$$p.status', 'active'] }
+                  }
+                }
+              },
+              in: {
+                $let: {
+                  vars: { lastActive: { $arrayElemAt: ['$$activePlans', -1] } },
+                  in: { $ifNull: ['$$lastActive.planName', 'Free'] }
+                }
+              }
+            }
+          },
           // Strip massive Base64 profile pictures at the database level!
           profilePicture: {
             $cond: {
@@ -77,6 +96,7 @@ export async function GET(request) {
           email: 1,
           profilePicture: 1,
           referredBy: 1,
+          activePlanName: 1,
           'plan._id': '$investmentPlans._id',
           'plan.planName': '$investmentPlans.planName',
           'plan.amount': '$investmentPlans.amount',
@@ -189,7 +209,7 @@ export async function GET(request) {
         sponsorId: formattedSponsorId,
         planId: plan._id ? String(plan._id) : (plan.id ? String(plan.id) : Math.random().toString()),
         planName: plan.planName || 'Plan',
-        userCurrentPlan: plan.planName || 'Plan',
+        userCurrentPlan: user.activePlanName || 'Free',
         amount: plan.amount || 0,
         status: displayStatus,
         startDate: formattedDate,
