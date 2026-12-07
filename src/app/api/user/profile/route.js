@@ -159,6 +159,15 @@ export async function GET(request) {
       console.warn('Failed to populate withdrawHistory in profile:', txErr);
     }
 
+    // Check if user has an unseen Top 10 Leader cycle-end popup
+    try {
+      const { getUnseenTop10Entry } = await import('@/lib/top10Helper');
+      userData.top10Popup = await getUnseenTop10Entry(user.phone);
+    } catch (top10Err) {
+      console.warn('Failed to check Top 10 popup state in profile:', top10Err);
+      userData.top10Popup = null;
+    }
+
     console.time("response");
     const res = NextResponse.json(userData, {
       headers: {

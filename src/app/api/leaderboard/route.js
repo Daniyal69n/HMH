@@ -13,7 +13,13 @@ export async function GET(request) {
   const force = searchParams.get('force') === 'true';
   const cacheBuster = searchParams.get('_t');
 
-  if (!force && !cacheBuster && cachedLeaderboard && (now - lastCacheTime < CACHE_DURATION)) {
+  if (
+    !force &&
+    !cacheBuster &&
+    cachedLeaderboard &&
+    (now - lastCacheTime < CACHE_DURATION) &&
+    (!cachedLeaderboard.cycleEndDate || now < new Date(cachedLeaderboard.cycleEndDate).getTime())
+  ) {
     return Response.json(cachedLeaderboard, {
       headers: {
         'Cache-Control': 'public, max-age=60',
@@ -247,19 +253,28 @@ export async function GET(request) {
       });
       cycleWinners = top3;
 
+      // Pick top 10 users for cycle-end recognition popup
+      const top10 = uniqueLeaders.slice(0, 10).map((u, index) => ({
+        phone: u.phone,
+        name: u.name,
+        rank: index + 1,
+        seen: false
+      }));
+
       // Reset cycle end date
       const newEndDate = new Date(Date.now() + FIFTEEN_DAYS_MS);
       const endedAt = new Date();
       claimDeadline = getPktClaimDeadline(endedAt);
       cycleEndedAt = endedAt;
 
-      // Save winners, claim deadline, cycle ended time, and new end date
+      // Save winners, top 10 recognition list, claim deadline, cycle ended time, and new end date
       await SystemSettings.findOneAndUpdate(
         { key: 'mystery_box_cycle' },
         {
           value: {
             cycleEndDate: newEndDate,
             winners: cycleWinners,
+            top10Winners: top10,
             cycleEndedAt,
             claimDeadline
           }

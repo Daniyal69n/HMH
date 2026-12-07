@@ -244,7 +244,25 @@ export default function Page() {
   const [trxIdError, setTrxIdError] = useState('')
   const [showRegistrationSuccessModal, setShowRegistrationSuccessModal] = useState(false)
   const [showApprovalNoticeModal, setShowApprovalNoticeModal] = useState(false)
+  const [showTop10ChampionModal, setShowTop10ChampionModal] = useState(false)
+  const [top10ChampionInfo, setTop10ChampionInfo] = useState(null)
   const [planSubmitting, setPlanSubmitting] = useState(false)
+
+  const handleCloseTop10Modal = () => {
+    setShowTop10ChampionModal(false)
+    if (profile?.phone && top10ChampionInfo?.cycleEndedAt) {
+      const seenKey = `hmh-top10-seen-${profile.phone}-${top10ChampionInfo.cycleEndedAt}`
+      localStorage.setItem(seenKey, 'true')
+      fetch('/api/user/top10-ack', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: profile.phone,
+          cycleEndedAt: top10ChampionInfo.cycleEndedAt
+        })
+      }).catch(() => {})
+    }
+  }
   const trxCheckTimerRef = useRef(null)
 
   const handleCheckTrxId = (val, immediate = false) => {
@@ -469,6 +487,22 @@ export default function Page() {
           setMysteryCycleEnd(data.cycleEndDate)
           setMysteryWinners(data.winners || [])
           setMysteryClaimDeadline(data.claimDeadline || null)
+
+          if (data.cycleEndedAt && profile?.phone) {
+            const endedAgeMs = Date.now() - new Date(data.cycleEndedAt).getTime()
+            const seenKey = `hmh-top10-seen-${profile.phone}-${data.cycleEndedAt}`
+            if (endedAgeMs >= 0 && endedAgeMs < 5 * 60 * 1000 && !localStorage.getItem(seenKey)) {
+              fetch(`/api/user/top10-ack?phone=${encodeURIComponent(profile.phone)}`)
+                .then(r => r.json())
+                .then(ackData => {
+                  if (ackData?.top10Popup?.cycleEndedAt && !localStorage.getItem(`hmh-top10-seen-${profile.phone}-${ackData.top10Popup.cycleEndedAt}`)) {
+                    setTop10ChampionInfo(ackData.top10Popup)
+                    setShowTop10ChampionModal(true)
+                  }
+                })
+                .catch(() => {})
+            }
+          }
         } else if (Array.isArray(data)) {
           setLeaders(data)
         }
@@ -806,6 +840,14 @@ export default function Page() {
             if (!localStorage.getItem(approvalKey)) {
               setShowApprovalNoticeModal(true)
               localStorage.setItem(approvalKey, 'true')
+            }
+          }
+
+          if (data.top10Popup && data.top10Popup.cycleEndedAt) {
+            const seenKey = `hmh-top10-seen-${data.phone}-${data.top10Popup.cycleEndedAt}`
+            if (!localStorage.getItem(seenKey)) {
+              setTop10ChampionInfo(data.top10Popup)
+              setShowTop10ChampionModal(true)
             }
           }
         }
@@ -4891,6 +4933,105 @@ export default function Page() {
               }}
             >
               Start Earning Now 🚀
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* TOP 10 LEADERBOARD CHAMPION RECOGNITION MODAL */}
+      {showTop10ChampionModal && (
+        <div style={{
+          position: 'fixed',
+          inset: 0,
+          backgroundColor: 'rgba(0, 0, 0, 0.85)',
+          backdropFilter: 'blur(8px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          zIndex: 100000,
+          padding: '20px'
+        }}>
+          <div style={{
+            background: 'linear-gradient(145deg, #1d1a14, #111520)',
+            border: '1px solid rgba(201, 160, 74, 0.5)',
+            borderRadius: '18px',
+            maxWidth: '460px',
+            width: '100%',
+            padding: '30px 24px 24px',
+            color: '#fff',
+            position: 'relative',
+            textAlign: 'center',
+            boxShadow: '0 24px 48px rgba(0, 0, 0, 0.7)'
+          }}>
+            <button
+              onClick={handleCloseTop10Modal}
+              aria-label="Close"
+              style={{
+                position: 'absolute',
+                top: '14px',
+                right: '14px',
+                background: 'rgba(255,255,255,0.08)',
+                border: '1px solid rgba(255,255,255,0.15)',
+                color: '#aaa',
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+                fontSize: '16px',
+                lineHeight: '1'
+              }}
+            >
+              ✕
+            </button>
+
+            <h2 style={{ fontSize: '20px', fontWeight: '800', color: '#f3cf7a', marginBottom: '16px', letterSpacing: '0.02em' }}>
+              👑 CONGRATULATIONS CHAMPION! 👑
+            </h2>
+
+            <p style={{ fontSize: '15px', color: '#f1f5f9', lineHeight: '1.6', marginBottom: '14px' }}>
+              You have proudly secured your place among the<br />
+              <strong style={{ color: '#f3cf7a' }}>HMHProo Top 10 Official Leaders! 🏆</strong>
+            </p>
+
+            <p style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: '1.6', marginBottom: '16px' }}>
+              Your dedication consistency and outstanding performance make you a valued part of our community.
+            </p>
+
+            <div style={{
+              background: 'rgba(201, 160, 74, 0.12)',
+              border: '1px solid rgba(201, 160, 74, 0.3)',
+              borderRadius: '10px',
+              padding: '12px 14px',
+              marginBottom: '16px',
+              color: '#f8e3a3',
+              fontWeight: '700',
+              fontSize: '14.5px'
+            }}>
+              Keep leading. Keep inspiring. Keep growing! ✨
+            </div>
+
+            <div style={{ fontSize: '13px', color: '#c9a04a', fontWeight: '600', marginBottom: '20px', letterSpacing: '0.03em' }}>
+              HMHProo | Official Leader Recognition 💎
+            </div>
+
+            <button
+              onClick={handleCloseTop10Modal}
+              style={{
+                width: '100%',
+                padding: '12px',
+                borderRadius: '10px',
+                border: 'none',
+                background: 'linear-gradient(135deg, #c9a04a, #e8c06a)',
+                color: '#181205',
+                fontWeight: 'bold',
+                fontSize: '15px',
+                cursor: 'pointer'
+              }}
+            >
+              Close
             </button>
           </div>
         </div>
