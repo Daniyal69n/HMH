@@ -6,7 +6,7 @@ export default function Loader() {
       left: 0,
       right: 0,
       bottom: 0,
-      backgroundColor: '#0f1115', // Dark background matching the theme
+      background: 'linear-gradient(180deg, rgba(244, 249, 255, 0.96) 0%, rgba(231, 240, 251, 0.96) 100%)',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'center',
@@ -25,8 +25,8 @@ export default function Loader() {
           left: 0,
           right: 0,
           bottom: 0,
-          border: '4px solid rgba(220, 163, 60, 0.2)', // Faded gold
-          borderTop: '4px solid #dca33c', // Bright gold
+          border: '4px solid rgba(37, 99, 235, 0.18)',
+          borderTop: '4px solid #2563eb',
           borderRadius: '50%',
           animation: 'spin 1s linear infinite'
         }}></div>
@@ -40,16 +40,17 @@ export default function Loader() {
             width: '60px',
             height: '60px',
             borderRadius: '50%',
-            objectFit: 'cover'
+            objectFit: 'cover',
+            border: '2px solid #d4a024'
           }}
         />
       </div>
       <h2 style={{
-        color: '#dca33c',
+        color: '#0f2342',
         fontFamily: 'var(--font-manrope), sans-serif',
         fontSize: '1.2rem',
-        fontWeight: '600',
-        letterSpacing: '1px',
+        fontWeight: '700',
+        letterSpacing: '0.5px',
         margin: 0
       }}>
         Loading HMHPro...

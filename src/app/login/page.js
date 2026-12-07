@@ -201,7 +201,7 @@ function LoginContent() {
                 </div>
 
                 {registered ? (
-                  <div style={{ marginBottom: '14px', padding: '12px 14px', borderRadius: '10px', background: 'rgba(62, 207, 142, 0.12)', border: '1px solid rgba(62, 207, 142, 0.35)', color: '#3ecf8e', fontSize: '13px' }}>
+                  <div style={{ marginBottom: '14px', padding: '12px 14px', borderRadius: '10px', background: '#dcfce7', border: '1px solid #86efac', color: '#15803d', fontSize: '13px', fontWeight: 600 }}>
                     🎉 Registration successful! Please sign in below.
                   </div>
                 ) : null}
@@ -271,7 +271,7 @@ function LoginContent() {
                 />
 
                 {successMsg && (
-                  <div style={{ marginTop: '14px', padding: '12px 14px', borderRadius: '10px', background: 'rgba(62, 207, 142, 0.12)', border: '1px solid rgba(62, 207, 142, 0.35)', color: '#3ecf8e', fontSize: '13px' }}>
+                  <div style={{ marginTop: '14px', padding: '12px 14px', borderRadius: '10px', background: '#dcfce7', border: '1px solid #86efac', color: '#15803d', fontSize: '13px', fontWeight: 600 }}>
                     🎉 {successMsg}
                   </div>
                 )}

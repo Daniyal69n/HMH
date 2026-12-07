@@ -84,8 +84,7 @@ export default function AdminLoginPage() {
       <style>{`
         .admin-login-page {
           min-height: 100vh;
-          background: #0b0d12;
-          background-image: radial-gradient(1200px 600px at 15% -10%, rgba(201, 160, 74, 0.06), transparent 60%);
+          background: radial-gradient(1100px 600px at 10% -5%, rgba(59, 130, 246, 0.14), transparent 55%), linear-gradient(180deg, #f4f9ff 0%, #e7f0fb 100%);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -106,32 +105,32 @@ export default function AdminLoginPage() {
           height: 72px;
           border-radius: 50%;
           margin: 0 auto 16px;
-          background: conic-gradient(from 200deg, #7a6535, #c9a04a, #e2b968, #7a6535);
+          background: conic-gradient(from 200deg, #eab308, #f7d560, #2563eb, #eab308);
           display: flex;
           align-items: center;
           justify-content: center;
           font-weight: 700;
           font-size: 24px;
-          color: #0b0d12;
-          box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+          color: #ffffff;
+          box-shadow: 0 8px 24px rgba(15, 38, 72, 0.14);
         }
         .admin-login-header h1 {
           font-size: 26px;
-          font-weight: 600;
-          color: #e2b968;
+          font-weight: 700;
+          color: #0f2342;
           margin: 0 0 6px;
         }
         .admin-login-header p {
           margin: 0;
-          color: #5c606c;
+          color: #4c6484;
           font-size: 14px;
         }
         .admin-login-card {
-          background: #12151d;
-          border: 1px solid #1d212b;
+          background: #ffffff;
+          border: 1px solid #cfe0f5;
           border-radius: 16px;
           padding: 32px 28px;
-          box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+          box-shadow: 0 10px 30px rgba(15, 38, 72, 0.08);
         }
         .admin-login-card form {
           display: flex;
@@ -141,8 +140,8 @@ export default function AdminLoginPage() {
         .admin-login-field label {
           display: block;
           font-size: 13px;
-          font-weight: 500;
-          color: #9598a3;
+          font-weight: 600;
+          color: #4c6484;
           margin-bottom: 8px;
         }
         .admin-login-input-wrap {
@@ -155,7 +154,7 @@ export default function AdminLoginPage() {
           transform: translateY(-50%);
           width: 18px;
           height: 18px;
-          color: #5c606c;
+          color: #7b92b0;
           pointer-events: none;
           flex: none;
         }
@@ -165,11 +164,11 @@ export default function AdminLoginPage() {
         }
         .admin-login-field input {
           width: 100%;
-          background: #171b25;
-          border: 1px solid #262b38;
+          background: #f1f6fd;
+          border: 1px solid #cfe0f5;
           border-radius: 10px;
           padding: 12px 14px 12px 42px;
-          color: #f2eee3;
+          color: #0f2342;
           font-size: 14px;
           font-family: inherit;
           transition: border-color 0.2s;
@@ -177,19 +176,19 @@ export default function AdminLoginPage() {
         }
         .admin-login-field input:focus {
           outline: none;
-          border-color: #7a6535;
+          border-color: #2563eb;
         }
         .admin-login-field input.error {
-          border-color: #c4574a;
+          border-color: #dc2626;
         }
         .admin-login-field .field-error {
           margin-top: 6px;
           font-size: 12.5px;
-          color: #c4574a;
+          color: #dc2626;
         }
         .admin-login-submit {
           width: 100%;
-          background: linear-gradient(135deg, #e2b968, #c9a04a);
+          background: linear-gradient(135deg, #f7d560, #e5a91a);
           color: #181205;
           border: none;
           border-radius: 12px;
@@ -206,7 +205,7 @@ export default function AdminLoginPage() {
           min-height: 48px;
         }
         .admin-login-submit:hover {
-          opacity: 0.9;
+          opacity: 0.92;
         }
         .admin-login-submit:disabled {
           opacity: 0.5;
@@ -230,7 +229,7 @@ export default function AdminLoginPage() {
         .admin-login-footer button {
           background: none;
           border: none;
-          color: #c9a04a;
+          color: #2563eb;
           font-weight: 600;
           font-size: 14px;
           cursor: pointer;
@@ -238,7 +237,7 @@ export default function AdminLoginPage() {
           padding: 4px 8px;
         }
         .admin-login-footer button:hover {
-          color: #e2b968;
+          color: #1d4ed8;
         }
         @media (max-width: 480px) {
           .admin-login-card {

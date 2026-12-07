@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0d12;
-  --foreground: #f2eee3;
-  --surface: #12151d;
-  --surface-2: #171b25;
-  --border: #262b38;
-  --border-soft: #1d212b;
-  --gold: #c9a04a;
-  --gold-bright: #e2b968;
-  --gold-dim: #7a6535;
-  --text-dim: #9598a3;
-  --text-faint: #5c606c;
-  --red: #c4574a;
-  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --background: #edf4fc;
+  --foreground: #0f2342;
+  --surface: #ffffff;
+  --surface-2: #f1f6fd;
+  --border: #cfe0f5;
+  --border-soft: #e3eefb;
+  --gold: #c98f16;
+  --gold-bright: #9e6b08;
+  --gold-dim: #e0b95b;
+  --text-dim: #4c6484;
+  --text-faint: #7b92b0;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --shadow: 0 8px 24px rgba(15, 38, 72, 0.08);
 }
 
 * {
@@ -30,8 +31,9 @@ body {
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(201, 160, 74, 0.06), transparent 60%),
-    var(--background);
+    radial-gradient(1100px 600px at 10% -5%, rgba(59, 130, 246, 0.14), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(212, 160, 36, 0.08), transparent 55%),
+    linear-gradient(180deg, #f4f9ff 0%, #e7f0fb 100%);
   color: var(--foreground);
   font-family: var(--font-manrope, Arial, Helvetica, sans-serif);
   -webkit-font-smoothing: antialiased;
@@ -39,7 +41,7 @@ body {
 }
 
 ::selection {
-  background: rgba(201, 160, 74, 0.28);
+  background: rgba(37, 99, 235, 0.18);
   color: var(--foreground);
 }
 

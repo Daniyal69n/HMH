@@ -564,9 +564,9 @@ export default function RegisterPage() {
                   width: '100%',
                   padding: '12px 14px',
                   borderRadius: '10px',
-                  background: 'var(--input-bg, #1a1a1a)',
-                  border: '1px solid var(--border, #333)',
-                  color: '#fff',
+                  background: 'var(--surface-2)',
+                  border: '1px solid var(--border)',
+                  color: 'var(--text)',
                   fontSize: '14.5px',
                   fontWeight: 600,
                   marginBottom: '14px',
@@ -575,7 +575,7 @@ export default function RegisterPage() {
                 }}
               >
                 {PLANS_LIST.map((p) => (
-                  <option key={p.name} value={p.name} style={{ background: '#1c1c1c', color: '#fff' }}>
+                  <option key={p.name} value={p.name} style={{ background: '#ffffff', color: '#0f2342' }}>
                     {p.name} Plan
                   </option>
                 ))}
@@ -583,8 +583,8 @@ export default function RegisterPage() {
 
               {/* Selected Plan Summary Banner */}
               <div style={{
-                background: 'rgba(201, 160, 74, 0.08)',
-                border: '1px solid rgba(201, 160, 74, 0.35)',
+                background: '#fef9e7',
+                border: '1px solid #e5be53',
                 borderRadius: '12px',
                 padding: '14px 16px',
                 marginBottom: '18px',
@@ -594,7 +594,7 @@ export default function RegisterPage() {
               }}>
                 <div>
                   <div style={{ fontSize: '13px', color: 'var(--text-dim)' }}>Selected Plan:</div>
-                  <div style={{ fontWeight: 700, fontSize: '16px', color: '#fff' }}>{selectedPlan.name} Plan</div>
+                  <div style={{ fontWeight: 700, fontSize: '16px', color: '#0f2342' }}>{selectedPlan.name} Plan</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontSize: '13px', color: 'var(--text-dim)' }}>Amount to Pay:</div>
@@ -653,18 +653,19 @@ export default function RegisterPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                   <div>
                     <span style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Account Title: </span>
-                    <span style={{ fontWeight: 700, fontSize: '13.5px', color: '#fff' }}>{currentMethodDetails.accountName}</span>
+                    <span style={{ fontWeight: 700, fontSize: '13.5px', color: 'var(--text)' }}>{currentMethodDetails.accountName}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => copyToClipboard(currentMethodDetails.accountName, 'title')}
                     style={{
-                      background: copiedField === 'title' ? '#4caf50' : 'rgba(255,255,255,0.08)',
-                      border: 'none',
+                      background: copiedField === 'title' ? '#16a34a' : '#dbeafe',
+                      border: '1px solid #93c5fd',
                       borderRadius: '6px',
                       padding: '4px 10px',
                       fontSize: '11.5px',
-                      color: '#fff',
+                      color: copiedField === 'title' ? '#fff' : '#1e40af',
+                      fontWeight: 600,
                       cursor: 'pointer'
                     }}
                   >
@@ -681,12 +682,13 @@ export default function RegisterPage() {
                     type="button"
                     onClick={() => copyToClipboard(currentMethodDetails.number, 'number')}
                     style={{
-                      background: copiedField === 'number' ? '#4caf50' : 'rgba(255,255,255,0.08)',
-                      border: 'none',
+                      background: copiedField === 'number' ? '#16a34a' : '#dbeafe',
+                      border: '1px solid #93c5fd',
                       borderRadius: '6px',
                       padding: '4px 10px',
                       fontSize: '11.5px',
-                      color: '#fff',
+                      color: copiedField === 'number' ? '#fff' : '#1e40af',
+                      fontWeight: 600,
                       cursor: 'pointer'
                     }}
                   >
@@ -789,8 +791,8 @@ export default function RegisterPage() {
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(15, 35, 66, 0.5)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -798,14 +800,15 @@ export default function RegisterPage() {
           padding: '20px'
         }}>
           <div style={{
-            background: '#151821',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#ffffff',
+            border: '1px solid #cfe0f5',
             borderRadius: '20px',
             padding: '28px 24px',
             maxWidth: '440px',
             width: '100%',
             position: 'relative',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+            color: '#0f2342',
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.16)'
           }}>
             <button
               onClick={() => setShowSuccessModal(false)}
@@ -813,9 +816,9 @@ export default function RegisterPage() {
                 position: 'absolute',
                 top: '16px',
                 right: '16px',
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: 'none',
-                color: '#fff',
+                background: '#f1f6fd',
+                border: '1px solid #cfe0f5',
+                color: '#0f2342',
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
@@ -834,45 +837,45 @@ export default function RegisterPage() {
               <div style={{
                 width: '56px',
                 height: '56px',
-                background: '#4caf50',
+                background: '#16a34a',
                 borderRadius: '12px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 12px auto',
-                boxShadow: '0 4px 12px rgba(76, 175, 80, 0.35)'
+                boxShadow: '0 4px 12px rgba(22, 163, 74, 0.25)'
               }}>
                 <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
               </div>
-              <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#fff', margin: 0 }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#0f2342', margin: 0 }}>
                 Registration Submitted Successfully!
               </h2>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px', color: '#d0d5e0', lineHeight: '1.5' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '12px 14px', borderRadius: '10px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13.5px', color: '#4c6484', lineHeight: '1.5' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#f1f6fd', padding: '12px 14px', borderRadius: '10px' }}>
                 <span style={{ fontSize: '16px' }}>👋</span>
                 <span>Thank you for joining <strong>HMHProo</strong>.</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '12px 14px', borderRadius: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#f1f6fd', padding: '12px 14px', borderRadius: '10px' }}>
                 <span style={{ fontSize: '16px' }}>🔍</span>
                 <span>Your registration and payment are currently under verification.</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '12px 14px', borderRadius: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#f1f6fd', padding: '12px 14px', borderRadius: '10px' }}>
                 <span style={{ fontSize: '16px' }}>📝</span>
                 <span>Our team will review your TRX ID and payment details.</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '12px 14px', borderRadius: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', background: '#f1f6fd', padding: '12px 14px', borderRadius: '10px' }}>
                 <span style={{ fontSize: '16px' }}>🔔</span>
                 <span>Please wait for approval. You will be notified as soon as your account is activated.</span>
               </div>
 
-              <div style={{ background: 'rgba(201, 160, 74, 0.08)', border: '1px solid rgba(201, 160, 74, 0.25)', padding: '12px 14px', borderRadius: '10px', color: 'var(--gold-bright)', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '10px', marginTop: '2px' }}>
+              <div style={{ background: '#fef9e7', border: '1px solid #e5be53', padding: '12px 14px', borderRadius: '10px', color: '#92400e', fontWeight: '600', display: 'flex', alignItems: 'center', gap: '10px', marginTop: '2px' }}>
                 <span style={{ fontSize: '16px' }}>⏱️</span>
                 <span>Estimated verification time: 5 minutes to 2 hours.</span>
               </div>
@@ -886,7 +889,7 @@ export default function RegisterPage() {
                 padding: '13px',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #c9a04a, #e8c06a)',
+                background: 'linear-gradient(135deg, #f7d560, #e5a91a)',
                 color: '#181205',
                 fontWeight: 'bold',
                 fontSize: '15px',
@@ -904,8 +907,8 @@ export default function RegisterPage() {
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.88)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(15, 35, 66, 0.5)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -913,26 +916,26 @@ export default function RegisterPage() {
           padding: '20px'
         }}>
           <div style={{
-            background: '#151821',
-            border: '1px solid rgba(244, 67, 54, 0.3)',
+            background: '#ffffff',
+            border: '1px solid #fca5a5',
             borderRadius: '20px',
             padding: '28px 24px',
             maxWidth: '440px',
             width: '100%',
             position: 'relative',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.7)',
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.16)',
             textAlign: 'center'
           }}>
             <div style={{
               width: '56px',
               height: '56px',
-              background: '#f44336',
+              background: '#dc2626',
               borderRadius: '12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 14px auto',
-              boxShadow: '0 4px 12px rgba(244, 67, 54, 0.35)'
+              boxShadow: '0 4px 12px rgba(220, 38, 38, 0.25)'
             }}>
               <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -940,11 +943,11 @@ export default function RegisterPage() {
               </svg>
             </div>
 
-            <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#ff6b6b', margin: '0 0 10px 0' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#dc2626', margin: '0 0 10px 0' }}>
               Registration Request Rejected
             </h2>
 
-            <p style={{ fontSize: '14px', color: '#d0d5e0', lineHeight: '1.6', marginBottom: '22px' }}>
+            <p style={{ fontSize: '14px', color: '#4c6484', lineHeight: '1.6', marginBottom: '22px' }}>
               Your registration and payment verification request was not approved by the admin. Please verify your payment details and register again.
             </p>
 
@@ -955,7 +958,7 @@ export default function RegisterPage() {
                 padding: '13px',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #c9a04a, #e8c06a)',
+                background: 'linear-gradient(135deg, #f7d560, #e5a91a)',
                 color: '#181205',
                 fontWeight: 'bold',
                 fontSize: '15px',

@@ -1,20 +1,20 @@
 .meridian {
-  --bg: #0b0d12;
-  --surface: #12151d;
-  --surface-2: #171b25;
-  --border: #262b38;
-  --border-soft: #1d212b;
-  --gold: #c9a04a;
-  --gold-bright: #e2b968;
-  --gold-dim: #7a6535;
-  --text: #f2eee3;
-  --text-dim: #9598a3;
-  --text-faint: #5c606c;
-  --green: #4fae82;
-  --red: #c4574a;
-  --blue: #5b7fd6;
+  --bg: #edf4fc;
+  --surface: #ffffff;
+  --surface-2: #f1f6fd;
+  --border: #cfe0f5;
+  --border-soft: #e3eefb;
+  --gold: #c98f16;
+  --gold-bright: #9e6b08;
+  --gold-dim: #e0b95b;
+  --text: #0f2342;
+  --text-dim: #4c6484;
+  --text-faint: #7b92b0;
+  --green: #16a34a;
+  --red: #dc2626;
+  --blue: #2563eb;
   --radius: 14px;
-  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --shadow: 0 8px 24px rgba(15, 38, 72, 0.08);
 }
 
 .meridian,
@@ -27,8 +27,9 @@
   padding: 0;
   min-height: 100vh;
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(201, 160, 74, 0.06), transparent 60%),
-    var(--bg);
+    radial-gradient(1100px 600px at 10% -5%, rgba(59, 130, 246, 0.14), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(212, 160, 36, 0.08), transparent 55%),
+    linear-gradient(180deg, #f4f9ff 0%, #e7f0fb 100%);
   color: var(--text);
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
   -webkit-font-smoothing: antialiased;
@@ -52,8 +53,9 @@
 
 .meridian .sidebar {
   width: 260px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.96);
   border-right: 1px solid var(--border-soft);
+  box-shadow: 4px 0 24px rgba(15, 38, 72, 0.05);
   position: fixed;
   top: 0;
   left: 0;
@@ -88,20 +90,20 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: conic-gradient(from 200deg, var(--gold-dim), var(--gold), var(--gold-bright), var(--gold-dim));
+  background: conic-gradient(from 200deg, #eab308, #f7d560, #2563eb, #eab308);
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 16px;
-  color: #0b0d12;
+  color: #ffffff;
   flex: none;
 }
 
 .meridian .brand-name {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 19px;
-  color: var(--gold-bright);
+  color: #0f2342;
   line-height: 1.1;
 }
 
@@ -160,9 +162,10 @@
 }
 
 .meridian .nav-item.active {
-  background: linear-gradient(90deg, rgba(201, 160, 74, 0.14), rgba(201, 160, 74, 0.03));
-  border-color: rgba(201, 160, 74, 0.25);
-  color: var(--gold-bright);
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.12), rgba(37, 99, 235, 0.04));
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #1d4ed8;
+  font-weight: 600;
 }
 
 .meridian .nav-divider {
@@ -174,7 +177,8 @@
 .meridian .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .55);
+  background: rgba(15, 35, 66, 0.35);
+  backdrop-filter: blur(2px);
   z-index: 90;
   display: none;
 }
@@ -195,22 +199,23 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 22px;
-  background: rgba(11, 13, 18, 0.85);
-  backdrop-filter: blur(10px);
+  padding: 14px 22px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-soft);
 }
 
 .meridian .hamburger {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe;
   width: 38px;
   height: 38px;
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text);
+  color: #1e3a8a;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
 }
 
 @media(min-width:960px) {
@@ -221,8 +226,8 @@
 
 .meridian .topbar-title {
   font-size: 18px;
-  font-weight: 600;
-  color: var(--gold-bright);
+  font-weight: 700;
+  color: #0f2342;
 }
 
 .meridian .bell-wrap {
@@ -234,13 +239,14 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #eff6ff, #dbeafe);
+  border: 1px solid #bfdbfe;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-dim);
+  color: #1e3a8a;
   position: relative;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
 }
 
 .meridian .bell .dot {
@@ -269,7 +275,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid var(--bg);
+  border: 1.5px solid #ffffff;
 }
 
 .meridian .bell-panel {
@@ -279,7 +285,7 @@
   width: 290px;
   max-height: 340px;
   overflow-y: auto;
-  background: var(--surface-2);
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: var(--shadow);
@@ -335,9 +341,10 @@
 
 .meridian .card {
   background: var(--surface);
-  border: 1px solid var(--border-soft);
+  border: 1px solid #d5e4f7;
   border-radius: var(--radius);
   padding: 20px;
+  box-shadow: 0 4px 16px rgba(15, 38, 72, 0.05);
 }
 
 /* ===== Dashboard ===== */
@@ -346,7 +353,12 @@
   gap: 18px;
   align-items: center;
   flex-wrap: nowrap;
-  background: linear-gradient(150deg, var(--surface), var(--surface-2));
+  background:
+    radial-gradient(280px 140px at 0% 0%, rgba(37, 99, 235, 0.14), transparent 65%),
+    radial-gradient(280px 140px at 100% 100%, rgba(37, 99, 235, 0.16), transparent 65%),
+    #ffffff;
+  border: 1px solid #cfe0f5;
+  box-shadow: 0 8px 24px rgba(15, 38, 72, 0.08);
   margin-bottom: 18px;
 }
 
@@ -355,20 +367,21 @@
   height: 66px;
   border-radius: 50%;
   flex: none;
-  background: var(--bg);
-  border: 2px solid var(--gold-dim);
+  background: #eff6ff;
+  border: 2px solid #d4a024;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
-  color: var(--gold);
+  font-weight: 700;
+  color: #0f2342;
 }
 
 .meridian .profile-meta .eyebrow {
   font-size: 11px;
   letter-spacing: .13em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #1e3a8a;
   font-weight: 700;
 }
 
@@ -399,14 +412,15 @@
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 600;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text-dim);
+  border: 1px solid #bfdbfe;
+  background: #e0edff;
+  color: #1e40af;
 }
 
 .meridian .badge.gold {
-  color: var(--gold-bright);
-  border-color: rgba(201, 160, 74, .3);
+  background: #e0edff;
+  color: #1e40af;
+  border-color: #93c5fd;
 }
 
 .meridian .stat-grid {
@@ -445,8 +459,8 @@
 }
 
 .meridian .streak-card {
-  background: linear-gradient(135deg, rgba(196, 87, 74, .14), rgba(201, 160, 74, .06));
-  border-color: rgba(196, 87, 74, .25);
+  background: linear-gradient(135deg, #fff5f3, #fef9ec);
+  border-color: #fed7aa;
   margin-bottom: 18px;
 }
 
@@ -466,9 +480,9 @@
 }
 
 .meridian .streak-pill {
-  background: rgba(196, 87, 74, .18);
-  border: 1px solid rgba(196, 87, 74, .4);
-  color: #e7a89f;
+  background: #fee2e2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
   padding: 5px 12px;
   border-radius: 20px;
   font-size: 12.5px;
@@ -508,8 +522,8 @@
 .meridian .mystery-card {
   text-align: center;
   padding: 22px 14px;
-  background: linear-gradient(160deg, rgba(201, 160, 74, .12), rgba(201, 160, 74, .02));
-  border: 1px solid rgba(201, 160, 74, .22);
+  background: linear-gradient(160deg, #fef9e7, #ffffff);
+  border: 1px solid #f3d078;
 }
 
 .meridian .mystery-medal {
@@ -530,12 +544,12 @@
 }
 
 .meridian .lock-pill {
-  background: rgba(0, 0, 0, .25);
-  border: 1px solid rgba(201, 160, 74, .25);
+  background: #fef3c7;
+  border: 1px solid #f5d061;
   border-radius: 8px;
   padding: 9px;
   font-size: 12.5px;
-  color: var(--gold);
+  color: #92400e;
 }
 
 .meridian .leader-row {
@@ -546,19 +560,22 @@
   border-radius: 10px;
   margin-bottom: 8px;
   border: 1px solid var(--border-soft);
+  background: #f8fbff;
 }
 
 .meridian .leader-row.rank1 {
-  background: rgba(201, 160, 74, .1);
-  border-color: rgba(201, 160, 74, .3);
+  background: linear-gradient(90deg, #fef9e7, #fffdf5);
+  border-color: #f0c954;
 }
 
 .meridian .leader-row.rank2 {
-  background: rgba(150, 160, 180, .08);
+  background: #f1f6fd;
+  border-color: #c7dbf5;
 }
 
 .meridian .leader-row.rank3 {
-  background: rgba(196, 120, 74, .08);
+  background: #fff7ed;
+  border-color: #fed7aa;
 }
 
 .meridian .leader-rank {
@@ -608,9 +625,10 @@
 .meridian .profile-edit-card {
   width: min(100%, 440px);
   padding: 18px 18px 20px;
-  background: linear-gradient(180deg, rgba(18, 21, 29, .98), rgba(18, 21, 29, .96));
+  background: #ffffff;
   border-radius: 18px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 }
 
 .meridian .profile-avatar-wrap {
@@ -623,7 +641,7 @@
   width: 70px;
   height: 70px;
   font-size: 26px;
-  box-shadow: 0 0 0 10px rgba(201, 160, 74, .04);
+  box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.08);
 }
 
 .meridian .profile-edit-card label {
@@ -633,7 +651,7 @@
 .meridian .profile-edit-card input,
 .meridian .profile-edit-card textarea {
   border-radius: 10px;
-  background: rgba(255, 255, 255, .025);
+  background: #f4f8fe;
 }
 
 .meridian .profile-edit-card textarea {
@@ -681,11 +699,11 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: linear-gradient(150deg, rgba(18, 21, 29, .98), rgba(23, 27, 37, .96));
-  border: 1px solid rgba(201, 160, 74, .22);
+  background: linear-gradient(150deg, #ffffff, #f0f6fe);
+  border: 1px solid #c7dbf5;
   border-radius: 18px;
   padding: 20px;
-  box-shadow: 0 0 0 1px rgba(201, 160, 74, .06) inset;
+  box-shadow: 0 6px 20px rgba(15, 38, 72, 0.06);
 }
 
 .meridian .levels-summary-head {
@@ -757,7 +775,7 @@
 }
 
 .meridian .levels-rewards-card {
-  background: linear-gradient(160deg, rgba(18, 21, 29, .98), rgba(23, 27, 37, .96));
+  background: linear-gradient(160deg, #ffffff, #f4f8fe);
 }
 
 .meridian .levels-reward-wall {
@@ -775,8 +793,8 @@
   gap: 8px;
   min-height: 120px;
   padding: 16px 12px;
-  background: rgba(255, 255, 255, .02);
-  border: 1px solid var(--border-soft);
+  background: #f4f8fe;
+  border: 1px solid #d5e4f7;
   border-radius: 16px;
 }
 
@@ -842,33 +860,33 @@
 }
 
 .meridian .level-badge.level-blue {
-  background: rgba(91, 127, 214, .12);
-  color: #9eb5ff;
-  border-color: rgba(91, 127, 214, .22);
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
 }
 
 .meridian .level-badge.level-green {
-  background: rgba(79, 174, 130, .12);
-  color: #9de0bf;
-  border-color: rgba(79, 174, 130, .22);
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
 }
 
 .meridian .level-badge.level-red {
-  background: rgba(196, 87, 74, .12);
-  color: #f0b0a6;
-  border-color: rgba(196, 87, 74, .22);
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fca5a5;
 }
 
 .meridian .level-badge.level-amber {
-  background: rgba(201, 160, 74, .12);
-  color: #f1d59a;
-  border-color: rgba(201, 160, 74, .22);
+  background: #fef3c7;
+  color: #a16207;
+  border-color: #fcd34d;
 }
 
 .meridian .level-badge.level-gold {
-  background: rgba(138, 108, 44, .18);
-  color: var(--gold-bright);
-  border-color: rgba(201, 160, 74, .3);
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #f59e0b;
 }
 
 .meridian .level-body {
@@ -896,14 +914,14 @@
 .meridian .level-bar {
   height: 5px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, .06);
+  background: #e2ecfa;
   overflow: hidden;
   margin-bottom: 6px;
 }
 
 .meridian .level-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+  background: linear-gradient(90deg, #2563eb, #eab308);
 }
 
 .meridian .level-progress {
@@ -1118,7 +1136,7 @@
   align-items: center;
   gap: 20px;
   padding: 20px;
-  background: linear-gradient(160deg, rgba(18, 21, 29, .98), rgba(23, 27, 37, .96));
+  background: linear-gradient(160deg, #ffffff, #f1f6fd);
 }
 
 .meridian .spin-progress-card {
@@ -1127,8 +1145,8 @@
   flex-direction: column;
   gap: 10px;
   padding: 18px 18px 16px;
-  background: rgba(255, 255, 255, .02);
-  border: 1px solid var(--border-soft);
+  background: #f4f8fe;
+  border: 1px solid var(--border);
   border-radius: 18px;
 }
 
@@ -1141,7 +1159,7 @@
 .meridian .spin-progress-bar {
   height: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .06);
+  background: #dbeafe;
   overflow: hidden;
 }
 
@@ -1237,14 +1255,14 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #2a2334, #12151d 70%);
-  border: 2px solid rgba(201, 160, 74, .55);
+  background: radial-gradient(circle at 30% 30%, #ffffff, #dbeafe 70%);
+  border: 2px solid #d4a024;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 24px;
   z-index: 3;
-  box-shadow: 0 0 0 8px rgba(0, 0, 0, .18);
+  box-shadow: 0 0 0 6px rgba(15, 38, 72, 0.12);
 }
 
 .meridian .spin-lock-btn {
@@ -1344,7 +1362,7 @@
 }
 
 .meridian .btn-gold {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  background: linear-gradient(135deg, #f7d560, #e5a91a);
   color: #181205;
 }
 
@@ -1449,7 +1467,8 @@
 .meridian .modal-bg {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .6);
+  background: rgba(15, 35, 66, 0.45);
+  backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -1500,7 +1519,7 @@
   width: 52px;
   height: 52px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #2a2116, #171b25);
+  background: linear-gradient(135deg, #eff6ff, #fef3c7);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1565,8 +1584,8 @@
 .meridian .ticker-card {
   padding: 10px 16px;
   border-radius: 12px;
-  background: rgba(201, 160, 74, 0.04);
-  border: 1px solid rgba(201, 160, 74, 0.15);
+  background: #fef7db;
+  border: 1px solid #e5be53;
   display: flex;
   align-items: center;
   gap: 12px;

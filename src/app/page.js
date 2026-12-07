@@ -2257,9 +2257,9 @@ export default function Page() {
               <img
                 src="/logo.jpg"
                 alt="HMHPro Logo"
-                style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid var(--gold)' }}
+                style={{ width: '30px', height: '30px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #d4a024' }}
               />
-              <span style={{ color: 'var(--gold-bright)', fontWeight: 600, fontSize: '17px' }}>Welcome to HMHPro</span>
+              <span style={{ color: '#0f2342', fontWeight: 700, fontSize: '17px' }}>Welcome to HMHPro</span>
             </div>
 
             <button
@@ -2267,19 +2267,19 @@ export default function Page() {
               onClick={() => setCurrency(c => c === 'USD' ? 'PKR' : 'USD')}
               style={{
                 marginRight: '12px',
-                background: 'linear-gradient(135deg, rgba(201, 160, 74, 0.15) 0%, rgba(201, 160, 74, 0.05) 100%)',
-                border: '1px solid rgba(201, 160, 74, 0.3)',
-                color: 'var(--gold-bright)',
+                background: 'linear-gradient(180deg, #eff6ff, #dbeafe)',
+                border: '1px solid #bfdbfe',
+                color: '#0f2342',
                 padding: '6px 12px',
-                borderRadius: '8px',
+                borderRadius: '10px',
                 fontSize: '12.5px',
-                fontWeight: '600',
+                fontWeight: '700',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
                 transition: 'all 0.2s ease',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
+                boxShadow: '0 2px 6px rgba(37, 99, 235, 0.1)',
                 fontFamily: 'inherit'
               }}
             >
@@ -2351,7 +2351,7 @@ export default function Page() {
                 <h2>{profile.name || 'Member'}</h2>
                 <div className="uid">ID: {profile.shortId || (profile._id ? profile._id.substring(profile._id.length - 8) : (profile.phone ? profile.phone.substring(Math.max(0, profile.phone.length - 8)) : '7f19c3e2'))}</div>
                 <div className="badge-row">
-                  <span className="badge gold" style={{ background: activePlanName === 'Free' ? 'rgba(255,255,255,0.08)' : 'rgba(201,160,74,0.18)', color: activePlanName === 'Free' ? 'var(--text-dim)' : 'var(--gold-bright)', border: activePlanName === 'Free' ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(201,160,74,0.4)' }}>
+                  <span className="badge gold" style={{ background: activePlanName === 'Free' ? '#f1f6fd' : 'linear-gradient(135deg, #fbe17d, #eab308)', color: activePlanName === 'Free' ? 'var(--text-dim)' : '#1f1606', border: activePlanName === 'Free' ? '1px solid #cfe0f5' : '1px solid #e5a91a' }}>
                     {activePlanName === 'Free' ? '🆓 Free' : `⭐ ${activePlanName} Plan`}
                   </span>
                   <span className="badge gold">Level {currentLevel}</span>
@@ -2371,14 +2371,14 @@ export default function Page() {
 
             <div className="stat-grid">
               <div className="card stat-card">
-                <div className="stat-icon" style={{ background: 'rgba(79,174,130,.12)' }}>💵</div>
+                <div className="stat-icon" style={{ background: '#e6f6ec' }}>💵</div>
                 <div>
                   <div className="stat-label">Current balance</div>
                   <div className="stat-value">{formatVal(profile.balance)}</div>
                 </div>
               </div>
               <div className="card stat-card">
-                <div className="stat-icon" style={{ background: 'rgba(91,127,214,.12)' }}>💼</div>
+                <div className="stat-icon" style={{ background: '#fef5e1' }}>💼</div>
                 <div>
                   <div className="stat-label">Total earnings</div>
                   <div className="stat-value">
@@ -2389,14 +2389,14 @@ export default function Page() {
                 </div>
               </div>
               <div className="card stat-card">
-                <div className="stat-icon" style={{ background: 'rgba(201,160,74,.12)' }}>🎁</div>
+                <div className="stat-icon" style={{ background: '#f2ecfe' }}>🎁</div>
                 <div>
                   <div className="stat-label">My rewards</div>
                   <div className="stat-value">{formatVal(profile.totalCommissionEarned)}</div>
                 </div>
               </div>
               <div className="card stat-card">
-                <div className="stat-icon" style={{ background: 'rgba(196,87,74,.12)' }}>📤</div>
+                <div className="stat-icon" style={{ background: '#feecec' }}>📤</div>
                 <div>
                   <div className="stat-label">Total withdrawals</div>
                   <div className="stat-value">
@@ -2409,7 +2409,7 @@ export default function Page() {
                 </div>
               </div>
               <div className="card stat-card">
-                <div className="stat-icon" style={{ background: 'rgba(201,160,74,.12)' }}>📈</div>
+                <div className="stat-icon" style={{ background: '#e6f0fe' }}>📈</div>
                 <div>
                   <div className="stat-label">My salary</div>
                   <div className="stat-value">
@@ -2606,7 +2606,7 @@ export default function Page() {
                         ? '❌ Rejected'
                         : '⏳ Pending'
                     return (
-                      <div key={h._id || h.transactionId || i} style={{ padding: '12px 14px', borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)' }}>
+                      <div key={h._id || h.transactionId || i} style={{ padding: '12px 14px', borderRadius: 10, background: '#f4f8fe', border: '1px solid var(--border)' }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                           <span style={{ fontWeight: 700, fontSize: 15, color: 'var(--text)' }}>
                             {formatVal(h.amount)}
@@ -2651,13 +2651,13 @@ export default function Page() {
               <p>Track all your earnings, withdrawals, and rewards</p>
             </div>
 
-            <div className="tabs" style={{ background: 'var(--card-bg)', padding: '6px', borderRadius: '16px', display: 'flex', gap: '8px', marginBottom: '20px' }}>
+            <div className="tabs" style={{ background: 'var(--surface)', border: '1px solid var(--border)', padding: '6px', borderRadius: '16px', display: 'flex', gap: '8px', marginBottom: '20px' }}>
               {['All', 'Earnings', 'Withdrawals', 'Rewards'].map(tab => (
                 <button
                   key={tab}
                   className={`tab-btn ${txTab === tab ? 'active' : ''}`}
                   onClick={() => setTxTab(tab)}
-                  style={{ flex: 1, padding: '10px 0', border: 'none', background: txTab === tab ? 'var(--input-bg)' : 'transparent', color: txTab === tab ? '#fff' : 'var(--text-faint)', borderRadius: '12px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }}
+                  style={{ flex: 1, padding: '10px 0', border: 'none', background: txTab === tab ? '#2563eb' : 'transparent', color: txTab === tab ? '#fff' : 'var(--text-dim)', borderRadius: '12px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', transition: 'all 0.2s' }}
                 >
                   {tab}
                 </button>
@@ -2760,7 +2760,7 @@ export default function Page() {
 
                 if (filtered.length === 0) {
                   return (
-                    <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-dim)', background: 'var(--input-bg)', borderRadius: '12px' }}>
+                    <div style={{ textAlign: 'center', padding: '60px 0', color: 'var(--text-dim)', background: '#f4f8fe', borderRadius: '12px', border: '1px solid var(--border-soft)' }}>
                       No transactions found
                     </div>
                   );
@@ -2774,9 +2774,9 @@ export default function Page() {
                       const spinWonMatch = isSpinTx && t.description ? t.description.match(/\$(\d+(\.\d+)?)/) : null;
                       const spinWonLabel = spinWonMatch ? spinWonMatch[0] : null;
                       return (
-                        <div key={t._id || t.transactionId || Math.random()} style={{ padding: '16px', background: 'var(--input-bg)', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div key={t._id || t.transactionId || Math.random()} style={{ padding: '16px', background: '#f4f8fe', border: '1px solid var(--border-soft)', borderRadius: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                           <div>
-                            <div style={{ fontWeight: 600, fontSize: '15px', color: '#fff', marginBottom: '4px' }}>
+                            <div style={{ fontWeight: 600, fontSize: '15px', color: 'var(--text)', marginBottom: '4px' }}>
                               {formatTxTitle(t)}
                             </div>
                             <div style={{ fontSize: '12px', color: 'var(--text-faint)' }}>
@@ -2857,7 +2857,7 @@ export default function Page() {
                       </span>
                     </div>
 
-                    <div className="spin-progress-bar" style={{ height: '8px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', overflow: 'hidden', marginBottom: '14px' }}>
+                    <div className="spin-progress-bar" style={{ height: '8px', background: '#dbeafe', borderRadius: '4px', overflow: 'hidden', marginBottom: '14px' }}>
                       <div
                         className="spin-progress-fill"
                         style={{
@@ -2904,8 +2904,8 @@ export default function Page() {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        border: '1px solid var(--line)',
+                        background: '#f8fbff',
+                        border: '1px solid var(--border)',
                         borderRadius: '12px'
                       }}
                     >
@@ -2988,7 +2988,8 @@ export default function Page() {
               <div style={{
                 position: 'fixed',
                 inset: 0,
-                backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                backgroundColor: 'rgba(15, 35, 66, 0.55)',
+                backdropFilter: 'blur(6px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -2996,26 +2997,27 @@ export default function Page() {
                 animation: 'fadeIn 0.3s ease-out'
               }}>
                 <div style={{
-                  background: 'linear-gradient(135deg, #1b1917 0%, #0c0a09 100%)',
-                  border: '1px solid rgba(201,160,74,0.4)',
+                  background: '#ffffff',
+                  border: '1px solid #cfe0f5',
                   borderRadius: '20px',
                   padding: '30px 24px',
                   maxWidth: '480px',
                   width: '92%',
-                  boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5)',
+                  boxShadow: '0 24px 48px rgba(15, 38, 72, 0.18)',
                   animation: 'scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-                    <h3 style={{ color: '#ffffff', margin: 0, fontSize: '17px', fontWeight: '800' }}>
+                    <h3 style={{ color: '#0f2342', margin: 0, fontSize: '17px', fontWeight: '800' }}>
                       📺 Watching: {currentWatchingAd.title}
                     </h3>
                     <span style={{
-                      background: 'rgba(255,255,255,0.06)',
-                      border: '1px solid rgba(255,255,255,0.1)',
-                      color: 'var(--text-dim)',
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
+                      color: '#1e40af',
                       padding: '4px 10px',
                       borderRadius: '8px',
-                      fontSize: '12px'
+                      fontSize: '12px',
+                      fontWeight: 600
                     }}>
                       {watchCountdown > 0 ? `⌛ ${watchCountdown}s` : '✅ Ready'}
                     </span>
@@ -3168,12 +3170,12 @@ export default function Page() {
             </div>
 
             {profile.uplineName && (
-              <div className="card" style={{ marginBottom: 18, background: 'rgba(255,255,255,0.03)' }}>
+              <div className="card" style={{ marginBottom: 18, background: '#ffffff' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div className="stat-icon" style={{ background: 'rgba(255, 255, 255, 0.1)', width: '40px', height: '40px', fontSize: '18px', padding: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>👤</div>
+                  <div className="stat-icon" style={{ background: '#e0edff', width: '40px', height: '40px', fontSize: '18px', padding: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>👤</div>
                   <div>
                     <div style={{ fontSize: '12px', color: 'var(--text-dim)', marginBottom: '4px' }}>Referred By</div>
-                    <div style={{ fontWeight: '600', color: '#fff' }}>{profile.uplineName} <span style={{ color: 'var(--text-dim)', fontSize: '12px', fontWeight: 'normal', marginLeft: '4px' }}>({profile.uplineId})</span></div>
+                    <div style={{ fontWeight: '600', color: 'var(--text)' }}>{profile.uplineName} <span style={{ color: 'var(--text-dim)', fontSize: '12px', fontWeight: 'normal', marginLeft: '4px' }}>({profile.uplineId})</span></div>
                   </div>
                 </div>
               </div>
@@ -3209,7 +3211,7 @@ export default function Page() {
               {teamData.levelA?.members?.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {teamData.levelA.members.map((member, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: '#f4f8fe', border: '1px solid var(--border)' }}>
                       <div>
                         <div style={{ fontWeight: 600, color: 'var(--text)' }}>{member.name}</div>
                         <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>Referred by: {member.referredByName || profile.name || 'You'}</div>
@@ -3233,7 +3235,7 @@ export default function Page() {
               {teamData.levelB?.members?.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {teamData.levelB.members.map((member, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: '#f4f8fe', border: '1px solid var(--border)' }}>
                       <div>
                         <div style={{ fontWeight: 600, color: 'var(--text)' }}>{member.name}</div>
                         <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>Referred by: {member.referredByName || 'Direct Referral'}</div>
@@ -3257,7 +3259,7 @@ export default function Page() {
               {teamData.levelC?.members?.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {teamData.levelC.members.map((member, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: '#f4f8fe', border: '1px solid var(--border)' }}>
                       <div>
                         <div style={{ fontWeight: 600, color: 'var(--text)' }}>{member.name}</div>
                         <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>Referred by: {member.referredByName || 'Indirect Referral'}</div>
@@ -3281,7 +3283,7 @@ export default function Page() {
               {teamData.pending?.members?.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {teamData.pending.members.map((member, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', borderRadius: 8, background: '#f4f8fe', border: '1px solid var(--border)' }}>
                       <div>
                         <div style={{ fontWeight: 600, color: 'var(--text)' }}>{member.name}</div>
                         <div style={{ fontSize: 12, color: 'var(--text-dim)' }}>Referred by: {member.referredByName || profile.name || 'You'}</div>
@@ -3546,7 +3548,7 @@ export default function Page() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))', gap: 20 }}>
                 {products.map(p => (
                   <div key={p._id || p.id} className="card" style={{ padding: 0, overflow: 'hidden' }}>
-                    <div style={{ height: 150, background: 'linear-gradient(135deg,#2a2116,#171b25)', display: 'flex', alignItems: 'center', justifyItems: 'center', position: 'relative' }}>
+                    <div style={{ height: 150, background: 'linear-gradient(135deg,#eff6ff,#fef9e7)', display: 'flex', alignItems: 'center', justifyItems: 'center', position: 'relative' }}>
                       {p.images && p.images.length > 0 ? (
                         <img src={p.images[0]} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'contain', backgroundColor: '#fff' }} />
                       ) : p.image ? (
@@ -3619,27 +3621,27 @@ export default function Page() {
                   <div className="card" style={{ marginBottom: 18 }}>
                     <h3 style={{ margin: '0 0 12px', color: 'var(--gold-bright)' }}>💰 Social Task Earning Rates by Plan</h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '10px' }}>
-                      <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
+                      <div style={{ background: '#f4f8fe', border: '1px solid var(--border)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
                         <div style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Basic</div>
                         <div style={{ fontSize: '15px', fontWeight: 'bold', color: 'var(--gold-bright)', marginTop: '2px' }}>$1.00</div>
                       </div>
-                      <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
+                      <div style={{ background: '#f4f8fe', border: '1px solid var(--border)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
                         <div style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Standard</div>
                         <div style={{ fontSize: '15px', fontWeight: 'bold', color: 'var(--gold-bright)', marginTop: '2px' }}>$1.50</div>
                       </div>
-                      <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
+                      <div style={{ background: '#f4f8fe', border: '1px solid var(--border)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
                         <div style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Diamond</div>
                         <div style={{ fontSize: '15px', fontWeight: 'bold', color: 'var(--gold-bright)', marginTop: '2px' }}>$2.00</div>
                       </div>
-                      <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
+                      <div style={{ background: '#f4f8fe', border: '1px solid var(--border)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
                         <div style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Pro</div>
                         <div style={{ fontSize: '15px', fontWeight: 'bold', color: 'var(--gold-bright)', marginTop: '2px' }}>$2.50</div>
                       </div>
-                      <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
+                      <div style={{ background: '#f4f8fe', border: '1px solid var(--border)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
                         <div style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Premium</div>
                         <div style={{ fontSize: '15px', fontWeight: 'bold', color: 'var(--gold-bright)', marginTop: '2px' }}>$3.00</div>
                       </div>
-                      <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--line)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
+                      <div style={{ background: '#f4f8fe', border: '1px solid var(--border)', padding: '10px 8px', borderRadius: '8px', textAlign: 'center' }}>
                         <div style={{ fontSize: '12px', color: 'var(--text-dim)' }}>Legend</div>
                         <div style={{ fontSize: '15px', fontWeight: 'bold', color: 'var(--gold-bright)', marginTop: '2px' }}>$3.50</div>
                       </div>
@@ -3696,7 +3698,7 @@ export default function Page() {
                               value={_currentPlatform}
                               disabled
                               style={{
-                                background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', borderRadius: '8px', padding: '10px', width: '100%', color: 'var(--gold)', marginTop: '4px', fontWeight: 'bold'
+                                background: '#f1f6fd', border: '1px solid var(--border)', borderRadius: '8px', padding: '10px', width: '100%', color: 'var(--gold)', marginTop: '4px', fontWeight: 'bold'
                               }}
                             />
 
@@ -3708,17 +3710,17 @@ export default function Page() {
                               disabled={stSubmitting}
                               placeholder={`https://www.${_currentPlatform.toLowerCase()}.com/...`}
                               style={{
-                                background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', borderRadius: '8px', padding: '10px', width: '100%', color: 'var(--text)', marginTop: '4px'
+                                background: '#f1f6fd', border: '1px solid var(--border)', borderRadius: '8px', padding: '10px', width: '100%', color: 'var(--text)', marginTop: '4px'
                               }}
                             />
 
                             <label style={{ marginTop: 12 }}>Upload Screenshot</label>
                             <input type="file" accept="image/*" onChange={(e) => setStScreenshot(e.target.files[0])} disabled={stSubmitting} style={{
-                              background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', borderRadius: '8px', padding: '8px', width: '100%', color: 'var(--text)'
+                              background: '#f1f6fd', border: '1px solid var(--border)', borderRadius: '8px', padding: '8px', width: '100%', color: 'var(--text)'
                             }} />
 
                             <label style={{ marginTop: 12 }}>Additional Notes (Optional)</label>
-                            <textarea value={stNotes} onChange={(e) => setStNotes(e.target.value)} disabled={stSubmitting} placeholder="Any notes..." style={{ width: '100%', padding: '10px', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', color: 'var(--text)', minHeight: 80, fontFamily: 'inherit' }} />
+                            <textarea value={stNotes} onChange={(e) => setStNotes(e.target.value)} disabled={stSubmitting} placeholder="Any notes..." style={{ width: '100%', padding: '10px', borderRadius: '8px', background: '#f1f6fd', border: '1px solid var(--border)', color: 'var(--text)', minHeight: 80, fontFamily: 'inherit' }} />
 
                             <div style={{ marginTop: 18 }}>
                               <button
@@ -3751,7 +3753,7 @@ export default function Page() {
                       <h3 style={{ margin: '0 0 10px' }}>🕒 Submission History</h3>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                         {[...profile.socialTaskSubmissions].reverse().map((sub, idx) => (
-                          <div key={idx} style={{ background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: '8px', fontSize: '13px' }}>
+                          <div key={idx} style={{ background: '#f4f8fe', border: '1px solid var(--border-soft)', padding: '12px', borderRadius: '8px', fontSize: '13px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                               <strong style={{ color: 'var(--gold)' }}>{sub.platform}</strong>
                               <span style={{
@@ -3845,7 +3847,7 @@ export default function Page() {
                           {isClaimed ? (
                             <button
                               disabled
-                              style={{ width: '100%', background: 'rgba(255,255,255,0.06)', color: 'var(--text-faint)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '8px', padding: '6px 0', fontSize: '11px', fontWeight: 700, cursor: 'not-allowed' }}
+                              style={{ width: '100%', background: '#e2ecfa', color: 'var(--text-faint)', border: '1px solid #cfe0f5', borderRadius: '8px', padding: '6px 0', fontSize: '11px', fontWeight: 700, cursor: 'not-allowed' }}
                             >
                               ✅ Claimed
                             </button>
@@ -3860,7 +3862,7 @@ export default function Page() {
                           ) : (
                             <button
                               disabled
-                              style={{ width: '100%', background: 'rgba(255,255,255,0.03)', color: 'var(--text-faint)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: '8px', padding: '6px 0', fontSize: '11px', fontWeight: 600, cursor: 'not-allowed' }}
+                              style={{ width: '100%', background: '#f1f6fd', color: 'var(--text-faint)', border: '1px solid #dce8f8', borderRadius: '8px', padding: '6px 0', fontSize: '11px', fontWeight: 600, cursor: 'not-allowed' }}
                             >
                               🔒 Locked
                             </button>
@@ -3917,7 +3919,7 @@ export default function Page() {
                             return (
                               <button
                                 disabled
-                                style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--text-faint)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'not-allowed' }}
+                                style={{ background: '#e2ecfa', color: 'var(--text-faint)', border: '1px solid #cfe0f5', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 700, cursor: 'not-allowed' }}
                               >
                                 ✅ Claimed
                               </button>
@@ -3936,7 +3938,7 @@ export default function Page() {
                             return (
                               <button
                                 disabled
-                                style={{ background: 'rgba(255,255,255,0.03)', color: 'var(--text-faint)', border: '1px solid rgba(255,255,255,0.05)', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 600, cursor: 'not-allowed' }}
+                                style={{ background: '#f1f6fd', color: 'var(--text-faint)', border: '1px solid #dce8f8', borderRadius: 8, padding: '6px 14px', fontSize: 12, fontWeight: 600, cursor: 'not-allowed' }}
                               >
                                 🔒 Locked
                               </button>
@@ -4029,7 +4031,8 @@ export default function Page() {
                 <div style={{
                   position: 'fixed',
                   inset: 0,
-                  backgroundColor: 'rgba(0, 0, 0, 0.85)',
+                  backgroundColor: 'rgba(15, 35, 66, 0.5)',
+                  backdropFilter: 'blur(6px)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -4037,18 +4040,18 @@ export default function Page() {
                   animation: 'fadeIn 0.3s ease-out'
                 }}>
                   <div style={{
-                    background: 'linear-gradient(135deg, #1b1917 0%, #0c0a09 100%)',
-                    border: '2px solid var(--gold)',
+                    background: '#ffffff',
+                    border: '2px solid #eab308',
                     borderRadius: '20px',
                     padding: '40px 30px',
                     textAlign: 'center',
                     maxWidth: '360px',
                     width: '90%',
-                    boxShadow: '0 25px 50px -12px rgba(0,0,0,0.5), 0 0 30px rgba(201,160,74,0.3)',
+                    boxShadow: '0 24px 48px rgba(15, 38, 72, 0.18)',
                     animation: 'scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)'
                   }}>
                     <div style={{ fontSize: '64px', marginBottom: '16px' }}>🎉</div>
-                    <h2 style={{ color: 'var(--gold-bright)', fontSize: '24px', fontWeight: 800, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '1px' }}>
+                    <h2 style={{ color: '#0f2342', fontSize: '24px', fontWeight: 800, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '1px' }}>
                       Big congratulations!
                     </h2>
                     <p style={{ color: 'var(--text-dim)', fontSize: '15px', margin: '0 0 24px' }}>
@@ -4057,14 +4060,14 @@ export default function Page() {
                     <div style={{
                       fontSize: '42px',
                       fontWeight: 900,
-                      color: '#ffffff',
-                      background: 'rgba(201, 160, 74, 0.12)',
-                      border: '1px dashed rgba(201, 160, 74, 0.3)',
+                      color: '#0f2342',
+                      background: '#fef9e7',
+                      border: '1px dashed #e5be53',
                       padding: '12px 20px',
                       borderRadius: '12px',
                       margin: '0 auto 30px',
                       width: 'fit-content',
-                      boxShadow: '0 0 15px rgba(201, 160, 74, 0.1)'
+                      boxShadow: '0 4px 14px rgba(212, 160, 36, 0.12)'
                     }}>
                       {(() => {
                         if (wonAmount && wonAmount.endsWith('$')) {
@@ -4122,8 +4125,8 @@ export default function Page() {
                         display: 'flex',
                         flexDirection: 'column',
                         borderRadius: '16px',
-                        background: 'linear-gradient(180deg, #12151d 0%, #0d0f15 100%)',
-                        border: '1px solid var(--border-soft)'
+                        background: '#ffffff',
+                        border: '1px solid var(--border)'
                       }}
                     >
                       <div style={{ position: 'relative', width: '100%', height: '160px' }}>
@@ -4155,7 +4158,7 @@ export default function Page() {
                           fontWeight: '800',
                           lineHeight: '1.4',
                           margin: '0 0 10px',
-                          color: '#ffffff',
+                          color: 'var(--text)',
                           textTransform: 'uppercase'
                         }}>
                           {c.title}
@@ -4176,7 +4179,7 @@ export default function Page() {
                             <span>Status</span>
                             <span>{isStarted ? '100% Completed' : '0%'}</span>
                           </div>
-                          <div style={{ width: '100%', height: '8px', background: 'rgba(255,255,255,0.08)', borderRadius: '4px', overflow: 'hidden' }}>
+                          <div style={{ width: '100%', height: '8px', background: '#dbeafe', borderRadius: '4px', overflow: 'hidden' }}>
                             <div style={{
                               width: isStarted ? '100%' : '0%',
                               height: '100%',
@@ -4255,23 +4258,23 @@ export default function Page() {
                 <div
                   style={{
                     width: 'min(100%, 800px)',
-                    background: '#0d0f15',
+                    background: '#ffffff',
                     borderRadius: '16px',
-                    border: '1px solid rgba(255,255,255,0.08)',
+                    border: '1px solid #cfe0f5',
                     overflow: 'hidden',
                     position: 'relative',
-                    boxShadow: '0 24px 60px rgba(0,0,0,0.8)'
+                    boxShadow: '0 24px 60px rgba(15, 38, 72, 0.25)'
                   }}
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div style={{
                     padding: '16px 20px',
-                    borderBottom: '1px solid rgba(255,255,255,0.06)',
+                    borderBottom: '1px solid #e2ecfa',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center'
                   }}>
-                    <span style={{ fontWeight: '800', fontSize: '15px', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ fontWeight: '800', fontSize: '15px', color: '#0f2342', display: 'flex', alignItems: 'center', gap: '8px' }}>
                       🎓 Video Lesson
                     </span>
                     <button
@@ -4588,14 +4591,14 @@ export default function Page() {
           </div>
 
           {coPaymentMethod === 'online_transfer' && (
-            <div style={{ background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: '8px', marginBottom: '12px' }}>
+            <div style={{ background: '#f1f6fd', border: '1px solid var(--border)', padding: '12px', borderRadius: '8px', marginBottom: '12px' }}>
               <div style={{ fontSize: 13, marginBottom: 8 }}>
                 <strong>Bank:</strong> {ecommerceBankDetails.bankName || 'N/A'}<br />
                 <strong>Title:</strong> {ecommerceBankDetails.accountName || 'N/A'}<br />
                 <strong>Account / IBAN:</strong> {ecommerceBankDetails.accountNumber || 'N/A'}
               </div>
               <label style={{ marginTop: 0, fontSize: 12 }}>Upload Receipt Screenshot</label>
-              <input type="file" accept="image/*" onChange={(e) => setCoReceiptFile(e.target.files[0])} style={{ padding: '8px', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '6px', width: '100%', color: 'var(--text)' }} />
+              <input type="file" accept="image/*" onChange={(e) => setCoReceiptFile(e.target.files[0])} style={{ padding: '8px', border: '1px solid var(--border)', borderRadius: '6px', width: '100%', color: 'var(--text)' }} />
             </div>
           )}
 
@@ -4614,7 +4617,7 @@ export default function Page() {
       {planModalOpen && selectedPlanData && (
         <div
           style={{
-            position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)',
+            position: 'fixed', inset: 0, background: 'rgba(15, 35, 66, 0.5)', backdropFilter: 'blur(4px)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 9999, padding: '16px'
           }}
@@ -4622,20 +4625,20 @@ export default function Page() {
         >
           <div
             style={{
-              background: '#1a1f2e', borderRadius: 16, padding: '24px',
+              background: '#ffffff', border: '1px solid #cfe0f5', borderRadius: 16, padding: '24px',
               width: '100%', maxWidth: 420, maxHeight: '90vh', overflowY: 'auto',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.5)', position: 'relative'
+              boxShadow: '0 20px 50px rgba(15, 38, 72, 0.2)', position: 'relative', color: '#0f2342'
             }}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <h3 style={{ margin: 0, color: '#fff', fontSize: 18, fontWeight: 700 }}>
+              <h3 style={{ margin: 0, color: '#0f2342', fontSize: 18, fontWeight: 700 }}>
                 💰 Upgrade to {selectedPlanData.name}
               </h3>
               <button
                 onClick={() => setPlanModalOpen(false)}
-                style={{ background: 'none', border: 'none', color: '#aaa', fontSize: 22, cursor: 'pointer', lineHeight: 1 }}
+                style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', borderRadius: '50%', width: 30, height: 30, color: '#0f2342', fontSize: 18, cursor: 'pointer', lineHeight: 1 }}
               >×</button>
             </div>
 
@@ -4647,24 +4650,24 @@ export default function Page() {
               const isUpgrade = activePlanName !== 'Free'
               const amountToPay = isUpgrade ? Math.max(0, newPlanPKR - currentPlanPKR) : newPlanPKR
               return (
-                <div style={{ background: '#252b3b', borderRadius: 12, padding: '16px 20px', marginBottom: 20 }}>
-                  <div style={{ color: '#aaa', fontSize: 12, marginBottom: 6 }}>
+                <div style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', borderRadius: 12, padding: '16px 20px', marginBottom: 20 }}>
+                  <div style={{ color: '#4c6484', fontSize: 12, marginBottom: 6 }}>
                     {isUpgrade ? `Upgrading from ${activePlanName} → ${selectedPlanData.name}` : 'Amount to Pay'}
                   </div>
-                  <div style={{ color: '#c9a04a', fontSize: 28, fontWeight: 800, marginBottom: isUpgrade ? 10 : 0 }}>
+                  <div style={{ color: '#b87e10', fontSize: 28, fontWeight: 800, marginBottom: isUpgrade ? 10 : 0 }}>
                     PKR {amountToPay.toLocaleString()}
                   </div>
                   {isUpgrade && (
-                    <div style={{ borderTop: '1px solid #374151', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#aaa' }}>
+                    <div style={{ borderTop: '1px solid #d0e0f4', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 4 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#4c6484' }}>
                         <span>New plan total</span>
                         <span>PKR {newPlanPKR.toLocaleString()}</span>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#22c55e' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#16a34a', fontWeight: 600 }}>
                         <span>Already paid ({activePlanName})</span>
                         <span>- PKR {currentPlanPKR.toLocaleString()}</span>
                       </div>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#c9a04a', fontWeight: 700, marginTop: 4, borderTop: '1px solid #374151', paddingTop: 6 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#b87e10', fontWeight: 700, marginTop: 4, borderTop: '1px solid #d0e0f4', paddingTop: 6 }}>
                         <span>Remaining to pay</span>
                         <span>PKR {amountToPay.toLocaleString()}</span>
                       </div>
@@ -4675,17 +4678,17 @@ export default function Page() {
             })()}
 
             {/* Send Payment To */}
-            <div style={{ background: '#252b3b', borderRadius: 12, padding: '16px 20px', marginBottom: 20 }}>
-              <div style={{ color: '#fff', fontWeight: 700, marginBottom: 12 }}>💳 Send Payment To:</div>
+            <div style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', borderRadius: 12, padding: '16px 20px', marginBottom: 20 }}>
+              <div style={{ color: '#0f2342', fontWeight: 700, marginBottom: 12 }}>💳 Send Payment To:</div>
               {/* Method tabs */}
               <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
                 <button
                   onClick={() => setPlanPaymentMethod('jazzcash')}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 6,
-                    padding: '6px 14px', borderRadius: 20, border: 'none',
-                    background: planPaymentMethod === 'jazzcash' ? '#c9a04a' : '#374151',
-                    color: planPaymentMethod === 'jazzcash' ? '#181205' : '#fff',
+                    padding: '6px 14px', borderRadius: 20, border: planPaymentMethod === 'jazzcash' ? '1px solid #e5a91a' : '1px solid #cfe0f5',
+                    background: planPaymentMethod === 'jazzcash' ? 'linear-gradient(135deg, #f7d560, #e5a91a)' : '#ffffff',
+                    color: planPaymentMethod === 'jazzcash' ? '#181205' : '#0f2342',
                     fontWeight: 700, fontSize: 13, cursor: 'pointer'
                   }}
                 >
@@ -4696,9 +4699,9 @@ export default function Page() {
                   onClick={() => setPlanPaymentMethod('easypaisa')}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 6,
-                    padding: '6px 14px', borderRadius: 20, border: 'none',
-                    background: planPaymentMethod === 'easypaisa' ? '#c9a04a' : '#374151',
-                    color: planPaymentMethod === 'easypaisa' ? '#181205' : '#fff',
+                    padding: '6px 14px', borderRadius: 20, border: planPaymentMethod === 'easypaisa' ? '1px solid #e5a91a' : '1px solid #cfe0f5',
+                    background: planPaymentMethod === 'easypaisa' ? 'linear-gradient(135deg, #f7d560, #e5a91a)' : '#ffffff',
+                    color: planPaymentMethod === 'easypaisa' ? '#181205' : '#0f2342',
                     fontWeight: 700, fontSize: 13, cursor: 'pointer'
                   }}
                 >
@@ -4709,9 +4712,9 @@ export default function Page() {
                   onClick={() => setPlanPaymentMethod('binance')}
                   style={{
                     display: 'flex', alignItems: 'center', gap: 6,
-                    padding: '6px 14px', borderRadius: 20, border: 'none',
-                    background: planPaymentMethod === 'binance' ? '#c9a04a' : '#374151',
-                    color: planPaymentMethod === 'binance' ? '#181205' : '#fff',
+                    padding: '6px 14px', borderRadius: 20, border: planPaymentMethod === 'binance' ? '1px solid #e5a91a' : '1px solid #cfe0f5',
+                    background: planPaymentMethod === 'binance' ? 'linear-gradient(135deg, #f7d560, #e5a91a)' : '#ffffff',
+                    color: planPaymentMethod === 'binance' ? '#181205' : '#0f2342',
                     fontWeight: 700, fontSize: 13, cursor: 'pointer'
                   }}
                 >
@@ -4720,10 +4723,10 @@ export default function Page() {
                 </button>
               </div>
               {/* Account Name */}
-              <div style={{ background: '#1a1f2e', borderRadius: 10, padding: '10px 14px', marginBottom: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ background: '#ffffff', border: '1px solid #d5e4f7', borderRadius: 10, padding: '10px 14px', marginBottom: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10, letterSpacing: '0.08em', marginBottom: 2 }}>ACCOUNT NAME</div>
-                  <div style={{ color: '#fff', fontWeight: 600, fontSize: 15 }}>
+                  <div style={{ color: '#7b92b0', fontSize: 10, letterSpacing: '0.08em', marginBottom: 2 }}>ACCOUNT NAME</div>
+                  <div style={{ color: '#0f2342', fontWeight: 600, fontSize: 15 }}>
                     {planPaymentDetails[planPaymentMethod]?.accountName || 'Muhammad Haseeb'}
                   </div>
                 </div>
@@ -4732,14 +4735,14 @@ export default function Page() {
                     navigator.clipboard.writeText(planPaymentDetails[planPaymentMethod]?.accountName || 'Muhammad Haseeb')
                     showToast('Account name copied!')
                   }}
-                  style={{ background: '#2a2116', border: '1px solid #c9a04a', color: '#c9a04a', borderRadius: 8, padding: '5px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}
+                  style={{ background: '#dbeafe', border: '1px solid #93c5fd', color: '#1e40af', borderRadius: 8, padding: '5px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}
                 >📋 Copy</button>
               </div>
               {/* Phone Number */}
-              <div style={{ background: '#1a1f2e', borderRadius: 10, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ background: '#ffffff', border: '1px solid #d5e4f7', borderRadius: 10, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
-                  <div style={{ color: '#888', fontSize: 10, letterSpacing: '0.08em', marginBottom: 2 }}>PHONE NUMBER</div>
-                  <div style={{ color: '#fff', fontWeight: 600, fontSize: 15 }}>
+                  <div style={{ color: '#7b92b0', fontSize: 10, letterSpacing: '0.08em', marginBottom: 2 }}>PHONE NUMBER</div>
+                  <div style={{ color: '#0f2342', fontWeight: 600, fontSize: 15 }}>
                     {planPaymentDetails[planPaymentMethod]?.number || '03705318754'}
                   </div>
                 </div>
@@ -4748,21 +4751,21 @@ export default function Page() {
                     navigator.clipboard.writeText(planPaymentDetails[planPaymentMethod]?.number || '03705318754')
                     showToast('Phone number copied!')
                   }}
-                  style={{ background: '#2a2116', border: '1px solid #c9a04a', color: '#c9a04a', borderRadius: 8, padding: '5px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}
+                  style={{ background: '#dbeafe', border: '1px solid #93c5fd', color: '#1e40af', borderRadius: 8, padding: '5px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}
                 >📋 Copy</button>
               </div>
             </div>
 
             {/* Payment Method Used dropdown */}
             <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', color: '#ccc', fontSize: 13, marginBottom: 6 }}>Payment Method Used</label>
+              <label style={{ display: 'block', color: '#4c6484', fontSize: 13, marginBottom: 6 }}>Payment Method Used</label>
               <select
                 value={planPaymentMethod}
                 onChange={(e) => setPlanPaymentMethod(e.target.value)}
                 style={{
                   width: '100%', padding: '10px 14px', borderRadius: 10,
-                  background: '#252b3b', border: '1px solid #374151',
-                  color: '#fff', fontSize: 14, outline: 'none'
+                  background: '#f1f6fd', border: '1px solid #cfe0f5',
+                  color: '#0f2342', fontSize: 14, outline: 'none'
                 }}
               >
                 <option value="jazzcash">JazzCash</option>
@@ -4773,8 +4776,8 @@ export default function Page() {
 
             {/* TRX ID Input */}
             <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', color: '#ccc', fontSize: 13, marginBottom: 6 }}>
-                TRX ID / Reference ID <span style={{ color: '#e74c3c' }}>*</span>
+              <label style={{ display: 'block', color: '#4c6484', fontSize: 13, marginBottom: 6 }}>
+                TRX ID / Reference ID <span style={{ color: '#dc2626' }}>*</span>
               </label>
               <input
                 type="text"
@@ -4789,14 +4792,14 @@ export default function Page() {
                 onBlur={(e) => handleCheckTrxId(e.target.value, true)}
                 style={{
                   width: '100%', padding: '10px 14px', borderRadius: 10,
-                  background: '#252b3b',
-                  border: trxIdError ? '1px solid #ff4d4d' : '1px solid #374151',
-                  color: '#fff', fontSize: 14, outline: 'none',
+                  background: '#f1f6fd',
+                  border: trxIdError ? '1px solid #dc2626' : '1px solid #cfe0f5',
+                  color: '#0f2342', fontSize: 14, outline: 'none',
                   fontFamily: 'monospace'
                 }}
               />
               {trxIdError && (
-                <div style={{ color: '#ff4d4d', fontSize: 12.5, marginTop: 6, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
+                <div style={{ color: '#dc2626', fontSize: 12.5, marginTop: 6, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4 }}>
                   {trxIdError}
                 </div>
               )}
@@ -4804,12 +4807,12 @@ export default function Page() {
 
             {/* Upload Screenshot */}
             <div style={{ marginBottom: 20 }}>
-              <label style={{ display: 'block', color: '#ccc', fontSize: 13, marginBottom: 6 }}>Upload Payment Screenshot</label>
+              <label style={{ display: 'block', color: '#4c6484', fontSize: 13, marginBottom: 6 }}>Upload Payment Screenshot</label>
               <label style={{
                 display: 'flex', alignItems: 'center', gap: 10,
                 padding: '10px 14px', borderRadius: 10,
-                background: '#252b3b', border: '1px solid #374151',
-                color: '#aaa', fontSize: 13, cursor: 'pointer'
+                background: '#f1f6fd', border: '1px solid #cfe0f5',
+                color: '#4c6484', fontSize: 13, cursor: 'pointer'
               }}>
                 <input
                   type="file"
@@ -4824,7 +4827,7 @@ export default function Page() {
                   }}
                 />
                 <span>Choose file</span>
-                <span style={{ color: planScreenshotName ? '#c9a04a' : '#666' }}>
+                <span style={{ color: planScreenshotName ? '#b87e10' : '#7b92b0', fontWeight: 600 }}>
                   {planScreenshotName || 'No file chosen'}
                 </span>
               </label>
@@ -4836,7 +4839,7 @@ export default function Page() {
               disabled={planSubmitting}
               style={{
                 width: '100%', padding: '14px', borderRadius: 10, border: 'none',
-                background: planSubmitting ? '#5a4a1a' : 'linear-gradient(135deg, #c9a04a, #e8c06a)',
+                background: planSubmitting ? '#e5d4a6' : 'linear-gradient(135deg, #f7d560, #e5a91a)',
                 color: '#181205', fontWeight: 800, fontSize: 15, cursor: planSubmitting ? 'not-allowed' : 'pointer',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8
               }}
@@ -4852,8 +4855,8 @@ export default function Page() {
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(15, 35, 66, 0.5)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -4861,15 +4864,15 @@ export default function Page() {
           padding: '20px'
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #1a1f2c, #111520)',
-            border: '1px solid rgba(201, 160, 74, 0.4)',
+            background: '#ffffff',
+            border: '1px solid #cfe0f5',
             borderRadius: '16px',
             maxWidth: '480px',
             width: '100%',
             padding: '28px 24px 24px',
-            color: '#fff',
+            color: '#0f2342',
             position: 'relative',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.16)'
           }}>
             {/* Close Cross Button */}
             <button
@@ -4878,9 +4881,9 @@ export default function Page() {
                 position: 'absolute',
                 top: '16px',
                 right: '16px',
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                color: '#aaa',
+                background: '#f1f6fd',
+                border: '1px solid #cfe0f5',
+                color: '#0f2342',
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
@@ -4897,33 +4900,33 @@ export default function Page() {
 
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
               <div style={{ fontSize: '42px', marginBottom: '8px' }}>✅</div>
-              <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: 'var(--gold-bright)', margin: 0 }}>
+              <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#0f2342', margin: 0 }}>
                 Registration Submitted Successfully!
               </h2>
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13.5px', color: '#d0d5e0', lineHeight: '1.5' }}>
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '10px 12px', borderRadius: '8px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '13.5px', color: '#4c6484', lineHeight: '1.5' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: '#f1f6fd', padding: '10px 12px', borderRadius: '8px' }}>
                 <span>👋</span>
                 <span>Thank you for joining <strong>HMHProo</strong>.</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '10px 12px', borderRadius: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: '#f1f6fd', padding: '10px 12px', borderRadius: '8px' }}>
                 <span>🔍</span>
                 <span>Your registration and payment are currently under verification.</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '10px 12px', borderRadius: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: '#f1f6fd', padding: '10px 12px', borderRadius: '8px' }}>
                 <span>📝</span>
                 <span>Our team will review your TRX ID and payment details.</span>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: 'rgba(255,255,255,0.03)', padding: '10px 12px', borderRadius: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: '#f1f6fd', padding: '10px 12px', borderRadius: '8px' }}>
                 <span>🔔</span>
                 <span>Please wait for approval. You will be notified as soon as your account is activated.</span>
               </div>
 
-              <div style={{ background: 'rgba(201, 160, 74, 0.12)', border: '1px solid rgba(201, 160, 74, 0.3)', padding: '10px 12px', borderRadius: '8px', color: 'var(--gold)', fontWeight: '600', textAlign: 'center', marginTop: '4px' }}>
+              <div style={{ background: '#fef9e7', border: '1px solid #e5be53', padding: '10px 12px', borderRadius: '8px', color: '#92400e', fontWeight: '600', textAlign: 'center', marginTop: '4px' }}>
                 ⏱️ Estimated verification time: 5 minutes to 2 hours.
               </div>
             </div>
@@ -4936,7 +4939,7 @@ export default function Page() {
                 padding: '12px',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #c9a04a, #e8c06a)',
+                background: 'linear-gradient(135deg, #f7d560, #e5a91a)',
                 color: '#181205',
                 fontWeight: 'bold',
                 fontSize: '14.5px',
@@ -4954,8 +4957,8 @@ export default function Page() {
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(15, 35, 66, 0.5)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -4963,16 +4966,16 @@ export default function Page() {
           padding: '20px'
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #1b281f, #0d1a12)',
-            border: '1px solid rgba(46, 204, 113, 0.4)',
+            background: '#ffffff',
+            border: '1px solid #86efac',
             borderRadius: '16px',
             maxWidth: '460px',
             width: '100%',
             padding: '28px 24px 24px',
-            color: '#fff',
+            color: '#0f2342',
             position: 'relative',
             textAlign: 'center',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.6)'
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.16)'
           }}>
             {/* Close Cross Button */}
             <button
@@ -4981,9 +4984,9 @@ export default function Page() {
                 position: 'absolute',
                 top: '16px',
                 right: '16px',
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                color: '#aaa',
+                background: '#f1f6fd',
+                border: '1px solid #cfe0f5',
+                color: '#0f2342',
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
@@ -4999,10 +5002,10 @@ export default function Page() {
             </button>
 
             <div style={{ fontSize: '48px', marginBottom: '12px' }}>🎉</div>
-            <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#2ecc71', marginBottom: '14px' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: 'bold', color: '#16a34a', marginBottom: '14px' }}>
               Account Activated!
             </h2>
-            <p style={{ fontSize: '15px', color: '#e0e6ed', lineHeight: '1.6', marginBottom: '22px' }}>
+            <p style={{ fontSize: '15px', color: '#4c6484', lineHeight: '1.6', marginBottom: '22px' }}>
               🎉 Congratulations! Your account has been approved and activated successfully. Welcome to <strong>HMHProo</strong>!
             </p>
 
@@ -5013,7 +5016,7 @@ export default function Page() {
                 padding: '12px',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #2ecc71, #27ae60)',
+                background: 'linear-gradient(135deg, #22c55e, #16a34a)',
                 color: '#fff',
                 fontWeight: 'bold',
                 fontSize: '15px',
@@ -5031,8 +5034,8 @@ export default function Page() {
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.85)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(15, 35, 66, 0.5)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -5040,16 +5043,16 @@ export default function Page() {
           padding: '20px'
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #1d1a14, #111520)',
-            border: '1px solid rgba(201, 160, 74, 0.5)',
+            background: '#ffffff',
+            border: '2px solid #e5be53',
             borderRadius: '18px',
             maxWidth: '460px',
             width: '100%',
             padding: '30px 24px 24px',
-            color: '#fff',
+            color: '#0f2342',
             position: 'relative',
             textAlign: 'center',
-            boxShadow: '0 24px 48px rgba(0, 0, 0, 0.7)'
+            boxShadow: '0 24px 48px rgba(15, 38, 72, 0.18)'
           }}>
             <button
               onClick={handleCloseTop10Modal}
@@ -5058,9 +5061,9 @@ export default function Page() {
                 position: 'absolute',
                 top: '14px',
                 right: '14px',
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                color: '#aaa',
+                background: '#f1f6fd',
+                border: '1px solid #cfe0f5',
+                color: '#0f2342',
                 width: '32px',
                 height: '32px',
                 borderRadius: '50%',
@@ -5075,33 +5078,33 @@ export default function Page() {
               ✕
             </button>
 
-            <h2 style={{ fontSize: '20px', fontWeight: '800', color: '#f3cf7a', marginBottom: '16px', letterSpacing: '0.02em' }}>
+            <h2 style={{ fontSize: '20px', fontWeight: '800', color: '#0f2342', marginBottom: '16px', letterSpacing: '0.02em' }}>
               👑 CONGRATULATIONS CHAMPION! 👑
             </h2>
 
-            <p style={{ fontSize: '15px', color: '#f1f5f9', lineHeight: '1.6', marginBottom: '14px' }}>
+            <p style={{ fontSize: '15px', color: '#0f2342', lineHeight: '1.6', marginBottom: '14px' }}>
               You have proudly secured your place among the<br />
-              <strong style={{ color: '#f3cf7a' }}>HMHProo Top 10 Official Leaders! 🏆</strong>
+              <strong style={{ color: '#b87e10' }}>HMHProo Top 10 Official Leaders! 🏆</strong>
             </p>
 
-            <p style={{ fontSize: '14px', color: '#cbd5e1', lineHeight: '1.6', marginBottom: '16px' }}>
+            <p style={{ fontSize: '14px', color: '#4c6484', lineHeight: '1.6', marginBottom: '16px' }}>
               Your dedication consistency and outstanding performance make you a valued part of our community.
             </p>
 
             <div style={{
-              background: 'rgba(201, 160, 74, 0.12)',
-              border: '1px solid rgba(201, 160, 74, 0.3)',
+              background: '#fef9e7',
+              border: '1px solid #e5be53',
               borderRadius: '10px',
               padding: '12px 14px',
               marginBottom: '16px',
-              color: '#f8e3a3',
+              color: '#92400e',
               fontWeight: '700',
               fontSize: '14.5px'
             }}>
               Keep leading. Keep inspiring. Keep growing! ✨
             </div>
 
-            <div style={{ fontSize: '13px', color: '#c9a04a', fontWeight: '600', marginBottom: '20px', letterSpacing: '0.03em' }}>
+            <div style={{ fontSize: '13px', color: '#1e40af', fontWeight: '600', marginBottom: '20px', letterSpacing: '0.03em' }}>
               HMHProo | Official Leader Recognition 💎
             </div>
 
@@ -5112,7 +5115,7 @@ export default function Page() {
                 padding: '12px',
                 borderRadius: '10px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #c9a04a, #e8c06a)',
+                background: 'linear-gradient(135deg, #f7d560, #e5a91a)',
                 color: '#181205',
                 fontWeight: 'bold',
                 fontSize: '15px',
@@ -5130,7 +5133,8 @@ export default function Page() {
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.9)',
+          backgroundColor: 'rgba(15, 35, 66, 0.55)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -5152,7 +5156,7 @@ export default function Page() {
             position: 'absolute',
             width: '500px',
             height: '500px',
-            background: 'radial-gradient(circle, rgba(201, 160, 74, 0.15) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(234, 179, 8, 0.18) 0%, transparent 70%)',
             borderRadius: '50%',
             zIndex: 0,
             pointerEvents: 'none',
@@ -5160,14 +5164,14 @@ export default function Page() {
           }} />
 
           <div style={{
-            background: 'linear-gradient(135deg, #1c1917 0%, #0c0a09 100%)',
-            border: '3px solid #c9a04a',
+            background: '#ffffff',
+            border: '2px solid #e5be53',
             borderRadius: '24px',
-            padding: '48px 32px',
+            padding: '44px 32px',
             textAlign: 'center',
             maxWidth: '420px',
             width: '90%',
-            boxShadow: '0 25px 50px -12px rgba(0,0,0,0.8), 0 0 50px rgba(201,160,74,0.4)',
+            boxShadow: '0 24px 50px rgba(15, 38, 72, 0.2)',
             animation: 'scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
             position: 'relative',
             zIndex: 1
@@ -5189,7 +5193,7 @@ export default function Page() {
             </div>
 
             <h2 style={{
-              color: '#e2b968',
+              color: '#0f2342',
               fontSize: '28px',
               fontWeight: 900,
               margin: '0 0 12px',
@@ -5207,20 +5211,20 @@ export default function Page() {
             <div style={{
               fontSize: '32px',
               fontWeight: 900,
-              color: '#ffffff',
-              background: 'linear-gradient(135deg, rgba(201, 160, 74, 0.2) 0%, rgba(201, 160, 74, 0.04) 100%)',
-              border: '2px dashed #c9a04a',
+              color: '#0f2342',
+              background: '#fef9e7',
+              border: '2px dashed #e5be53',
               padding: '16px 28px',
               borderRadius: '16px',
               margin: '0 auto 36px',
               width: 'fit-content',
-              boxShadow: '0 0 25px rgba(201, 160, 74, 0.2)',
+              boxShadow: '0 4px 16px rgba(212, 160, 36, 0.14)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               gap: '4px'
             }}>
-              <span style={{ fontSize: '14px', textTransform: 'uppercase', color: '#e2b968', fontWeight: 700, letterSpacing: '1px' }}>
+              <span style={{ fontSize: '14px', textTransform: 'uppercase', color: '#92400e', fontWeight: 700, letterSpacing: '1px' }}>
                 Total Earned
               </span>
               <span style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
@@ -5240,7 +5244,7 @@ export default function Page() {
                 fontWeight: 800,
                 fontSize: '16px',
                 borderRadius: '12px',
-                boxShadow: '0 4px 15px rgba(201, 160, 74, 0.3)'
+                boxShadow: '0 4px 15px rgba(212, 160, 36, 0.25)'
               }}
             >
               Awesome, Thanks!
@@ -5252,11 +5256,11 @@ export default function Page() {
       {showCropModal && cropImageSrc && (
         <div className="modal-bg show" style={{ zIndex: 999999 }}>
           <div className="modal" style={{ maxWidth: 500, padding: 0, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ padding: '16px 24px', borderBottom: '1px solid #333', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0 }}>Crop Picture</h3>
-              <button onClick={() => { setShowCropModal(false); setCropImageSrc(null); }} style={{ background: 'none', border: 'none', color: '#888', cursor: 'pointer', fontSize: 24 }}>&times;</button>
+            <div style={{ padding: '16px 24px', borderBottom: '1px solid #e2ecfa', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h3 style={{ margin: 0, color: '#0f2342' }}>Crop Picture</h3>
+              <button onClick={() => { setShowCropModal(false); setCropImageSrc(null); }} style={{ background: 'none', border: 'none', color: '#4c6484', cursor: 'pointer', fontSize: 24 }}>&times;</button>
             </div>
-            <div style={{ position: 'relative', width: '100%', height: 400, background: '#111' }}>
+            <div style={{ position: 'relative', width: '100%', height: 400, background: '#e2ecfa' }}>
               <Cropper
                 image={cropImageSrc}
                 crop={crop}
@@ -5269,9 +5273,9 @@ export default function Page() {
                 onCropComplete={onCropComplete}
               />
             </div>
-            <div style={{ padding: '16px 24px', background: '#1a1f2e' }}>
+            <div style={{ padding: '16px 24px', background: '#f1f6fd' }}>
               <div style={{ marginBottom: 16 }}>
-                <label style={{ color: '#ccc', fontSize: 12, marginBottom: 8, display: 'block' }}>Zoom</label>
+                <label style={{ color: '#4c6484', fontSize: 12, marginBottom: 8, display: 'block' }}>Zoom</label>
                 <input
                   type="range"
                   value={zoom}
@@ -5285,7 +5289,7 @@ export default function Page() {
               </div>
               <button
                 onClick={handleCropSave}
-                style={{ width: '100%', padding: '12px', background: 'linear-gradient(135deg, #c9a04a, #e8c06a)', color: '#181205', fontWeight: 800, border: 'none', borderRadius: 8, cursor: 'pointer' }}
+                style={{ width: '100%', padding: '12px', background: 'linear-gradient(135deg, #f7d560, #e5a91a)', color: '#181205', fontWeight: 800, border: 'none', borderRadius: 8, cursor: 'pointer' }}
               >
                 Apply Crop
               </button>
@@ -5297,20 +5301,20 @@ export default function Page() {
       {/* Withdrawal Status Popups */}
       {activeWdPopup?.type === 'pending' && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)',
+          position: 'fixed', inset: 0, background: 'rgba(15, 35, 66, 0.5)', backdropFilter: 'blur(6px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 999999, padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #1c1c24, #14141a)',
-            border: '1px solid rgba(245, 158, 11, 0.5)',
+            background: '#ffffff',
+            border: '1px solid #f59e0b',
             borderRadius: '16px', maxWidth: '440px', width: '100%', padding: '24px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.7)', color: '#fff', textAlign: 'center', position: 'relative'
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.18)', color: '#0f2342', textAlign: 'center', position: 'relative'
           }}>
             <button
               onClick={() => setActiveWdPopup(null)}
               style={{
-                position: 'absolute', top: '14px', right: '14px', background: 'rgba(255,255,255,0.1)',
-                border: 'none', color: '#aaa', width: '28px', height: '28px', borderRadius: '50%',
+                position: 'absolute', top: '14px', right: '14px', background: '#f1f6fd',
+                border: '1px solid #cfe0f5', color: '#0f2342', width: '28px', height: '28px', borderRadius: '50%',
                 cursor: 'pointer', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}
             >
@@ -5318,16 +5322,16 @@ export default function Page() {
             </button>
 
             <div style={{ fontSize: '42px', marginBottom: '8px' }}>🟡</div>
-            <h3 style={{ margin: '0 0 14px', fontSize: '19px', fontWeight: '700', color: '#f59e0b' }}>
+            <h3 style={{ margin: '0 0 14px', fontSize: '19px', fontWeight: '700', color: '#d97706' }}>
               Withdrawal Request Submitted
             </h3>
-            <div style={{ fontSize: '13.5px', color: '#e2e8f0', lineHeight: 1.6, textAlign: 'left', background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <div style={{ fontSize: '13.5px', color: '#4c6484', lineHeight: 1.6, textAlign: 'left', background: '#f1f6fd', padding: '16px', borderRadius: '10px', border: '1px solid #d0e0f4' }}>
               <p style={{ margin: '0 0 10px' }}>Your withdrawal request has been received successfully.</p>
               <p style={{ margin: '0 0 10px' }}>Your request is currently under review by our finance team.</p>
               <p style={{ margin: '0 0 10px' }}>Please wait while we verify your account and payment details.</p>
-              <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#f59e0b' }}>Status: Pending ⏳</p>
+              <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#d97706' }}>Status: Pending ⏳</p>
               <p style={{ margin: '0 0 10px' }}>Once approved, your payment will be transferred and you will receive a confirmation notification.</p>
-              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', fontStyle: 'italic' }}>*Estimated processing time 5 minutes to 2 hours*</p>
+              <p style={{ margin: 0, fontSize: '12px', color: '#7b92b0', fontStyle: 'italic' }}>*Estimated processing time 5 minutes to 2 hours*</p>
             </div>
 
             <button
@@ -5343,20 +5347,20 @@ export default function Page() {
 
       {activeWdPopup?.type === 'approved' && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)',
+          position: 'fixed', inset: 0, background: 'rgba(15, 35, 66, 0.5)', backdropFilter: 'blur(6px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 999999, padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #1c1c24, #14141a)',
-            border: '1px solid rgba(34, 197, 94, 0.5)',
+            background: '#ffffff',
+            border: '1px solid #86efac',
             borderRadius: '16px', maxWidth: '440px', width: '100%', padding: '24px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.7)', color: '#fff', textAlign: 'center', position: 'relative'
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.18)', color: '#0f2342', textAlign: 'center', position: 'relative'
           }}>
             <button
               onClick={closeNotificationWdPopup}
               style={{
-                position: 'absolute', top: '14px', right: '14px', background: 'rgba(255,255,255,0.1)',
-                border: 'none', color: '#aaa', width: '28px', height: '28px', borderRadius: '50%',
+                position: 'absolute', top: '14px', right: '14px', background: '#f1f6fd',
+                border: '1px solid #cfe0f5', color: '#0f2342', width: '28px', height: '28px', borderRadius: '50%',
                 cursor: 'pointer', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}
             >
@@ -5364,14 +5368,14 @@ export default function Page() {
             </button>
 
             <div style={{ fontSize: '42px', marginBottom: '8px' }}>✅</div>
-            <h3 style={{ margin: '0 0 14px', fontSize: '19px', fontWeight: '700', color: '#22c55e' }}>
+            <h3 style={{ margin: '0 0 14px', fontSize: '19px', fontWeight: '700', color: '#16a34a' }}>
               Withdrawal Approved
             </h3>
-            <div style={{ fontSize: '13.5px', color: '#e2e8f0', lineHeight: 1.6, textAlign: 'left', background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <p style={{ margin: '0 0 10px', fontWeight: 'bold' }}>Congratulations! Your withdrawal request has been approved.</p>
+            <div style={{ fontSize: '13.5px', color: '#4c6484', lineHeight: 1.6, textAlign: 'left', background: '#f1f6fd', padding: '16px', borderRadius: '10px', border: '1px solid #d0e0f4' }}>
+              <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#0f2342' }}>Congratulations! Your withdrawal request has been approved.</p>
               <p style={{ margin: '0 0 10px' }}>Your payment has been sent successfully.</p>
               <p style={{ margin: '0 0 10px' }}>Please check your JazzCash/EasyPaisa/Bank account.</p>
-              <p style={{ margin: 0, fontWeight: 'bold', color: '#22c55e' }}>Status: Approved ✅</p>
+              <p style={{ margin: 0, fontWeight: 'bold', color: '#16a34a' }}>Status: Approved ✅</p>
             </div>
 
             <button
@@ -5387,20 +5391,20 @@ export default function Page() {
 
       {activeWdPopup?.type === 'rejected' && (
         <div style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(8px)',
+          position: 'fixed', inset: 0, background: 'rgba(15, 35, 66, 0.5)', backdropFilter: 'blur(6px)',
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 999999, padding: '16px'
         }}>
           <div style={{
-            background: 'linear-gradient(145deg, #1c1c24, #14141a)',
-            border: '1px solid rgba(239, 68, 68, 0.5)',
+            background: '#ffffff',
+            border: '1px solid #fca5a5',
             borderRadius: '16px', maxWidth: '440px', width: '100%', padding: '24px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.7)', color: '#fff', textAlign: 'center', position: 'relative'
+            boxShadow: '0 20px 44px rgba(15, 38, 72, 0.18)', color: '#0f2342', textAlign: 'center', position: 'relative'
           }}>
             <button
               onClick={closeNotificationWdPopup}
               style={{
-                position: 'absolute', top: '14px', right: '14px', background: 'rgba(255,255,255,0.1)',
-                border: 'none', color: '#aaa', width: '28px', height: '28px', borderRadius: '50%',
+                position: 'absolute', top: '14px', right: '14px', background: '#f1f6fd',
+                border: '1px solid #cfe0f5', color: '#0f2342', width: '28px', height: '28px', borderRadius: '50%',
                 cursor: 'pointer', fontSize: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}
             >
@@ -5408,12 +5412,12 @@ export default function Page() {
             </button>
 
             <div style={{ fontSize: '42px', marginBottom: '8px' }}>❌</div>
-            <h3 style={{ margin: '0 0 14px', fontSize: '19px', fontWeight: '700', color: '#ef4444' }}>
+            <h3 style={{ margin: '0 0 14px', fontSize: '19px', fontWeight: '700', color: '#dc2626' }}>
               Withdrawal Rejected
             </h3>
-            <div style={{ fontSize: '13.5px', color: '#e2e8f0', lineHeight: 1.6, textAlign: 'left', background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <p style={{ margin: '0 0 10px', fontWeight: 'bold' }}>Unfortunately, your withdrawal request could not be approved.</p>
-              <p style={{ margin: '0 0 10px', color: '#ef4444' }}><strong>Reason:</strong> {activeWdPopup.reason || 'Account details verification failed'}</p>
+            <div style={{ fontSize: '13.5px', color: '#4c6484', lineHeight: 1.6, textAlign: 'left', background: '#fef2f2', padding: '16px', borderRadius: '10px', border: '1px solid #fecaca' }}>
+              <p style={{ margin: '0 0 10px', fontWeight: 'bold', color: '#0f2342' }}>Unfortunately, your withdrawal request could not be approved.</p>
+              <p style={{ margin: '0 0 10px', color: '#dc2626' }}><strong>Reason:</strong> {activeWdPopup.reason || 'Account details verification failed'}</p>
               <p style={{ margin: 0 }}>Please correct the issue and submit a new request.</p>
             </div>
 

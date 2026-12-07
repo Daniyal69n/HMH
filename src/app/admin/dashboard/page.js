@@ -2936,7 +2936,7 @@ export default function AdminDashboard() {
                   type="text"
                   value={editForm.name}
                   onChange={e => setEditForm(prev => ({ ...prev, name: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -2945,7 +2945,7 @@ export default function AdminDashboard() {
                   type="text"
                   value={editForm.phone}
                   onChange={e => setEditForm(prev => ({ ...prev, phone: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -2954,7 +2954,7 @@ export default function AdminDashboard() {
                   type="email"
                   value={editForm.email}
                   onChange={e => setEditForm(prev => ({ ...prev, email: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -2964,7 +2964,7 @@ export default function AdminDashboard() {
                   placeholder="Set new password..."
                   value={editForm.password}
                   onChange={e => setEditForm(prev => ({ ...prev, password: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 />
               </div>
             </div>
@@ -2978,7 +2978,7 @@ export default function AdminDashboard() {
                   value={editForm.uplineId}
                   onChange={e => setEditForm(prev => ({ ...prev, uplineId: e.target.value }))}
                   onBlur={e => handleCheckUplineId(e.target.value)}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -2987,7 +2987,7 @@ export default function AdminDashboard() {
                   type="text"
                   readOnly
                   value={editForm.uplineName}
-                  style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', padding: '8px 12px', borderRadius: '6px', color: 'var(--text-dim)', cursor: 'not-allowed' }}
+                  style={{ background: '#e2ecfa', border: '1px solid #cfe0f5', padding: '8px 12px', borderRadius: '6px', color: '#4c6484', cursor: 'not-allowed' }}
                 />
               </div>
             </div>
@@ -3003,7 +3003,7 @@ export default function AdminDashboard() {
                   type="number"
                   value={editForm.balance}
                   onChange={e => setEditForm(prev => ({ ...prev, balance: parseFloat(e.target.value) || 0 }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3013,7 +3013,7 @@ export default function AdminDashboard() {
                   placeholder="Enter total earnings..."
                   value={editForm.customTotalEarnings}
                   onChange={e => setEditForm(prev => ({ ...prev, customTotalEarnings: e.target.value, earnBalance: parseFloat(e.target.value) || 0 }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3023,7 +3023,7 @@ export default function AdminDashboard() {
                   placeholder="Enter my rewards..."
                   value={editForm.totalCommissionEarned}
                   onChange={e => setEditForm(prev => ({ ...prev, totalCommissionEarned: parseFloat(e.target.value) || 0 }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3033,7 +3033,7 @@ export default function AdminDashboard() {
                   placeholder="Enter total withdrawals..."
                   value={editForm.customTotalWithdrawals}
                   onChange={e => setEditForm(prev => ({ ...prev, customTotalWithdrawals: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3043,7 +3043,7 @@ export default function AdminDashboard() {
                   placeholder="Enter my salary..."
                   value={editForm.customMySalary}
                   onChange={e => setEditForm(prev => ({ ...prev, customMySalary: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
             </div>
@@ -3058,7 +3058,7 @@ export default function AdminDashboard() {
                   placeholder="Use actual..."
                   value={editForm.customDirectReferrals}
                   onChange={e => setEditForm(prev => ({ ...prev, customDirectReferrals: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3068,7 +3068,7 @@ export default function AdminDashboard() {
                   placeholder="Use actual..."
                   value={editForm.customIndirectReferrals}
                   onChange={e => setEditForm(prev => ({ ...prev, customIndirectReferrals: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '10px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '10px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
               </div>
             </div>
@@ -3084,7 +3084,7 @@ export default function AdminDashboard() {
                   placeholder="Nil (use plan default)"
                   value={editForm.customAdEarning}
                   onChange={e => setEditForm(prev => ({ ...prev, customAdEarning: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid rgba(201,160,74,0.4)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #e5be53', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 />
                 <span style={{ fontSize: '11px', color: 'var(--text-faint)' }}>Leave empty = user earns based on their plan. Set a $ amount to override their ad reward.</span>
               </div>
@@ -3113,7 +3113,7 @@ export default function AdminDashboard() {
                       return updated;
                     });
                   }}
-                  style={{ background: 'var(--bg)', border: '1px solid rgba(201,160,74,0.4)', padding: '8px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #e5be53', padding: '8px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 >
                   <option value="locked">🔒 Locked (Level 1 required)</option>
                   <option value="unlocked">🔓 Unlocked (Bypass Level 1)</option>
@@ -3137,7 +3137,7 @@ export default function AdminDashboard() {
                   disabled={(editForm.level || 1) <= 1 && !editForm.adWatchUnlocked}
                   value={editForm.adWatchDaysLeft}
                   onChange={e => setEditForm(prev => ({ ...prev, adWatchDaysLeft: parseInt(e.target.value) || 0 }))}
-                  style={{ background: 'var(--bg)', border: '1px solid rgba(201,160,74,0.4)', padding: '8px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px', opacity: ((editForm.level || 1) <= 1 && !editForm.adWatchUnlocked) ? 0.6 : 1 }}
+                  style={{ background: '#f1f6fd', border: '1px solid #e5be53', padding: '8px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px', opacity: ((editForm.level || 1) <= 1 && !editForm.adWatchUnlocked) ? 0.6 : 1 }}
                 />
                 <span style={{ fontSize: '11px', color: 'var(--text-faint)' }}>
                   {(editForm.level || 1) <= 1 && !editForm.adWatchUnlocked
@@ -3151,7 +3151,7 @@ export default function AdminDashboard() {
                   type="number"
                   value={editForm.totalAdWatchDays}
                   onChange={e => setEditForm(prev => ({ ...prev, totalAdWatchDays: parseInt(e.target.value) || 0 }))}
-                  style={{ background: 'var(--bg)', border: '1px solid rgba(201,160,74,0.4)', padding: '8px 12px', borderRadius: '6px', color: '#fff', fontSize: '14px' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #e5be53', padding: '8px 12px', borderRadius: '6px', color: '#0f2342', fontSize: '14px' }}
                 />
                 <span style={{ fontSize: '11px', color: 'var(--text-faint)' }}>Total accumulated ad watching days.</span>
               </div>
@@ -3165,7 +3165,7 @@ export default function AdminDashboard() {
                 <select
                   value={editForm.customSpinReward}
                   onChange={e => setEditForm(prev => ({ ...prev, customSpinReward: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid rgba(201,160,74,0.4)', padding: '8px 12px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #e5be53', padding: '8px 12px', borderRadius: '6px', color: '#0f2342' }}
                 >
                   <option value="nil">Nil (Use Random Default)</option>
                   <option value="1$">1$</option>
@@ -3189,7 +3189,7 @@ export default function AdminDashboard() {
                 <select
                   value={editForm.status}
                   onChange={e => setEditForm(prev => ({ ...prev, status: e.target.value }))}
-                  style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '6px', color: '#fff' }}
+                  style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '6px', color: '#0f2342' }}
                 >
                   <option value="approved">Approved</option>
                   <option value="pending">Pending</option>
@@ -3204,7 +3204,7 @@ export default function AdminDashboard() {
                   onChange={e => setEditForm(prev => ({ ...prev, isBlocked: e.target.checked }))}
                   style={{ width: '16px', height: '16px' }}
                 />
-                <label htmlFor="edit_isBlocked" style={{ fontSize: '13px', color: '#fff', cursor: 'pointer' }}>Suspended</label>
+                <label htmlFor="edit_isBlocked" style={{ fontSize: '13px', color: '#0f2342', cursor: 'pointer' }}>Suspended</label>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', height: '100%', paddingTop: '16px' }}>
                 <input
@@ -3214,7 +3214,7 @@ export default function AdminDashboard() {
                   onChange={e => setEditForm(prev => ({ ...prev, isAdmin: e.target.checked }))}
                   style={{ width: '16px', height: '16px' }}
                 />
-                <label htmlFor="edit_isAdmin" style={{ fontSize: '13px', color: '#fff', cursor: 'pointer' }}>Is Admin</label>
+                <label htmlFor="edit_isAdmin" style={{ fontSize: '13px', color: '#0f2342', cursor: 'pointer' }}>Is Admin</label>
               </div>
             </div>
 
@@ -3237,7 +3237,7 @@ export default function AdminDashboard() {
                         amount: matchedPlan ? parseFloat(matchedPlan.investAmount.replace(/[^0-9.]/g, '')) || 0 : 0
                       }))
                     }}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px', borderRadius: '4px', color: '#0f2342' }}
                   >
                     <option value="">-- Choose Plan --</option>
                     {samplePlans.map(p => (
@@ -3251,7 +3251,7 @@ export default function AdminDashboard() {
                     type="number"
                     value={newPlanToAdd.amount}
                     onChange={e => setNewPlanToAdd(prev => ({ ...prev, amount: parseFloat(e.target.value) || 0 }))}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px', borderRadius: '4px', color: '#0f2342' }}
                   />
                 </div>
                 <div>
@@ -3259,7 +3259,7 @@ export default function AdminDashboard() {
                   <select
                     value={newPlanToAdd.status}
                     onChange={e => setNewPlanToAdd(prev => ({ ...prev, status: e.target.value }))}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px', borderRadius: '4px', color: '#0f2342' }}
                   >
                     <option value="active">Active</option>
                     <option value="pending">Pending</option>
@@ -3273,7 +3273,7 @@ export default function AdminDashboard() {
                     type="date"
                     value={newPlanToAdd.startDate}
                     onChange={e => setNewPlanToAdd(prev => ({ ...prev, startDate: e.target.value }))}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '5px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '5px', borderRadius: '4px', color: '#0f2342' }}
                   />
                 </div>
                 <button
@@ -3324,7 +3324,7 @@ export default function AdminDashboard() {
                         updated[index].status = e.target.value
                         setEditForm(prev => ({ ...prev, investmentPlans: updated }))
                       }}
-                      style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '4px 8px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                      style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '4px 8px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                     >
                       <option value="pending">Pending</option>
                       <option value="active">Active</option>
@@ -3358,7 +3358,7 @@ export default function AdminDashboard() {
                     type="number"
                     value={newWdToAdd.amount}
                     onChange={e => setNewWdToAdd(prev => ({ ...prev, amount: parseFloat(e.target.value) || 0 }))}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px', borderRadius: '4px', color: '#0f2342' }}
                   />
                 </div>
                 <div>
@@ -3366,7 +3366,7 @@ export default function AdminDashboard() {
                   <select
                     value={newWdToAdd.status}
                     onChange={e => setNewWdToAdd(prev => ({ ...prev, status: e.target.value }))}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px', borderRadius: '4px', color: '#0f2342' }}
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -3379,7 +3379,7 @@ export default function AdminDashboard() {
                     type="date"
                     value={newWdToAdd.date}
                     onChange={e => setNewWdToAdd(prev => ({ ...prev, date: e.target.value }))}
-                    style={{ width: '100%', background: 'var(--bg)', border: '1px solid var(--border)', padding: '5px', borderRadius: '4px', color: '#fff' }}
+                    style={{ width: '100%', background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '5px', borderRadius: '4px', color: '#0f2342' }}
                   />
                 </div>
                 <button
@@ -3427,7 +3427,7 @@ export default function AdminDashboard() {
                         updated[index].status = e.target.value
                         setEditForm(prev => ({ ...prev, withdrawHistory: updated }))
                       }}
-                      style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '4px 8px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                      style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '4px 8px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                     >
                       <option value="pending">Pending</option>
                       <option value="approved">Approved</option>
@@ -3462,7 +3462,7 @@ export default function AdminDashboard() {
                     placeholder="Member's full name"
                     value={networkMemberForm.name}
                     onChange={e => setNetworkMemberForm(prev => ({ ...prev, name: e.target.value }))}
-                    style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                    style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3472,7 +3472,7 @@ export default function AdminDashboard() {
                     placeholder="Member's email"
                     value={networkMemberForm.email}
                     onChange={e => setNetworkMemberForm(prev => ({ ...prev, email: e.target.value }))}
-                    style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                    style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3482,7 +3482,7 @@ export default function AdminDashboard() {
                     placeholder="03*********"
                     value={networkMemberForm.phone}
                     onChange={e => setNetworkMemberForm(prev => ({ ...prev, phone: e.target.value }))}
-                    style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                    style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3492,7 +3492,7 @@ export default function AdminDashboard() {
                     placeholder="Password"
                     value={networkMemberForm.password}
                     onChange={e => setNetworkMemberForm(prev => ({ ...prev, password: e.target.value }))}
-                    style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                    style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -3500,7 +3500,7 @@ export default function AdminDashboard() {
                   <select
                     value={networkMemberForm.level}
                     onChange={e => setNetworkMemberForm(prev => ({ ...prev, level: e.target.value }))}
-                    style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                    style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                   >
                     <option value="A">Level A (Direct Referral)</option>
                     <option value="B">Level B (Indirect Referral)</option>
@@ -3523,7 +3523,7 @@ export default function AdminDashboard() {
                         else if (name === 'Legend') amount = '50000';
                         setNetworkMemberForm(prev => ({ ...prev, planName: name, planAmount: amount }));
                       }}
-                      style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                      style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                     >
                       <option value="Free">Free Plan (Rs0)</option>
                       <option value="Basic">Basic Plan (Rs1,000)</option>
@@ -3540,7 +3540,7 @@ export default function AdminDashboard() {
                       type="number"
                       value={networkMemberForm.planAmount}
                       onChange={e => setNetworkMemberForm(prev => ({ ...prev, planAmount: e.target.value }))}
-                      style={{ background: 'var(--bg)', border: '1px solid var(--border)', padding: '6px 10px', borderRadius: '4px', color: '#fff', fontSize: '12px' }}
+                      style={{ background: '#f1f6fd', border: '1px solid #cfe0f5', padding: '6px 10px', borderRadius: '4px', color: '#0f2342', fontSize: '12px' }}
                     />
                   </div>
                 </div>
@@ -3562,7 +3562,7 @@ export default function AdminDashboard() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
                 {/* Level A */}
                 <div>
-                  <h5 style={{ margin: '0 0 6px', fontSize: '12.5px', color: '#fff' }}>
+                  <h5 style={{ margin: '0 0 6px', fontSize: '12.5px', color: '#0f2342' }}>
                     👤 Level A - Direct Referrals ({editUserTeamData.levelA?.count || 0})
                   </h5>
                   {editUserTeamData.levelA?.members?.length === 0 ? (
@@ -3586,7 +3586,7 @@ export default function AdminDashboard() {
 
                 {/* Level B */}
                 <div>
-                  <h5 style={{ margin: '0 0 6px', fontSize: '12.5px', color: '#fff' }}>
+                  <h5 style={{ margin: '0 0 6px', fontSize: '12.5px', color: '#0f2342' }}>
                     🔗 Level B - Indirect Referrals ({editUserTeamData.levelB?.count || 0})
                   </h5>
                   {editUserTeamData.levelB?.members?.length === 0 ? (
@@ -3610,7 +3610,7 @@ export default function AdminDashboard() {
 
                 {/* Level C */}
                 <div>
-                  <h5 style={{ margin: '0 0 6px', fontSize: '12.5px', color: '#fff' }}>
+                  <h5 style={{ margin: '0 0 6px', fontSize: '12.5px', color: '#0f2342' }}>
                     🔗 Level C - Downline Referrals ({editUserTeamData.levelC?.count || 0})
                   </h5>
                   {editUserTeamData.levelC?.members?.length === 0 ? (
@@ -4008,11 +4008,11 @@ export default function AdminDashboard() {
                 placeholder="Brief summary of what this course covers..."
                 style={{
                   width: '100%',
-                  background: 'var(--panel-2, #161d2e)',
-                  border: '1px solid rgba(255,255,255,0.08)',
+                  background: '#f1f6fd',
+                  border: '1px solid #cfe0f5',
                   borderRadius: '8px',
                   padding: '10px',
-                  color: 'var(--text, #f2eee4)',
+                  color: '#0f2342',
                   fontSize: '14px',
                   minHeight: '80px',
                   outline: 'none',
@@ -4254,15 +4254,15 @@ export default function AdminDashboard() {
                   <div style={{ fontSize: '12px', color: '#aaa', fontWeight: 600, letterSpacing: '0.05em' }}>
                     💳 TRANSACTION ID (TRX ID):
                   </div>
-                  <div style={{ fontSize: '15px', color: '#f1c40f', fontWeight: 'bold', fontFamily: 'monospace', letterSpacing: '1px' }}>
-                    {req.trxId ? req.trxId : <span style={{ color: '#888', fontStyle: 'italic', fontWeight: 'normal', fontSize: '13px' }}>Not Provided (Older Request)</span>}
+                  <div style={{ fontSize: '15px', color: '#b87e10', fontWeight: 'bold', fontFamily: 'monospace', letterSpacing: '1px' }}>
+                    {req.trxId ? req.trxId : <span style={{ color: '#7b92b0', fontStyle: 'italic', fontWeight: 'normal', fontSize: '13px' }}>Not Provided (Older Request)</span>}
                   </div>
                 </div>
 
                 {/* Payment Receipt */}
                 {req.screenshotData ? (
-                  <div style={{ margin: '14px 0', padding: '12px', background: 'rgba(255,255,255,0.04)', borderRadius: 10, border: '1px solid rgba(255,255,255,0.08)' }}>
-                    <div style={{ fontSize: 11, color: '#9598a3', marginBottom: 8, fontWeight: 600, letterSpacing: '0.06em' }}>PAYMENT RECEIPT</div>
+                  <div style={{ margin: '14px 0', padding: '12px', background: '#f1f6fd', borderRadius: 10, border: '1px solid #cfe0f5' }}>
+                    <div style={{ fontSize: 11, color: '#4c6484', marginBottom: 8, fontWeight: 600, letterSpacing: '0.06em' }}>PAYMENT RECEIPT</div>
                     <img
                       src={req.screenshotData}
                       alt="Payment receipt"
@@ -4273,16 +4273,16 @@ export default function AdminDashboard() {
                         objectFit: 'cover',
                         borderRadius: 8,
                         cursor: 'zoom-in',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        border: '1px solid #d0e0f4',
                         display: 'block'
                       }}
                     />
-                    <div style={{ textAlign: 'center', fontSize: 11, color: '#c9a04a', marginTop: 6, cursor: 'pointer' }} onClick={() => setPreviewReceiptUrl(req.screenshotData)}>
+                    <div style={{ textAlign: 'center', fontSize: 11, color: '#2563eb', fontWeight: 600, marginTop: 6, cursor: 'pointer' }} onClick={() => setPreviewReceiptUrl(req.screenshotData)}>
                       🔍 Click to view full receipt
                     </div>
                   </div>
                 ) : (
-                  <div style={{ margin: '14px 0', padding: '10px 12px', background: 'rgba(255,255,255,0.03)', borderRadius: 8, border: '1px dashed rgba(255,255,255,0.1)', fontSize: 12, color: '#666', textAlign: 'center' }}>
+                  <div style={{ margin: '14px 0', padding: '10px 12px', background: '#f4f8fe', borderRadius: 8, border: '1px dashed #cfe0f5', fontSize: 12, color: '#7b92b0', textAlign: 'center' }}>
                     No receipt uploaded
                   </div>
                 )}
@@ -4940,7 +4940,7 @@ export default function AdminDashboard() {
                     value={stRemark}
                     onChange={(e) => setStRemark(e.target.value)}
                     placeholder="Enter your remarks here..."
-                    style={{ width: '100%', minHeight: '100px', background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px', color: '#fff', marginBottom: '20px' }}
+                    style={{ width: '100%', minHeight: '100px', background: '#f1f6fd', border: '1px solid #cfe0f5', borderRadius: '8px', padding: '12px', color: '#0f2342', marginBottom: '20px' }}
                   />
                   <div style={{ display: 'flex', gap: '10px' }}>
                     <button className={`${styles.btn} ${styles.btnGreen}`} style={{ flex: 1 }} onClick={() => updateSocialTaskStatus(stCurrentSub.phone, stCurrentSub._id, 'reviewed')}>
@@ -4954,13 +4954,13 @@ export default function AdminDashboard() {
 
           {/* Screenshot Preview Modal */}
           {stPreviewImage && (
-            <div className={styles.modalOverlay} onClick={() => setStPreviewImage(null)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', height: '100vh', zIndex: 99999, background: 'rgba(0,0,0,0.82)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-              <div className={styles.modalContent} style={{ position: 'relative', width: '90vw', maxWidth: '520px', maxHeight: '88vh', padding: 0, background: '#121826', border: '1px solid var(--gold)', borderRadius: '14px', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 48px rgba(0,0,0,0.9)', overflow: 'hidden' }} onClick={e => e.stopPropagation()}>
-                <div style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.1)', background: '#161d2e' }}>
-                  <h3 style={{ margin: 0, fontSize: '16px', color: 'var(--gold)', fontWeight: '600' }}>Screenshot Preview</h3>
-                  <button onClick={() => setStPreviewImage(null)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', fontSize: '20px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '50%' }}>×</button>
+            <div className={styles.modalOverlay} onClick={() => setStPreviewImage(null)} style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, width: '100vw', height: '100vh', zIndex: 99999, background: 'rgba(15, 35, 66, 0.5)', backdropFilter: 'blur(5px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+              <div className={styles.modalContent} style={{ position: 'relative', width: '90vw', maxWidth: '520px', maxHeight: '88vh', padding: 0, background: '#ffffff', border: '1px solid #cfe0f5', borderRadius: '14px', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 48px rgba(15, 38, 72, 0.2)', overflow: 'hidden' }} onClick={e => e.stopPropagation()}>
+                <div style={{ padding: '14px 18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #e2ecfa', background: '#f8fbff' }}>
+                  <h3 style={{ margin: 0, fontSize: '16px', color: '#0f2342', fontWeight: '700' }}>Screenshot Preview</h3>
+                  <button onClick={() => setStPreviewImage(null)} style={{ background: '#eff6ff', border: '1px solid #bfdbfe', color: '#0f2342', fontSize: '20px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '32px', height: '32px', borderRadius: '50%' }}>×</button>
                 </div>
-                <div style={{ flex: 1, overflow: 'auto', padding: '16px', display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#0a0e17' }}>
+                <div style={{ flex: 1, overflow: 'auto', padding: '16px', display: 'flex', justifyContent: 'center', alignItems: 'center', background: '#f1f6fd' }}>
                   <img src={stPreviewImage} alt="Task Screenshot" style={{ maxWidth: '100%', maxHeight: '72vh', objectFit: 'contain', borderRadius: '8px' }} />
                 </div>
               </div>
@@ -5387,11 +5387,11 @@ export default function AdminDashboard() {
                 maxLength={1000}
                 style={{
                   width: '100%',
-                  background: 'var(--bg)',
-                  border: '1px solid var(--border)',
+                  background: '#f1f6fd',
+                  border: '1px solid #cfe0f5',
                   borderRadius: '8px',
                   padding: '10px 12px',
-                  color: 'var(--text)',
+                  color: '#0f2342',
                   resize: 'vertical'
                 }}
               />
@@ -5449,8 +5449,8 @@ export default function AdminDashboard() {
                   <div
                     key={item.id}
                     style={{
-                      background: 'rgba(255,255,255,0.03)',
-                      border: '1px solid var(--border)',
+                      background: '#f4f8fe',
+                      border: '1px solid #cfe0f5',
                       borderRadius: '10px',
                       padding: '14px 16px',
                       display: 'flex',

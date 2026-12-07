@@ -1,6 +1,18 @@
 import mongoose from 'mongoose';
+import dns from 'node:dns';
 
 const MONGODB_URI = process.env.MONGODB_URI;
+
+const PUBLIC_DNS_SERVERS = ['8.8.8.8', '1.1.1.1'];
+
+function ensureSrvDns() {
+  try {
+    const servers = dns.getServers();
+    if (!servers.length || servers.every((s) => s === '127.0.0.1' || s === '::1')) {
+      dns.setServers(PUBLIC_DNS_SERVERS);
+    }
+  } catch (_) {}
+}
 
 if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
@@ -52,7 +64,19 @@ async function connectDB() {
     heartbeatFrequencyMS: 5000,
   };
 
-  cached.promise = mongoose.connect(MONGODB_URI, opts).then((m) => {
+  ensureSrvDns();
+
+  cached.promise = mongoose.connect(MONGODB_URI, opts).catch(async (err) => {
+    if (err?.message && err.message.includes('querySrv')) {
+      try {
+        dns.setServers(PUBLIC_DNS_SERVERS);
+        return await mongoose.connect(MONGODB_URI, opts);
+      } catch (retryErr) {
+        err = retryErr;
+      }
+    }
+    throw err;
+  }).then((m) => {
     console.log('[MongoDB] Connected ✅');
     return m;
   }).catch((err) => {

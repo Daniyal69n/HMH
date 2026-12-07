@@ -83,12 +83,12 @@ export default function LandingView() {
   }
 
   return (
-    <div className="meridian" style={{ minHeight: '100vh', background: 'radial-gradient(1200px 600px at 15% -10%, rgba(201,160,74,0.08), transparent 60%), #0b0d12' }}>
+    <div className="meridian" style={{ minHeight: '100vh', background: 'radial-gradient(1100px 600px at 10% -5%, rgba(59, 130, 246, 0.14), transparent 55%), radial-gradient(900px 500px at 90% 10%, rgba(212, 160, 36, 0.08), transparent 55%), linear-gradient(180deg, #f4f9ff 0%, #e7f0fb 100%)' }}>
 
       {/* ── Top Nav ── */}
       <nav style={{
         position: 'sticky', top: 0, zIndex: 100,
-        background: scrolled ? 'rgba(11,13,18,0.95)' : 'rgba(11,13,18,0.7)',
+        background: scrolled ? 'rgba(255,255,255,0.95)' : 'rgba(255,255,255,0.82)',
         backdropFilter: 'blur(18px)',
         borderBottom: '1px solid var(--border-soft)',
         padding: '0 5%',
@@ -96,9 +96,9 @@ export default function LandingView() {
         height: '68px', transition: 'all 0.3s ease'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <img src="/logo.jpg" alt="HMHPro" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid var(--gold)' }} />
+          <img src="/logo.jpg" alt="HMHPro" style={{ width: '40px', height: '40px', borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #d4a024' }} />
           <div>
-            <div style={{ fontWeight: 700, fontSize: '18px', color: 'var(--gold-bright)', lineHeight: 1.1 }}>HMHPro</div>
+            <div style={{ fontWeight: 700, fontSize: '18px', color: '#0f2342', lineHeight: 1.1 }}>HMHPro</div>
             <div style={{ fontSize: '11px', color: 'var(--text-faint)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Earning Platform</div>
           </div>
         </div>
@@ -107,8 +107,8 @@ export default function LandingView() {
           <button
             onClick={() => setCurrency(c => c === 'PKR' ? 'USD' : 'PKR')}
             style={{
-              background: 'rgba(201,160,74,0.12)', border: '1px solid rgba(201,160,74,0.3)',
-              color: 'var(--gold-bright)', borderRadius: '8px', padding: '6px 14px',
+              background: '#e0edff', border: '1px solid #bfdbfe',
+              color: '#1e40af', borderRadius: '8px', padding: '6px 14px',
               fontSize: '13px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px',
               fontFamily: 'inherit'
             }}
@@ -117,9 +117,9 @@ export default function LandingView() {
           </button>
           <Link href="/login" style={{
             padding: '9px 24px', borderRadius: '8px',
-            background: 'linear-gradient(135deg, var(--gold), var(--gold-bright))',
-            color: '#0b0d12', fontSize: '14px', fontWeight: 700, textDecoration: 'none',
-            boxShadow: '0 4px 16px rgba(201,160,74,0.3)'
+            background: 'linear-gradient(135deg, #f7d560, #e5a91a)',
+            color: '#181205', fontSize: '14px', fontWeight: 700, textDecoration: 'none',
+            boxShadow: '0 4px 16px rgba(212,160,36,0.28)'
           }}>
             Sign In
           </Link>
@@ -130,16 +130,16 @@ export default function LandingView() {
       <section style={{ textAlign: 'center', padding: '70px 5% 40px', maxWidth: '980px', margin: '0 auto' }}>
         <div style={{
           display: 'inline-flex', alignItems: 'center', gap: '8px',
-          background: 'rgba(201,160,74,0.1)', border: '1px solid rgba(201,160,74,0.3)',
+          background: '#fef7db', border: '1px solid #e5be53',
           borderRadius: '100px', padding: '6px 18px', marginBottom: '24px',
-          fontSize: '13.5px', color: 'var(--gold)', fontWeight: 600
+          fontSize: '13.5px', color: '#92400e', fontWeight: 600
         }}>
           🏆 Number #1 Earning Platform in Pakistan
         </div>
 
         <h1 style={{
           fontSize: 'clamp(32px, 5.5vw, 58px)', fontWeight: 800, lineHeight: 1.15,
-          color: '#ffffff', margin: '0 0 18px', fontFamily: 'var(--font-fraunces, serif)'
+          color: '#0f2342', margin: '0 0 18px', fontFamily: 'var(--font-fraunces, serif)'
         }}>
           Choose the plan that&apos;s right for you.
         </h1>
@@ -159,21 +159,21 @@ export default function LandingView() {
                 key={plan.name}
                 style={{
                   background: 'var(--surface)',
-                  border: plan.isPopular ? '1.5px solid rgba(201,160,74,0.5)' : '1px solid var(--border)',
+                  border: plan.isPopular ? '1.5px solid #e5be53' : '1px solid var(--border)',
                   borderRadius: '18px', padding: '30px 24px', position: 'relative',
                   display: 'flex', flexDirection: 'column',
-                  boxShadow: plan.isPopular ? '0 8px 32px rgba(201,160,74,0.12)' : '0 4px 20px rgba(0,0,0,0.25)',
+                  boxShadow: plan.isPopular ? '0 10px 30px rgba(212,160,36,0.16)' : '0 6px 20px rgba(15,38,72,0.06)',
                   transition: 'all 0.25s ease'
                 }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.borderColor = 'var(--gold)' }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.borderColor = plan.isPopular ? 'rgba(201,160,74,0.5)' : 'var(--border)' }}
+                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-4px)'; e.currentTarget.style.borderColor = '#2563eb' }}
+                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.borderColor = plan.isPopular ? '#e5be53' : 'var(--border)' }}
               >
                 {plan.badge && (
                   <div style={{
                     position: 'absolute', top: '-13px', left: '50%', transform: 'translateX(-50%)',
-                    background: 'linear-gradient(135deg, var(--gold), var(--gold-bright))', color: '#0b0d12',
+                    background: 'linear-gradient(135deg, #f7d560, #e5a91a)', color: '#181205',
                     padding: '4px 16px', borderRadius: '100px', fontSize: '12px', fontWeight: 700, whiteSpace: 'nowrap',
-                    boxShadow: '0 4px 12px rgba(201,160,74,0.4)'
+                    boxShadow: '0 4px 12px rgba(212,160,36,0.3)'
                   }}>
                     {plan.badge}
                   </div>
@@ -219,15 +219,15 @@ export default function LandingView() {
                   onClick={() => handleGetStarted(plan.name)}
                   style={{
                     width: '100%', padding: '14px', borderRadius: '10px',
-                    border: plan.isPopular ? 'none' : '1px solid var(--border)',
-                    background: plan.isPopular ? 'linear-gradient(135deg, var(--gold), var(--gold-bright))' : 'var(--surface-2)',
-                    color: plan.isPopular ? '#0b0d12' : 'var(--text)',
+                    border: plan.isPopular ? 'none' : '1px solid #bfdbfe',
+                    background: plan.isPopular ? 'linear-gradient(135deg, #f7d560, #e5a91a)' : '#eff6ff',
+                    color: plan.isPopular ? '#181205' : '#1e40af',
                     fontWeight: 700, fontSize: '15px', cursor: 'pointer', transition: 'all 0.2s ease',
-                    boxShadow: plan.isPopular ? '0 4px 18px rgba(201,160,74,0.3)' : 'none',
+                    boxShadow: plan.isPopular ? '0 4px 18px rgba(212,160,36,0.28)' : 'none',
                     fontFamily: 'inherit'
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, var(--gold), var(--gold-bright))'; e.currentTarget.style.color = '#0b0d12'; e.currentTarget.style.boxShadow = '0 6px 22px rgba(201,160,74,0.4)' }}
-                  onMouseLeave={e => { if (!plan.isPopular) { e.currentTarget.style.background = 'var(--surface-2)'; e.currentTarget.style.color = 'var(--text)'; e.currentTarget.style.boxShadow = 'none' } }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'linear-gradient(135deg, #f7d560, #e5a91a)'; e.currentTarget.style.color = '#181205'; e.currentTarget.style.boxShadow = '0 6px 20px rgba(212,160,36,0.32)' }}
+                  onMouseLeave={e => { if (!plan.isPopular) { e.currentTarget.style.background = '#eff6ff'; e.currentTarget.style.color = '#1e40af'; e.currentTarget.style.boxShadow = 'none' } }}
                 >
                   Get Started
                 </button>
@@ -240,8 +240,8 @@ export default function LandingView() {
       {/* ── Footer ── */}
       <footer style={{ borderTop: '1px solid var(--border-soft)', padding: '30px 5%', textAlign: 'center', color: 'var(--text-faint)', fontSize: '13.5px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
-          <img src="/logo.jpg" alt="HMHPro" style={{ width: '24px', height: '24px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--gold)' }} />
-          <span style={{ fontWeight: 700, color: 'var(--gold-bright)' }}>HMHPro</span>
+          <img src="/logo.jpg" alt="HMHPro" style={{ width: '24px', height: '24px', borderRadius: '50%', objectFit: 'cover', border: '1px solid #d4a024' }} />
+          <span style={{ fontWeight: 700, color: '#0f2342' }}>HMHPro</span>
         </div>
         <div>© {new Date().getFullYear()} HMHPro. All rights reserved. Pakistan&apos;s #1 Earning Platform.</div>
       </footer>
