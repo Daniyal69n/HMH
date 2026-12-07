@@ -248,6 +248,13 @@ export default function AdminDashboard() {
   const [mysteryBoxesEnabled, setMysteryBoxesEnabled] = useState(true)
   const [editingBox, setEditingBox] = useState(null)
 
+  // ─── Broadcast Notifications state ──────────────────────────────────────
+  const [adminNotifications, setAdminNotifications] = useState([])
+  const [notifTitle, setNotifTitle] = useState('')
+  const [notifDescription, setNotifDescription] = useState('')
+  const [notifSubmitting, setNotifSubmitting] = useState(false)
+  const [notifLoading, setNotifLoading] = useState(false)
+
   useEffect(() => {
     // Lazy load mystery boxes only when needed
     // Commenting out to improve initial page load speed
@@ -1530,6 +1537,26 @@ export default function AdminDashboard() {
         }
       }
       loadAppSettings()
+    }
+  }, [isAdminLoggedIn, activeTab])
+
+  useEffect(() => {
+    if (isAdminLoggedIn && activeTab === 'notifications') {
+      const loadNotifications = async () => {
+        setNotifLoading(true)
+        try {
+          const res = await fetch('/api/notifications')
+          if (res.ok) {
+            const data = await res.json()
+            setAdminNotifications(Array.isArray(data.notifications) ? data.notifications : [])
+          }
+        } catch (error) {
+          console.warn('Error loading notifications:', error)
+        } finally {
+          setNotifLoading(false)
+        }
+      }
+      loadNotifications()
     }
   }, [isAdminLoggedIn, activeTab])
 
@@ -5327,6 +5354,148 @@ export default function AdminDashboard() {
             >
               📥 Save Receipt
             </button>
+          </div>
+        </div>
+      )}
+
+      {activeTab === 'notifications' && (
+        <div style={{ maxWidth: '720px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div className={styles.panel} style={{ padding: '24px' }}>
+            <h2 style={{ marginBottom: '8px', color: 'var(--gold)' }}>Send Notification</h2>
+            <p style={{ color: 'var(--text-dim)', marginBottom: '20px' }}>
+              Broadcast a notification with title and description to all users&apos; bell icon.
+            </p>
+
+            <div className={styles.field}>
+              <label>Title</label>
+              <input
+                type="text"
+                value={notifTitle}
+                onChange={e => setNotifTitle(e.target.value)}
+                placeholder="Enter notification title..."
+                maxLength={150}
+              />
+            </div>
+
+            <div className={styles.field}>
+              <label>Description</label>
+              <textarea
+                rows={4}
+                value={notifDescription}
+                onChange={e => setNotifDescription(e.target.value)}
+                placeholder="Enter notification message for all users..."
+                maxLength={1000}
+                style={{
+                  width: '100%',
+                  background: 'var(--bg)',
+                  border: '1px solid var(--border)',
+                  borderRadius: '8px',
+                  padding: '10px 12px',
+                  color: 'var(--text)',
+                  resize: 'vertical'
+                }}
+              />
+            </div>
+
+            <button
+              className={`${styles.btn} ${styles.btnGold}`}
+              disabled={notifSubmitting}
+              onClick={async () => {
+                if (!notifTitle.trim() || !notifDescription.trim()) {
+                  showError('Please enter both title and description')
+                  return
+                }
+                setNotifSubmitting(true)
+                try {
+                  const res = await fetch('/api/notifications', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      title: notifTitle.trim(),
+                      description: notifDescription.trim()
+                    })
+                  })
+                  const data = await res.json()
+                  if (res.ok && data.success) {
+                    setAdminNotifications(Array.isArray(data.notifications) ? data.notifications : [])
+                    setNotifTitle('')
+                    setNotifDescription('')
+                    showSuccess('Notification sent to all users!')
+                  } else {
+                    showError(data.error || 'Failed to send notification')
+                  }
+                } catch (err) {
+                  showError('Network error while sending notification')
+                } finally {
+                  setNotifSubmitting(false)
+                }
+              }}
+            >
+              {notifSubmitting ? 'Sending...' : 'Submit Notification'}
+            </button>
+          </div>
+
+          <div className={styles.panel} style={{ padding: '24px' }}>
+            <h3 style={{ marginBottom: '12px', color: 'var(--text)' }}>
+              Sent Notifications ({adminNotifications.length})
+            </h3>
+            {notifLoading ? (
+              <p style={{ color: 'var(--text-dim)' }}>Loading notifications...</p>
+            ) : adminNotifications.length === 0 ? (
+              <p style={{ color: 'var(--text-dim)' }}>No notifications sent yet.</p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {adminNotifications.map((item) => (
+                  <div
+                    key={item.id}
+                    style={{
+                      background: 'rgba(255,255,255,0.03)',
+                      border: '1px solid var(--border)',
+                      borderRadius: '10px',
+                      padding: '14px 16px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'flex-start',
+                      gap: '14px'
+                    }}
+                  >
+                    <div style={{ flex: 1 }}>
+                      <div style={{ fontWeight: 'bold', color: 'var(--gold-bright)', marginBottom: '4px' }}>
+                        {item.title}
+                      </div>
+                      <div style={{ fontSize: '13.5px', color: 'var(--text-dim)', whiteSpace: 'pre-wrap', lineHeight: '1.5' }}>
+                        {item.description}
+                      </div>
+                      <div style={{ fontSize: '11px', color: 'var(--text-faint)', marginTop: '6px' }}>
+                        {item.createdAt ? new Date(item.createdAt).toLocaleString() : ''}
+                      </div>
+                    </div>
+                    <button
+                      className={`${styles.btn} ${styles.btnOutline}`}
+                      style={{ color: '#ef4444', borderColor: 'rgba(239,68,68,0.4)', padding: '6px 12px', fontSize: '12px' }}
+                      onClick={async () => {
+                        try {
+                          const res = await fetch(`/api/notifications?id=${encodeURIComponent(item.id)}`, {
+                            method: 'DELETE'
+                          })
+                          const data = await res.json()
+                          if (res.ok && data.success) {
+                            setAdminNotifications(Array.isArray(data.notifications) ? data.notifications : [])
+                            showSuccess('Notification deleted')
+                          } else {
+                            showError(data.error || 'Failed to delete notification')
+                          }
+                        } catch {
+                          showError('Network error')
+                        }
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

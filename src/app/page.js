@@ -85,6 +85,10 @@ export default function Page() {
   const [page, setPage] = useState('dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [bellOpen, setBellOpen] = useState(false)
+  const [notifications, setNotifications] = useState([])
+  const [seenNotificationIds, setSeenNotificationIds] = useState([])
+  const [highlightNotifIds, setHighlightNotifIds] = useState([])
+  const bellWrapRef = useRef(null)
   const [toast, setToast] = useState('')
   const toastTimer = useRef(null)
   const spinTimer = useRef(null)
@@ -532,7 +536,68 @@ export default function Page() {
         })
         .catch(console.error)
     }
+
+    fetch('/api/notifications')
+      .then(res => res.json())
+      .then(data => {
+        if (data && Array.isArray(data.notifications)) {
+          setNotifications(data.notifications)
+        }
+      })
+      .catch(() => {})
   }, [])
+
+  useEffect(() => {
+    try {
+      const storageKey = `hmh-seen-notifs-${profile?.phone || 'guest'}`
+      const saved = localStorage.getItem(storageKey)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed)) setSeenNotificationIds(parsed)
+      } else {
+        setSeenNotificationIds([])
+      }
+    } catch {
+      setSeenNotificationIds([])
+    }
+  }, [profile?.phone])
+
+  useEffect(() => {
+    if (!bellOpen) return
+    const handleClickOutside = (e) => {
+      if (bellWrapRef.current && !bellWrapRef.current.contains(e.target)) {
+        setBellOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [bellOpen])
+
+  const unreadNotifCount = useMemo(() => {
+    if (!notifications.length) return 0
+    const seenSet = new Set(seenNotificationIds)
+    return notifications.filter(n => n && n.id && !seenSet.has(n.id)).length
+  }, [notifications, seenNotificationIds])
+
+  const handleToggleBell = () => {
+    if (!bellOpen) {
+      const seenSet = new Set(seenNotificationIds)
+      const newlyRead = notifications.filter(n => n && n.id && !seenSet.has(n.id)).map(n => n.id)
+      setHighlightNotifIds(newlyRead)
+
+      const allIds = notifications.map(n => n && n.id).filter(Boolean)
+      if (allIds.length > 0) {
+        const merged = Array.from(new Set([...seenNotificationIds, ...allIds])).slice(-100)
+        setSeenNotificationIds(merged)
+        try {
+          localStorage.setItem(`hmh-seen-notifs-${profile?.phone || 'guest'}`, JSON.stringify(merged))
+        } catch { }
+      }
+      setBellOpen(true)
+    } else {
+      setBellOpen(false)
+    }
+  }
 
   const spinPrizes = useMemo(
     () => [
@@ -2221,31 +2286,54 @@ export default function Page() {
               <span>{currency === 'USD' ? '💵 USD' : '🇵🇰 PKR'}</span>
             </button>
 
-            <div className="bell-wrap">
-              <button className="bell" onClick={() => setBellOpen((v) => !v)} aria-label="Notifications">
+            <div className="bell-wrap" ref={bellWrapRef}>
+              <button className="bell" onClick={handleToggleBell} aria-label="Notifications">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
                   <path d="M10 21a2 2 0 0 0 4 0" />
                 </svg>
-                <span className="dot" />
+                {unreadNotifCount > 0 && (
+                  <span className="bell-count">
+                    {unreadNotifCount > 99 ? '99+' : unreadNotifCount}
+                  </span>
+                )}
               </button>
 
               <div className={`bell-panel ${bellOpen ? 'show' : ''}`}>
-                <div className="bell-item">
-                  <b>Streak reminder</b>
-                  <br />
-                  Invite a member today to keep your streak alive.
+                <div style={{ padding: '6px 10px 8px', borderBottom: '1px solid var(--border-soft)', marginBottom: '4px', fontSize: '12px', fontWeight: '700', color: 'var(--gold)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                  Notifications
                 </div>
-                <div className="bell-item">
-                  <b>Leaderboard update</b>
-                  <br />
-                  Top 10 refreshes every 24 hours.
-                </div>
-                <div className="bell-item">
-                  <b>New tier unlocked</b>
-                  <br />
-                  Diamond plan now includes faster withdrawals.
-                </div>
+                {notifications.length === 0 ? (
+                  <div className="bell-item" style={{ textAlign: 'center', color: 'var(--text-dim)' }}>
+                    No notifications yet.
+                  </div>
+                ) : (
+                  notifications.map((n) => {
+                    const isNew = highlightNotifIds.includes(n.id)
+                    return (
+                      <div
+                        key={n.id}
+                        className="bell-item"
+                        style={isNew ? { background: 'rgba(201, 160, 74, 0.08)', borderLeft: '2px solid var(--gold)' } : undefined}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '2px' }}>
+                          <b>{n.title}</b>
+                          {isNew && (
+                            <span style={{ fontSize: '9.5px', fontWeight: '700', color: '#181205', background: 'var(--gold)', padding: '1px 5px', borderRadius: '4px' }}>
+                              NEW
+                            </span>
+                          )}
+                        </div>
+                        <div style={{ whiteSpace: 'pre-wrap', lineHeight: '1.45' }}>{n.description}</div>
+                        {n.createdAt && (
+                          <div style={{ fontSize: '10.5px', color: 'var(--text-dim)', opacity: 0.7, marginTop: '4px' }}>
+                            {new Date(n.createdAt).toLocaleString()}
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })
+                )}
               </div>
             </div>
           </div>
