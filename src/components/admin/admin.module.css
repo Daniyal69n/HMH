@@ -2,13 +2,26 @@
   --bg: #edf4fc;
   --surface: #ffffff;
   --surface-2: #f1f6fd;
+  --panel: #ffffff;
+  --panel-2: #f1f6fd;
   --border: #cfe0f5;
   --border-soft: #e3eefb;
+  --line: #d0e0f4;
   --gold: #b87e10;
+  --gold-dim: #d4a024;
   --gold-bright: #1d4ed8;
+  --gold-bg: #fef7db;
+  --gold-light: #fbe17d;
+  --gold-main: #b87e10;
   --text: #0f2342;
   --text-dim: #4c6484;
+  --muted: #526a8a;
   --text-faint: #7b92b0;
+  --green: #16a34a;
+  --red: #dc2626;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --radius: 14px;
   min-height: 100vh;
   display: flex;
   background:

@@ -3640,8 +3640,8 @@ export default function AdminDashboard() {
             <div className={styles.editModalActions}>
               <button
                 type="button"
-                className={styles.btn}
-                style={{ backgroundColor: 'var(--green)', color: '#fff', borderColor: 'var(--green)' }}
+                className={`${styles.btn} ${styles.btnGreen}`}
+                style={{ backgroundColor: '#16a34a', color: '#ffffff', border: '1px solid #16a34a' }}
                 onClick={handleSaveEditUser}
               >
                 Save Changes
@@ -3649,6 +3649,7 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 className={`${styles.btn} ${styles.btnOutline}`}
+                style={{ backgroundColor: '#f1f6fd', color: '#0f2342', border: '1px solid #d0e0f4' }}
                 onClick={() => setEditingUserData(null)}
               >
                 Cancel
