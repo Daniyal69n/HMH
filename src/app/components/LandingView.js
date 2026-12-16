@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import PayoutsCarousel from '@/components/PayoutsCarousel'
 
 const PLAN_DATA = [
   {
@@ -236,6 +237,8 @@ export default function LandingView() {
           })}
         </div>
       </section>
+
+      <PayoutsCarousel />
 
       {/* ── Footer ── */}
       <footer style={{ borderTop: '1px solid var(--border-soft)', padding: '30px 5%', textAlign: 'center', color: 'var(--text-faint)', fontSize: '13.5px' }}>

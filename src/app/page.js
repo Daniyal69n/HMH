@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import LandingPage from './components/LandingView'
 import Loader from '@/components/Loader'
 import Cropper from 'react-easy-crop'
+import PayoutsCarousel from '@/components/PayoutsCarousel'
 
 const getCroppedImg = (imageSrc, pixelCrop) => {
   return new Promise((resolve, reject) => {
@@ -355,7 +356,7 @@ export default function Page() {
 
   const [leaders, setLeaders] = useState([])
 
-  const plans = useMemo(
+  const DEFAULT_PLANS = useMemo(
     () => [
       {
         icon: '🟢',
@@ -457,6 +458,53 @@ export default function Page() {
     ],
     []
   )
+
+  const [plans, setPlans] = useState(DEFAULT_PLANS)
+
+  useEffect(() => {
+    let cancelled = false
+    const loadPlans = async () => {
+      try {
+        const res = await fetch(`/api/plans?active=true&_t=${Date.now()}`)
+        if (!res.ok) return
+        const data = await res.json()
+        if (!Array.isArray(data) || data.length === 0 || cancelled) return
+
+        const mapped = data.map((plan) => {
+          const fallback = DEFAULT_PLANS.find(
+            (p) => p.name.toLowerCase() === String(plan.name || '').toLowerCase()
+          )
+          const pricePKR =
+            typeof plan.pricePKR === 'number' && plan.pricePKR > 0
+              ? plan.pricePKR
+              : parseFloat(String(plan.investAmount || '').replace(/[^0-9.]/g, '')) ||
+                (fallback ? fallback.price * PKR_RATE : 0)
+
+          return {
+            icon: fallback?.icon || '⭐',
+            name: plan.name,
+            price: Number((pricePKR / PKR_RATE).toFixed(2)),
+            desc: plan.description || fallback?.desc || '',
+            featured: fallback?.featured || false,
+            buttonLabel: fallback?.buttonLabel || 'Get Started',
+            features:
+              Array.isArray(plan.features) && plan.features.length > 0
+                ? plan.features
+                : fallback?.features || []
+          }
+        })
+
+        setPlans(mapped)
+      } catch (err) {
+        console.warn('Failed to load plans from API, using defaults:', err.message)
+      }
+    }
+
+    loadPlans()
+    return () => {
+      cancelled = true
+    }
+  }, [DEFAULT_PLANS, PKR_RATE])
 
   const [products, setProducts] = useState([])
   const [productsLoading, setProductsLoading] = useState(true)
@@ -2514,6 +2562,8 @@ export default function Page() {
                 )}
               </div>
             </div>
+
+            <PayoutsCarousel compact />
           </section>
 
           {/* WITHDRAW */}

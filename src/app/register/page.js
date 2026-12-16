@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import Loader from '@/components/Loader'
+import PayoutsCarousel from '@/components/PayoutsCarousel'
 
 const EyeOpenIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'block' }}>
@@ -19,7 +20,7 @@ const EyeClosedIcon = () => (
   </svg>
 )
 
-const PLANS_LIST = [
+const DEFAULT_PLANS_LIST = [
   { name: 'Basic', priceUSD: 5, pricePKR: 1500, desc: 'Perfect for Beginners' },
   { name: 'Standard', priceUSD: 10, pricePKR: 3000, desc: 'Best for Regular Earners' },
   { name: 'Diamond', priceUSD: 20, pricePKR: 6000, desc: 'Grow Your Income Faster' },
@@ -28,12 +29,56 @@ const PLANS_LIST = [
   { name: 'Legend', priceUSD: 50, pricePKR: 15000, desc: 'Ultimate Membership Experience' }
 ]
 
+const PKR_RATE = 300
+
 export default function RegisterPage() {
   const router = useRouter()
   const [isAppLoading, setIsAppLoading] = useState(true)
+  const [plansList, setPlansList] = useState(DEFAULT_PLANS_LIST)
+
   useEffect(() => {
     const timer = setTimeout(() => setIsAppLoading(false), 800)
     return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    const loadPlans = async () => {
+      try {
+        const res = await fetch(`/api/plans?active=true&_t=${Date.now()}`)
+        if (!res.ok) return
+        const data = await res.json()
+        if (!Array.isArray(data) || data.length === 0 || cancelled) return
+
+        setPlansList(
+          data.map((plan) => {
+            const fallback = DEFAULT_PLANS_LIST.find(
+              (p) => p.name.toLowerCase() === String(plan.name || '').toLowerCase()
+            )
+            const pricePKR =
+              typeof plan.pricePKR === 'number' && plan.pricePKR > 0
+                ? plan.pricePKR
+                : parseFloat(String(plan.investAmount || '').replace(/[^0-9.]/g, '')) ||
+                  fallback?.pricePKR ||
+                  0
+
+            return {
+              name: plan.name,
+              pricePKR,
+              priceUSD: Number((pricePKR / PKR_RATE).toFixed(2)),
+              desc: plan.description || fallback?.desc || ''
+            }
+          })
+        )
+      } catch (err) {
+        console.warn('Failed to load plans for register:', err.message)
+      }
+    }
+
+    loadPlans()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   const [formData, setFormData] = useState({
@@ -174,14 +219,14 @@ export default function RegisterPage() {
       const updates = {}
       if (ref) updates.referralCode = ref
       if (plan) {
-        const matched = PLANS_LIST.find(p => p.name.toLowerCase() === plan.toLowerCase())
+        const matched = plansList.find(p => p.name.toLowerCase() === plan.toLowerCase())
         if (matched) {
           updates.planName = matched.name
         }
       }
       return Object.keys(updates).length > 0 ? { ...prev, ...updates } : prev
     })
-  }, [])
+  }, [plansList])
 
   const handleChange = (event) => {
     const { name, value } = event.target
@@ -268,7 +313,7 @@ export default function RegisterPage() {
     setTimeout(() => setCopiedField(''), 2000)
   }
 
-  const selectedPlan = PLANS_LIST.find(p => p.name === formData.planName) || PLANS_LIST[0]
+  const selectedPlan = plansList.find(p => p.name === formData.planName) || plansList[0]
   const currentMethodDetails = paymentDetails[formData.paymentMethod] || { accountName: 'Muhammad Haseeb', number: '03705318754' }
 
   const handleSubmit = async (event) => {
@@ -574,7 +619,7 @@ export default function RegisterPage() {
                   outline: 'none'
                 }}
               >
-                {PLANS_LIST.map((p) => (
+                {plansList.map((p) => (
                   <option key={p.name} value={p.name} style={{ background: '#ffffff', color: '#0f2342' }}>
                     {p.name} Plan
                   </option>
@@ -785,6 +830,8 @@ export default function RegisterPage() {
           </div>
         </div>
       </div>
+
+      <PayoutsCarousel compact />
 
       {/* REGISTRATION SUCCESS / PENDING VERIFICATION MODAL */}
       {showSuccessModal && (

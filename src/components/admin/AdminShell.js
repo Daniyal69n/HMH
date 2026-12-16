@@ -25,6 +25,11 @@ export const ADMIN_NAV = [
     icon: 'M12 3v18M5 8l7-5 7 5',
   },
   {
+    id: 'plans',
+    label: 'Plan',
+    icon: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z',
+  },
+  {
     id: 'manageAds',
     label: 'Manage Ads',
     icon: 'M8 5v14l11-7z',
@@ -43,6 +48,11 @@ export const ADMIN_NAV = [
     id: 'mysteryBoxes',
     label: 'Mystery Boxes',
     icon: 'M4 7h16v13H4zM4 7l2-4h12l2 4M12 11v5',
+  },
+  {
+    id: 'payoutScreenshots',
+    label: 'Payout Screenshots',
+    icon: 'M4 4h16v16H4zM8 10h8M8 14h5M9 4v2M15 4v2',
   },
   {
     id: 'ecommerce',

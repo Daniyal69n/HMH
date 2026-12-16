@@ -30,6 +30,8 @@ export default function AdminDashboard() {
   })
   const [editingPlan, setEditingPlan] = useState(null)
   const [showAddPlan, setShowAddPlan] = useState(false)
+  const [planSavingId, setPlanSavingId] = useState(null)
+  const [plansSavedMsg, setPlansSavedMsg] = useState('')
   const [isAdminLoggedIn, setIsAdminLoggedIn] = useState(false)
   const [isCheckingAuth, setIsCheckingAuth] = useState(false)
   const [uploadedImages, setUploadedImages] = useState({})
@@ -248,6 +250,11 @@ export default function AdminDashboard() {
   const [mysteryBoxesEnabled, setMysteryBoxesEnabled] = useState(true)
   const [editingBox, setEditingBox] = useState(null)
 
+  // ─── Payout Screenshots carousel ───────────────────────────────────────
+  const [payoutScreenshots, setPayoutScreenshots] = useState([])
+  const [payoutUploading, setPayoutUploading] = useState(false)
+  const [payoutLoading, setPayoutLoading] = useState(false)
+
   // ─── Broadcast Notifications state ──────────────────────────────────────
   const [adminNotifications, setAdminNotifications] = useState([])
   const [notifTitle, setNotifTitle] = useState('')
@@ -271,6 +278,89 @@ export default function AdminDashboard() {
     */
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  const handlePayoutScreenshotUpload = async (event) => {
+    const files = Array.from(event.target.files || [])
+    if (!files.length) return
+    setPayoutUploading(true)
+
+    try {
+      for (const file of files) {
+        if (!file.type?.startsWith('image/')) {
+          showError('Only image files are allowed')
+          continue
+        }
+
+        const imageBase64 = await new Promise((resolve, reject) => {
+          const reader = new FileReader()
+          reader.onload = () => resolve(reader.result)
+          reader.onerror = reject
+          reader.readAsDataURL(file)
+        })
+
+        const uploadRes = await fetch('/api/admin/carousel-image-upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageBase64 })
+        })
+
+        const uploadData = await uploadRes.json().catch(() => ({}))
+        if (!uploadRes.ok || !uploadData.imageUrl) {
+          showError(uploadData.message || 'Failed to upload screenshot')
+          continue
+        }
+
+        const saveRes = await fetch('/api/payout-screenshots', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageUrl: uploadData.imageUrl })
+        })
+        const saveData = await saveRes.json().catch(() => ({}))
+        if (!saveRes.ok) {
+          showError(saveData.message || 'Failed to save screenshot')
+          continue
+        }
+
+        if (Array.isArray(saveData.screenshots)) {
+          setPayoutScreenshots(saveData.screenshots)
+        } else if (saveData.item) {
+          setPayoutScreenshots((prev) => [saveData.item, ...prev])
+        }
+      }
+      showSuccess('Screenshot(s) uploaded')
+    } catch (error) {
+      console.warn('Payout screenshot upload failed:', error)
+      showError('Failed to upload screenshot')
+    } finally {
+      setPayoutUploading(false)
+      if (event.target) event.target.value = ''
+    }
+  }
+
+  const handleRemovePayoutScreenshot = async (id) => {
+    if (!id) return
+    if (!confirm('Remove this payout screenshot from the carousel?')) return
+
+    try {
+      const res = await fetch(`/api/payout-screenshots?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        showError(data.message || 'Failed to remove screenshot')
+        return
+      }
+      if (Array.isArray(data.screenshots)) {
+        setPayoutScreenshots(data.screenshots)
+      } else {
+        setPayoutScreenshots((prev) => prev.filter((item) => item.id !== id))
+      }
+      showSuccess('Screenshot removed')
+    } catch (error) {
+      console.warn('Payout screenshot delete failed:', error)
+      showError('Failed to remove screenshot')
+    }
+  }
 
   function saveMysteryBoxes() {
     fetch('/api/admin/mystery-boxes', {
@@ -732,15 +822,16 @@ export default function AdminDashboard() {
           // API call will happen only when user navigates to plans tab
           setSamplePlans([
             {
-              _id: 'fallback_0',
               _id: 'fallback_1',
               name: 'Basic',
               image: 'basic.png',
               investAmount: 'Rs1,500',
+              pricePKR: 1500,
               dailyIncome: 'Rs50',
               validity: 'Lifetime',
               color: 'from-green-400 to-green-600',
               description: 'Perfect for Beginners',
+              features: ['Daily Earning', 'Direct commission', 'Referral Rewards', 'Fast Withdrawal', '24/7 Support'],
               isActive: true,
               order: 1
             },
@@ -749,10 +840,12 @@ export default function AdminDashboard() {
               name: 'Standard',
               image: 'standard.png',
               investAmount: 'Rs3,000',
+              pricePKR: 3000,
               dailyIncome: 'Rs100',
               validity: 'Lifetime',
               color: 'from-blue-400 to-blue-600',
               description: 'Best for Regular Earners',
+              features: ['Higher Daily Earning', 'More Daily Tasks', 'Better Referral Rewards', 'Fast Withdrawal', 'Priority Support', 'Direct commission', 'Indirect commission'],
               isActive: true,
               order: 2
             },
@@ -761,10 +854,12 @@ export default function AdminDashboard() {
               name: 'Diamond',
               image: 'diamond.png',
               investAmount: 'Rs6,000',
+              pricePKR: 6000,
               dailyIncome: 'Rs200',
               validity: 'Lifetime',
               color: 'from-purple-400 to-purple-600',
               description: 'Grow Your Income Faster',
+              features: ['Increased Daily Earning', 'Higher Referral Bonuses', 'Premium Features', 'Priority Withdrawal', 'Direct commission', 'Indirect commission', '24/7 Support'],
               isActive: true,
               order: 3
             },
@@ -773,10 +868,12 @@ export default function AdminDashboard() {
               name: 'Pro',
               image: 'pro.png',
               investAmount: 'Rs9,000',
+              pricePKR: 9000,
               dailyIncome: 'Rs300',
               validity: 'Lifetime',
               color: 'from-indigo-400 to-indigo-600',
               description: 'For Serious Earners',
+              features: ['High Daily Earnings', 'Bigger Referral Rewards', 'Advanced Features', 'Faster Withdrawals', 'Premium Support', 'Direct commission', 'Indirect commission'],
               isActive: true,
               order: 4
             },
@@ -785,10 +882,12 @@ export default function AdminDashboard() {
               name: 'Premium',
               image: 'premium.png',
               investAmount: 'Rs12,000',
+              pricePKR: 12000,
               dailyIncome: 'Rs400',
               validity: 'Lifetime',
               color: 'from-red-400 to-red-600',
               description: 'Maximum Value & Benefits',
+              features: ['Excellent Daily Earnings', 'Exclusive Rewards', 'VIP Benefits', 'Priority Support', 'Fast Withdrawals', 'Direct commission', 'Indirect commission', 'Downline Commission'],
               isActive: true,
               order: 5
             },
@@ -797,10 +896,12 @@ export default function AdminDashboard() {
               name: 'Legend',
               image: 'legend.png',
               investAmount: 'Rs15,000',
+              pricePKR: 15000,
               dailyIncome: 'Rs500',
               validity: 'Lifetime',
               color: 'from-yellow-400 to-yellow-600',
               description: 'Ultimate Membership Experience',
+              features: ['Highest Daily Earnings', 'Maximum Referral Rewards', 'Exclusive VIP Features', 'Fastest Withdrawals', 'Dedicated Premium Support', 'Direct commission', 'Indirect commission', 'Downline Commission'],
               isActive: true,
               order: 6
             }
@@ -1228,6 +1329,82 @@ export default function AdminDashboard() {
     })
   }
 
+  const getPlanPricePKR = (plan) => {
+    if (typeof plan?.pricePKR === 'number' && plan.pricePKR > 0) return plan.pricePKR
+    return parseFloat(String(plan?.investAmount || '').replace(/[^0-9.]/g, '')) || 0
+  }
+
+  const updatePlanField = (planId, field, value) => {
+    setSamplePlans((prev) =>
+      (Array.isArray(prev) ? prev : []).map((plan) =>
+        plan._id === planId ? { ...plan, [field]: value } : plan
+      )
+    )
+  }
+
+  const savePlanRow = async (plan) => {
+    if (!plan?._id || String(plan._id).startsWith('fallback_')) {
+      showError('Plans are still loading. Please wait and try again.')
+      return
+    }
+
+    const pricePKR = Number(plan.pricePKR)
+    if (!plan.name?.trim()) {
+      showError('Plan name is required')
+      return
+    }
+    if (!Number.isFinite(pricePKR) || pricePKR < 0) {
+      showError('Enter a valid plan price in PKR')
+      return
+    }
+
+    setPlanSavingId(plan._id)
+    try {
+      const features = Array.isArray(plan.features)
+        ? plan.features
+        : String(plan.features || '')
+            .split('\n')
+            .map((f) => f.trim())
+            .filter(Boolean)
+
+      const response = await fetch('/api/plans', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: plan._id,
+          name: plan.name.trim(),
+          description: plan.description || '',
+          dailyIncome: plan.dailyIncome || '',
+          validity: plan.validity || 'Lifetime',
+          pricePKR,
+          features,
+          isActive: plan.isActive !== false
+        })
+      })
+
+      if (!response.ok) {
+        const error = await response.json().catch(() => ({}))
+        showError(error.message || error.error || 'Failed to update plan')
+        return
+      }
+
+      const data = await response.json()
+      setSamplePlans((prev) =>
+        (Array.isArray(prev) ? prev : []).map((p) =>
+          p._id === plan._id ? data.plan : p
+        )
+      )
+      setPlansSavedMsg(`${data.plan.name} saved.`)
+      setTimeout(() => setPlansSavedMsg(''), 2500)
+      showSuccess(`${data.plan.name} updated successfully!`)
+    } catch (error) {
+      console.warn('Error saving plan:', error)
+      showError('Error saving plan')
+    } finally {
+      setPlanSavingId(null)
+    }
+  }
+
   // Handle file upload
   const handleFileUpload = async (file, imageName) => {
     if (file) {
@@ -1505,6 +1682,22 @@ export default function AdminDashboard() {
         loadWithdrawHistory()
       } else if (activeTab === 'planRequests') {
         // Plan requests tab fetches its own data from /api/admin/plans
+      } else if (activeTab === 'plans') {
+        fetch(`/api/plans?_t=${Date.now()}`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (Array.isArray(data) && data.length > 0) setSamplePlans(data)
+          })
+          .catch(() => { })
+      } else if (activeTab === 'payoutScreenshots') {
+        setPayoutLoading(true)
+        fetch(`/api/payout-screenshots?_t=${Date.now()}`)
+          .then((res) => (res.ok ? res.json() : []))
+          .then((data) => {
+            setPayoutScreenshots(Array.isArray(data) ? data : [])
+          })
+          .catch(() => setPayoutScreenshots([]))
+          .finally(() => setPayoutLoading(false))
       }
 
       // Load settings-like data ASYNCHRONOUSLY to not block page render
@@ -4456,6 +4649,125 @@ export default function AdminDashboard() {
         </div>
       )}
 
+      {activeTab === 'plans' && (
+        <div className={styles.earningsPage}>
+          <h1 className={styles.pageTitle}>Plan</h1>
+          <p className={styles.pageSub}>Edit plan names, prices, descriptions, and features shown to users</p>
+
+          {(Array.isArray(samplePlans) ? samplePlans : []).map((plan) => {
+            const pricePKR = getPlanPricePKR(plan)
+            const featuresText = Array.isArray(plan.features)
+              ? plan.features.join('\n')
+              : String(plan.features || '')
+
+            return (
+              <div key={plan._id} className={styles.planRow}>
+                <div className={styles.planRowHead}>
+                  <span className={styles.planName}>{plan.name || 'Untitled plan'}</span>
+                  <span className={styles.planBadge}>{plan.isActive === false ? 'Inactive' : 'Active'}</span>
+                </div>
+
+                <div className={styles.planFields}>
+                  <div className={styles.field}>
+                    <label>Plan name</label>
+                    <input
+                      type="text"
+                      value={plan.name || ''}
+                      onChange={(e) => updatePlanField(plan._id, 'name', e.target.value)}
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>Price (PKR)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={pricePKR}
+                      onChange={(e) => updatePlanField(plan._id, 'pricePKR', Number(e.target.value))}
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>Daily income label</label>
+                    <input
+                      type="text"
+                      value={plan.dailyIncome || ''}
+                      onChange={(e) => updatePlanField(plan._id, 'dailyIncome', e.target.value)}
+                      placeholder="e.g. Rs50"
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>Validity</label>
+                    <input
+                      type="text"
+                      value={plan.validity || ''}
+                      onChange={(e) => updatePlanField(plan._id, 'validity', e.target.value)}
+                      placeholder="Lifetime"
+                    />
+                  </div>
+                </div>
+
+                <div className={styles.field} style={{ marginTop: 12 }}>
+                  <label>Description</label>
+                  <input
+                    type="text"
+                    value={plan.description || ''}
+                    onChange={(e) => updatePlanField(plan._id, 'description', e.target.value)}
+                    placeholder="Short plan description"
+                  />
+                </div>
+
+                <div className={styles.field} style={{ marginTop: 12 }}>
+                  <label>Features (one per line)</label>
+                  <textarea
+                    rows={5}
+                    value={featuresText}
+                    onChange={(e) =>
+                      updatePlanField(
+                        plan._id,
+                        'features',
+                        e.target.value.split('\n')
+                      )
+                    }
+                    placeholder={'Daily Earning\nDirect commission\nFast Withdrawal'}
+                    style={{
+                      width: '100%',
+                      resize: 'vertical',
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      border: '1px solid var(--line)',
+                      background: 'var(--panel-2)',
+                      color: 'var(--text)',
+                      fontFamily: 'inherit',
+                      fontSize: 14
+                    }}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnGold}`}
+                    disabled={planSavingId === plan._id}
+                    onClick={() => savePlanRow({ ...plan, pricePKR })}
+                  >
+                    {planSavingId === plan._id ? 'Saving...' : 'Save Plan'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnOutline}`}
+                    onClick={() => handleTogglePlanStatus(plan._id)}
+                  >
+                    {plan.isActive === false ? 'Activate' : 'Deactivate'}
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+
+          {plansSavedMsg && <p className={styles.savedMsg}>{plansSavedMsg}</p>}
+        </div>
+      )}
+
       {activeTab === 'earningsControl' && (
         <div className={styles.earningsPage}>
           <h1 className={styles.pageTitle}>Earnings Control</h1>
@@ -4721,6 +5033,82 @@ export default function AdminDashboard() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === 'payoutScreenshots' && (
+        <div className={styles.earningsPage}>
+          <h1 className={styles.pageTitle}>Payout Screenshots</h1>
+          <p className={styles.pageSub}>
+            Upload WhatsApp payout screenshots for the carousel on landing, registration, and dashboard
+          </p>
+
+          <div className={styles.planRow}>
+            <div className={styles.planRowHead}>
+              <span className={styles.planName}>Upload screenshots</span>
+              <span className={styles.planBadge}>{payoutScreenshots.length} images</span>
+            </div>
+            <p style={{ margin: '0 0 14px', color: 'var(--muted)', fontSize: 13.5 }}>
+              Portrait WhatsApp screenshots work best. Images auto-fill phone-style frames.
+            </p>
+            <label className={`${styles.btn} ${styles.btnGold}`} style={{ cursor: payoutUploading ? 'wait' : 'pointer', display: 'inline-flex' }}>
+              {payoutUploading ? 'Uploading...' : 'Upload Images'}
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                disabled={payoutUploading}
+                onChange={handlePayoutScreenshotUpload}
+                style={{ display: 'none' }}
+              />
+            </label>
+          </div>
+
+          {payoutLoading ? (
+            <p style={{ color: 'var(--muted)', textAlign: 'center' }}>Loading screenshots...</p>
+          ) : payoutScreenshots.length === 0 ? (
+            <p style={{ color: 'var(--muted)', textAlign: 'center' }}>
+              No screenshots yet. Upload some to show the carousel.
+            </p>
+          ) : (
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
+                gap: 14
+              }}
+            >
+              {payoutScreenshots.map((item) => (
+                <div
+                  key={item.id}
+                  style={{
+                    background: 'var(--panel)',
+                    border: '1px solid var(--line)',
+                    borderRadius: 14,
+                    overflow: 'hidden',
+                    display: 'flex',
+                    flexDirection: 'column'
+                  }}
+                >
+                  <div style={{ aspectRatio: '9 / 16', background: '#e8eef7' }}>
+                    <img
+                      src={item.imageUrl}
+                      alt="Payout screenshot"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnOutline}`}
+                    style={{ margin: 10, color: 'var(--red)', borderColor: 'rgba(220,38,38,0.35)' }}
+                    onClick={() => handleRemovePayoutScreenshot(item.id)}
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
             </div>
           )}
         </div>
