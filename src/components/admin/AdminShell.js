@@ -55,6 +55,11 @@ export const ADMIN_NAV = [
     icon: 'M4 4h16v16H4zM8 10h8M8 14h5M9 4v2M15 4v2',
   },
   {
+    id: 'reviews',
+    label: 'Reviews',
+    icon: 'M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z',
+  },
+  {
     id: 'ecommerce',
     label: 'E-Commerce',
     icon: 'M4 8h16l-1.5 11h-13zM8 8V6a4 4 0 0 1 8 0v2',

@@ -255,6 +255,12 @@ export default function AdminDashboard() {
   const [payoutUploading, setPayoutUploading] = useState(false)
   const [payoutLoading, setPayoutLoading] = useState(false)
 
+  // ─── Member Reviews ────────────────────────────────────────────────────
+  const [adminReviews, setAdminReviews] = useState([])
+  const [reviewsLoading, setReviewsLoading] = useState(false)
+  const [editingReview, setEditingReview] = useState(null)
+  const [reviewSaving, setReviewSaving] = useState(false)
+
   // ─── Broadcast Notifications state ──────────────────────────────────────
   const [adminNotifications, setAdminNotifications] = useState([])
   const [notifTitle, setNotifTitle] = useState('')
@@ -359,6 +365,80 @@ export default function AdminDashboard() {
     } catch (error) {
       console.warn('Payout screenshot delete failed:', error)
       showError('Failed to remove screenshot')
+    }
+  }
+
+  const openEditReview = (review) => {
+    setEditingReview({
+      _id: review._id,
+      name: review.name || '',
+      text: review.text || '',
+      rating: review.rating || 5,
+      isVerified: review.isVerified !== false,
+      isVisible: review.isVisible !== false,
+      profilePicture: review.profilePicture || ''
+    })
+  }
+
+  const saveEditedReview = async () => {
+    if (!editingReview?._id) return
+    if (!editingReview.name?.trim() || !editingReview.text?.trim()) {
+      showError('Name and review text are required')
+      return
+    }
+
+    setReviewSaving(true)
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: editingReview._id,
+          name: editingReview.name.trim(),
+          text: editingReview.text.trim(),
+          rating: Number(editingReview.rating) || 5,
+          isVerified: editingReview.isVerified !== false,
+          isVisible: editingReview.isVisible !== false,
+          profilePicture: editingReview.profilePicture || ''
+        })
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        showError(data.message || 'Failed to update review')
+        return
+      }
+      setAdminReviews((prev) =>
+        prev.map((item) => (item._id === editingReview._id ? data.review : item))
+      )
+      setEditingReview(null)
+      showSuccess('Review updated')
+    } catch (error) {
+      console.warn('Review update failed:', error)
+      showError('Failed to update review')
+    } finally {
+      setReviewSaving(false)
+    }
+  }
+
+  const deleteAdminReview = async (id) => {
+    if (!id) return
+    if (!confirm('Delete this review permanently?')) return
+
+    try {
+      const res = await fetch(`/api/reviews?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE'
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        showError(data.message || 'Failed to delete review')
+        return
+      }
+      setAdminReviews((prev) => prev.filter((item) => item._id !== id))
+      if (editingReview?._id === id) setEditingReview(null)
+      showSuccess('Review deleted')
+    } catch (error) {
+      console.warn('Review delete failed:', error)
+      showError('Failed to delete review')
     }
   }
 
@@ -1698,6 +1778,15 @@ export default function AdminDashboard() {
           })
           .catch(() => setPayoutScreenshots([]))
           .finally(() => setPayoutLoading(false))
+      } else if (activeTab === 'reviews') {
+        setReviewsLoading(true)
+        fetch(`/api/reviews?all=true&_t=${Date.now()}`)
+          .then((res) => (res.ok ? res.json() : []))
+          .then((data) => {
+            setAdminReviews(Array.isArray(data) ? data : [])
+          })
+          .catch(() => setAdminReviews([]))
+          .finally(() => setReviewsLoading(false))
       }
 
       // Load settings-like data ASYNCHRONOUSLY to not block page render
@@ -5109,6 +5198,197 @@ export default function AdminDashboard() {
                   </button>
                 </div>
               ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {activeTab === 'reviews' && (
+        <div className={styles.earningsPage} style={{ maxWidth: 820 }}>
+          <h1 className={styles.pageTitle}>Reviews</h1>
+          <p className={styles.pageSub}>View, edit, or delete member feedback shown on landing, register, and dashboard</p>
+
+          {reviewsLoading ? (
+            <p style={{ color: 'var(--muted)', textAlign: 'center' }}>Loading reviews...</p>
+          ) : adminReviews.length === 0 ? (
+            <p style={{ color: 'var(--muted)', textAlign: 'center' }}>No reviews submitted yet.</p>
+          ) : (
+            adminReviews.map((review) => (
+              <div key={review._id} className={styles.planRow}>
+                <div className={styles.planRowHead}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                    {review.profilePicture ? (
+                      <img
+                        src={review.profilePicture}
+                        alt={review.name}
+                        style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover', border: '1.5px solid #d4a024' }}
+                      />
+                    ) : (
+                      <div
+                        style={{
+                          width: 42,
+                          height: 42,
+                          borderRadius: '50%',
+                          background: '#dbeafe',
+                          color: '#1e40af',
+                          display: 'grid',
+                          placeItems: 'center',
+                          fontWeight: 800
+                        }}
+                      >
+                        {(review.name || 'M').charAt(0).toUpperCase()}
+                      </div>
+                    )}
+                    <div style={{ minWidth: 0 }}>
+                      <div className={styles.planName}>{review.name}</div>
+                      <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
+                        {review.createdAt ? `${formatPakistanDate(review.createdAt)} · ${formatPakistanTime(review.createdAt)}` : ''}
+                        {review.isVisible === false ? ' · Hidden' : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <span className={styles.planBadge}>{review.rating || 5}★</span>
+                </div>
+
+                <p style={{ margin: '0 0 12px', color: 'var(--text)', fontSize: 14, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
+                  {review.text}
+                </p>
+
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnGold}`}
+                    onClick={() => openEditReview(review)}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnOutline}`}
+                    style={{ color: 'var(--red)', borderColor: 'rgba(220,38,38,0.35)' }}
+                    onClick={() => deleteAdminReview(review._id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+
+          {editingReview && (
+            <div
+              style={{
+                position: 'fixed',
+                inset: 0,
+                background: 'rgba(10,22,40,0.55)',
+                backdropFilter: 'blur(4px)',
+                zIndex: 200,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: 16
+              }}
+              onClick={() => setEditingReview(null)}
+            >
+              <div
+                className={styles.planRow}
+                style={{ width: '100%', maxWidth: 480, margin: 0, maxHeight: '90vh', overflowY: 'auto' }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className={styles.planRowHead}>
+                  <span className={styles.planName}>Edit review</span>
+                  <button type="button" className={`${styles.btn} ${styles.btnOutline}`} onClick={() => setEditingReview(null)}>
+                    Close
+                  </button>
+                </div>
+
+                <div className={styles.field}>
+                  <label>Name</label>
+                  <input
+                    type="text"
+                    value={editingReview.name}
+                    onChange={(e) => setEditingReview((prev) => ({ ...prev, name: e.target.value }))}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label>Rating (1-5)</label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="5"
+                    value={editingReview.rating}
+                    onChange={(e) => setEditingReview((prev) => ({ ...prev, rating: Number(e.target.value) }))}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label>Review text</label>
+                  <textarea
+                    rows={5}
+                    value={editingReview.text}
+                    onChange={(e) => setEditingReview((prev) => ({ ...prev, text: e.target.value }))}
+                    style={{
+                      width: '100%',
+                      resize: 'vertical',
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      border: '1px solid var(--line)',
+                      background: 'var(--panel-2)',
+                      color: 'var(--text)',
+                      fontFamily: 'inherit',
+                      fontSize: 14
+                    }}
+                  />
+                </div>
+
+                <div className={styles.field}>
+                  <label>Profile picture URL</label>
+                  <input
+                    type="text"
+                    value={editingReview.profilePicture}
+                    onChange={(e) => setEditingReview((prev) => ({ ...prev, profilePicture: e.target.value }))}
+                    placeholder="Optional image URL"
+                  />
+                </div>
+
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10, fontSize: 14 }}>
+                  <input
+                    type="checkbox"
+                    checked={editingReview.isVerified !== false}
+                    onChange={(e) => setEditingReview((prev) => ({ ...prev, isVerified: e.target.checked }))}
+                  />
+                  Verified Member badge
+                </label>
+
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, fontSize: 14 }}>
+                  <input
+                    type="checkbox"
+                    checked={editingReview.isVisible !== false}
+                    onChange={(e) => setEditingReview((prev) => ({ ...prev, isVisible: e.target.checked }))}
+                  />
+                  Visible on website
+                </label>
+
+                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnGold}`}
+                    disabled={reviewSaving}
+                    onClick={saveEditedReview}
+                  >
+                    {reviewSaving ? 'Saving...' : 'Save Changes'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`${styles.btn} ${styles.btnOutline}`}
+                    style={{ color: 'var(--red)', borderColor: 'rgba(220,38,38,0.35)' }}
+                    onClick={() => deleteAdminReview(editingReview._id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
             </div>
           )}
         </div>

@@ -6,6 +6,7 @@ import LandingPage from './components/LandingView'
 import Loader from '@/components/Loader'
 import Cropper from 'react-easy-crop'
 import PayoutsCarousel from '@/components/PayoutsCarousel'
+import MemberReviews from '@/components/MemberReviews'
 
 const getCroppedImg = (imageSrc, pixelCrop) => {
   return new Promise((resolve, reject) => {
@@ -2564,6 +2565,7 @@ export default function Page() {
             </div>
 
             <PayoutsCarousel compact />
+            <MemberReviews compact />
           </section>
 
           {/* WITHDRAW */}

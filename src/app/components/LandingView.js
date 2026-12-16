@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import PayoutsCarousel from '@/components/PayoutsCarousel'
+import MemberReviews from '@/components/MemberReviews'
 
 const PLAN_DATA = [
   {
@@ -239,6 +240,7 @@ export default function LandingView() {
       </section>
 
       <PayoutsCarousel />
+      <MemberReviews />
 
       {/* ── Footer ── */}
       <footer style={{ borderTop: '1px solid var(--border-soft)', padding: '30px 5%', textAlign: 'center', color: 'var(--text-faint)', fontSize: '13.5px' }}>

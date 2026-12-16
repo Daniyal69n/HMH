@@ -9,7 +9,7 @@ const SPEED_PX_PER_SEC = 36
 export default function PayoutsCarousel({
   compact = false,
   title = 'Payouts we send to students',
-  subtitle = 'Real payments Shoaib has sent to students for the sales they made.'
+  subtitle = ''
 }) {
   const [images, setImages] = useState([])
   const [offset, setOffset] = useState(0)
