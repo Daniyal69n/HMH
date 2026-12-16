@@ -112,6 +112,9 @@ export default function AdminDashboard() {
 
   const [whatsappLink, setWhatsappLink] = useState('')
   const [appSettingsSaving, setAppSettingsSaving] = useState(false)
+  const [tutorialVideoUrl, setTutorialVideoUrl] = useState('/tutorial.mp4.mp4')
+  const [tutorialPosterUrl, setTutorialPosterUrl] = useState('/tutorial-thumb.jpeg')
+  const [tutorialUploading, setTutorialUploading] = useState(false)
 
   const [confirmModal, setConfirmModal] = useState({
     isOpen: false,
@@ -1809,10 +1812,19 @@ export default function AdminDashboard() {
     if (isAdminLoggedIn && activeTab === 'appSettings') {
       const loadAppSettings = async () => {
         try {
-          const res = await fetch('/api/settings?key=whatsapp_link')
-          if (res.ok) {
-            const data = await res.json()
+          const [waRes, tutorialRes] = await Promise.all([
+            fetch('/api/settings?key=whatsapp_link'),
+            fetch(`/api/settings?key=register_tutorial&_t=${Date.now()}`)
+          ])
+          if (waRes.ok) {
+            const data = await waRes.json()
             if (data && data.value) setWhatsappLink(data.value)
+          }
+          if (tutorialRes.ok) {
+            const data = await tutorialRes.json()
+            const value = data?.value
+            if (value?.videoUrl) setTutorialVideoUrl(value.videoUrl)
+            if (value?.posterUrl) setTutorialPosterUrl(value.posterUrl)
           }
         } catch (error) {
           console.warn('Error loading app settings:', error)
@@ -1821,6 +1833,63 @@ export default function AdminDashboard() {
       loadAppSettings()
     }
   }, [isAdminLoggedIn, activeTab])
+
+  const uploadTutorialFile = async (file, type) => {
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('type', type)
+    const res = await fetch('/api/admin/tutorial-video-upload', {
+      method: 'POST',
+      body: formData
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || !data.url) {
+      throw new Error(data.message || 'Upload failed')
+    }
+    return data.url
+  }
+
+  const handleTutorialVideoUpload = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (!file.type.startsWith('video/')) {
+      showError('Please select a video file (MP4 recommended)')
+      e.target.value = ''
+      return
+    }
+    setTutorialUploading(true)
+    try {
+      const url = await uploadTutorialFile(file, 'video')
+      setTutorialVideoUrl(url)
+      showSuccess('Video uploaded. Click Save Settings to apply.')
+    } catch (err) {
+      showError(err.message || 'Failed to upload video')
+    } finally {
+      setTutorialUploading(false)
+      e.target.value = ''
+    }
+  }
+
+  const handleTutorialPosterUpload = async (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      showError('Please select an image file')
+      e.target.value = ''
+      return
+    }
+    setTutorialUploading(true)
+    try {
+      const url = await uploadTutorialFile(file, 'image')
+      setTutorialPosterUrl(url)
+      showSuccess('Poster uploaded. Click Save Settings to apply.')
+    } catch (err) {
+      showError(err.message || 'Failed to upload poster')
+    } finally {
+      setTutorialUploading(false)
+      e.target.value = ''
+    }
+  }
 
   useEffect(() => {
     if (isAdminLoggedIn && activeTab === 'notifications') {
@@ -6170,7 +6239,7 @@ export default function AdminDashboard() {
       )}
 
       {activeTab === 'appSettings' && (
-        <div className={styles.panel} style={{ maxWidth: '600px', margin: '0 auto', padding: '24px' }}>
+        <div className={styles.panel} style={{ maxWidth: '640px', margin: '0 auto', padding: '24px' }}>
           <h2 style={{ marginBottom: '8px', color: 'var(--gold)' }}>App Settings</h2>
           <p style={{ color: 'var(--text-dim)', marginBottom: '24px' }}>Configure global application settings</p>
           
@@ -6186,25 +6255,108 @@ export default function AdminDashboard() {
               This link will be used for the floating WhatsApp button on the user side.
             </p>
           </div>
+
+          <div style={{ borderTop: '1px solid var(--line)', margin: '22px 0 18px' }} />
+
+          <h3 style={{ margin: '0 0 6px', fontSize: 17, color: 'var(--text)' }}>Register Tutorial Video</h3>
+          <p style={{ color: 'var(--text-dim)', marginBottom: 16, fontSize: 13.5 }}>
+            Shown on the registration page. Upload a new MP4 anytime — it auto-plays for visitors.
+          </p>
+
+          <div
+            style={{
+              borderRadius: 12,
+              overflow: 'hidden',
+              border: '1px solid var(--line)',
+              background: '#000',
+              marginBottom: 14
+            }}
+          >
+            <video
+              key={tutorialVideoUrl}
+              src={tutorialVideoUrl}
+              poster={tutorialPosterUrl || undefined}
+              controls
+              playsInline
+              style={{ width: '100%', maxHeight: 280, display: 'block', background: '#000' }}
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label>Video URL</label>
+            <input
+              type="text"
+              value={tutorialVideoUrl}
+              onChange={e => setTutorialVideoUrl(e.target.value)}
+              placeholder="https://.../tutorial.mp4"
+            />
+          </div>
+
+          <div className={styles.field}>
+            <label>Poster / thumbnail URL (optional)</label>
+            <input
+              type="text"
+              value={tutorialPosterUrl}
+              onChange={e => setTutorialPosterUrl(e.target.value)}
+              placeholder="https://.../thumb.jpg"
+            />
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 18 }}>
+            <label className={`${styles.btn} ${styles.btnGold}`} style={{ cursor: tutorialUploading ? 'wait' : 'pointer' }}>
+              {tutorialUploading ? 'Uploading...' : 'Upload New Video'}
+              <input
+                type="file"
+                accept="video/mp4,video/webm,video/*"
+                disabled={tutorialUploading}
+                onChange={handleTutorialVideoUpload}
+                style={{ display: 'none' }}
+              />
+            </label>
+            <label className={`${styles.btn} ${styles.btnOutline}`} style={{ cursor: tutorialUploading ? 'wait' : 'pointer' }}>
+              Upload Poster
+              <input
+                type="file"
+                accept="image/*"
+                disabled={tutorialUploading}
+                onChange={handleTutorialPosterUpload}
+                style={{ display: 'none' }}
+              />
+            </label>
+          </div>
           
           <button 
             className={`${styles.btn} ${styles.btnGold}`} 
             onClick={async () => {
               setAppSettingsSaving(true)
               try {
-                const res = await fetch('/api/settings', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ key: 'whatsapp_link', value: whatsappLink, description: 'Support WhatsApp Link' })
-                })
-                if (res.ok) showSuccess('Settings saved successfully!')
+                const [waRes, tutorialRes] = await Promise.all([
+                  fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key: 'whatsapp_link', value: whatsappLink, description: 'Support WhatsApp Link' })
+                  }),
+                  fetch('/api/settings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      key: 'register_tutorial',
+                      value: {
+                        videoUrl: tutorialVideoUrl.trim() || '/tutorial.mp4.mp4',
+                        posterUrl: tutorialPosterUrl.trim() || ''
+                      },
+                      description: 'Registration page tutorial video'
+                    })
+                  })
+                ])
+                if (waRes.ok && tutorialRes.ok) showSuccess('Settings saved successfully!')
                 else showError('Failed to save settings')
               } catch (err) {
                 showError('Network error')
               }
               setAppSettingsSaving(false)
             }}
-            disabled={appSettingsSaving}
+            disabled={appSettingsSaving || tutorialUploading}
           >
             {appSettingsSaving ? 'Saving...' : 'Save Settings'}
           </button>

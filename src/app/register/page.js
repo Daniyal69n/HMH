@@ -36,11 +36,47 @@ export default function RegisterPage() {
   const router = useRouter()
   const [isAppLoading, setIsAppLoading] = useState(true)
   const [plansList, setPlansList] = useState(DEFAULT_PLANS_LIST)
+  const [tutorialVideoUrl, setTutorialVideoUrl] = useState('/tutorial.mp4.mp4')
+  const [tutorialPosterUrl, setTutorialPosterUrl] = useState('/tutorial-thumb.jpeg')
+  const [tutorialMuted, setTutorialMuted] = useState(true)
+  const tutorialVideoRef = useRef(null)
 
   useEffect(() => {
     const timer = setTimeout(() => setIsAppLoading(false), 800)
     return () => clearTimeout(timer)
   }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    const loadTutorial = async () => {
+      try {
+        const res = await fetch(`/api/settings?key=register_tutorial&_t=${Date.now()}`)
+        if (!res.ok) return
+        const data = await res.json()
+        if (cancelled || !data?.value) return
+        if (data.value.videoUrl) setTutorialVideoUrl(data.value.videoUrl)
+        if (data.value.posterUrl) setTutorialPosterUrl(data.value.posterUrl)
+      } catch (err) {
+        console.warn('Failed to load tutorial video setting:', err.message)
+      }
+    }
+    loadTutorial()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = tutorialVideoRef.current
+    if (!el) return
+    el.muted = true
+    const playPromise = el.play()
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Autoplay may be blocked until user gesture; controls remain available
+      })
+    }
+  }, [tutorialVideoUrl])
 
   useEffect(() => {
     let cancelled = false
@@ -459,25 +495,57 @@ export default function RegisterPage() {
             </p>
           </div>
 
-          {/* Tutorial Video Card (Temporarily hidden for recording - uncomment when ready) */}
-          {
-            <div className="card" style={{ marginBottom: '18px', padding: '16px', background: 'var(--surface)' }}>
-              <h3 style={{ margin: '0 0 12px 0', fontSize: '15px', color: 'var(--text-bright)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '18px' }}>📺</span> How to Register (Tutorial)
-              </h3>
-              <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: '#000' }}>
-                <video
-                  controls
-                  playsInline
-                  poster="/tutorial-thumb.jpeg"
-                  style={{ width: '100%', maxHeight: '360px', objectFit: 'contain', display: 'block', borderRadius: '12px' }}
+          {/* Tutorial Video Card */}
+          <div className="card" style={{ marginBottom: '18px', padding: '16px', background: 'var(--surface)' }}>
+            <h3 style={{ margin: '0 0 12px 0', fontSize: '15px', color: 'var(--text-bright)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '18px' }}>📺</span> How to Register (Tutorial)
+            </h3>
+            <div style={{ position: 'relative', borderRadius: '12px', overflow: 'hidden', border: '1px solid var(--border)', backgroundColor: '#000' }}>
+              <video
+                key={tutorialVideoUrl}
+                ref={tutorialVideoRef}
+                controls
+                autoPlay
+                muted={tutorialMuted}
+                playsInline
+                preload="auto"
+                poster={tutorialPosterUrl || undefined}
+                style={{ width: '100%', maxHeight: '360px', objectFit: 'contain', display: 'block', borderRadius: '12px' }}
+              >
+                <source src={tutorialVideoUrl} type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              {tutorialMuted && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTutorialMuted(false)
+                    const el = tutorialVideoRef.current
+                    if (el) {
+                      el.muted = false
+                      el.play().catch(() => { })
+                    }
+                  }}
+                  style={{
+                    position: 'absolute',
+                    right: 12,
+                    bottom: 52,
+                    border: 'none',
+                    borderRadius: 999,
+                    padding: '8px 12px',
+                    background: 'rgba(15, 35, 66, 0.82)',
+                    color: '#fff',
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                    zIndex: 2
+                  }}
                 >
-                  <source src="/tutorial.mp4.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-              </div>
+                  Tap for sound
+                </button>
+              )}
             </div>
-          }
+          </div>
 
           {/* Main Form Card */}
           <div className="card" style={{ borderRadius: '16px', padding: '24px 20px' }}>
