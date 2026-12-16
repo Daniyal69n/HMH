@@ -14,7 +14,7 @@ export default function PayoutsCarousel({
   const [images, setImages] = useState([])
   const [offset, setOffset] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [lightboxUrl, setLightboxUrl] = useState(null)
+  const [lightboxIndex, setLightboxIndex] = useState(null)
   const trackRef = useRef(null)
   const loopWidthRef = useRef(0)
   const offsetRef = useRef(0)
@@ -42,11 +42,11 @@ export default function PayoutsCarousel({
 
   const loopItems = useMemo(() => {
     if (!images.length) return []
-    // Duplicate enough times for a seamless infinite track
     const copies = images.length < 4 ? 4 : 2
     return Array.from({ length: copies }, (_, copyIndex) =>
       images.map((item, index) => ({
         ...item,
+        sourceIndex: index,
         key: `${item.id || index}-${copyIndex}`
       }))
     ).flat()
@@ -116,10 +116,28 @@ export default function PayoutsCarousel({
     setOffset(next)
   }
 
+  const openLightbox = (index) => {
+    if (!images.length) return
+    setLightboxIndex(((index % images.length) + images.length) % images.length)
+    setPaused(true)
+  }
+
+  const closeLightbox = () => setLightboxIndex(null)
+
+  const stepLightbox = (delta) => {
+    if (!images.length || lightboxIndex == null) return
+    setLightboxIndex((prev) => {
+      const next = (prev + delta + images.length) % images.length
+      return next
+    })
+  }
+
   useEffect(() => {
-    if (!lightboxUrl) return undefined
+    if (lightboxIndex == null) return undefined
     const onKey = (e) => {
-      if (e.key === 'Escape') setLightboxUrl(null)
+      if (e.key === 'Escape') closeLightbox()
+      if (e.key === 'ArrowLeft') stepLightbox(-1)
+      if (e.key === 'ArrowRight') stepLightbox(1)
     }
     window.addEventListener('keydown', onKey)
     const prevOverflow = document.body.style.overflow
@@ -128,11 +146,13 @@ export default function PayoutsCarousel({
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = prevOverflow
     }
-  }, [lightboxUrl])
+  }, [lightboxIndex, images.length])
 
   if (!images.length) {
     return null
   }
+
+  const lightboxImage = lightboxIndex != null ? images[lightboxIndex] : null
 
   return (
     <section className={`${styles.section} ${compact ? styles.compact : ''}`}>
@@ -144,9 +164,13 @@ export default function PayoutsCarousel({
       <div
         className={styles.viewport}
         onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        onMouseLeave={() => {
+          if (lightboxIndex == null) setPaused(false)
+        }}
         onTouchStart={() => setPaused(true)}
-        onTouchEnd={() => setPaused(false)}
+        onTouchEnd={() => {
+          if (lightboxIndex == null) setPaused(false)
+        }}
       >
         <button
           type="button"
@@ -170,7 +194,7 @@ export default function PayoutsCarousel({
                 key={item.key}
                 type="button"
                 className={styles.frame}
-                onClick={() => setLightboxUrl(item.imageUrl)}
+                onClick={() => openLightbox(item.sourceIndex)}
                 aria-label="Open payout screenshot"
               >
                 <img
@@ -197,24 +221,55 @@ export default function PayoutsCarousel({
         </button>
       </div>
 
-      {lightboxUrl && (
+      {lightboxImage && (
         <div
           className={styles.lightbox}
-          onClick={() => setLightboxUrl(null)}
+          onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
         >
+          <button
+            type="button"
+            className={`${styles.lightboxNav} ${styles.lightboxPrev}`}
+            aria-label="Previous screenshot"
+            onClick={(e) => {
+              e.stopPropagation()
+              stepLightbox(-1)
+            }}
+          >
+            ‹
+          </button>
+
           <div className={styles.lightboxInner} onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className={styles.closeBtn}
               aria-label="Close screenshot"
-              onClick={() => setLightboxUrl(null)}
+              onClick={closeLightbox}
             >
               ×
             </button>
-            <img src={lightboxUrl} alt="Payout screenshot full view" className={styles.lightboxImg} />
+            <img
+              src={lightboxImage.imageUrl}
+              alt={`Payout screenshot ${lightboxIndex + 1} of ${images.length}`}
+              className={styles.lightboxImg}
+            />
+            <div className={styles.lightboxCounter}>
+              {lightboxIndex + 1} / {images.length}
+            </div>
           </div>
+
+          <button
+            type="button"
+            className={`${styles.lightboxNav} ${styles.lightboxNext}`}
+            aria-label="Next screenshot"
+            onClick={(e) => {
+              e.stopPropagation()
+              stepLightbox(1)
+            }}
+          >
+            ›
+          </button>
         </div>
       )}
     </section>

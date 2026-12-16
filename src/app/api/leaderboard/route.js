@@ -91,7 +91,7 @@ export async function GET(request) {
       {
         $match: {
           status: { $in: ['completed', 'approved'] },
-          type: { $in: ['daily_income', 'referral_income', 'coupon_redeem', 'signup_bonus', 'level_reward', 'social_task_reward', 'mystery_box_reward', 'bonus'] },
+          type: { $in: ['daily_income', 'referral_income', 'coupon_redeem', 'signup_bonus', 'level_reward', 'social_task_reward', 'mystery_box_reward', 'bonus', 'spin_reward', 'streak_reward'] },
           createdAt: { $gte: cycleStartDate }
         }
       },
@@ -118,7 +118,15 @@ export async function GET(request) {
               if: {
                 $and: [
                   { $eq: [{ $type: "$profilePicture" }, "string"] },
-                  { $lt: [{ $strLenCP: { $ifNull: ["$profilePicture", ""] } }, 1000] }
+                  { $gt: [{ $strLenCP: { $ifNull: ["$profilePicture", ""] } }, 0] },
+                  // Keep CDN/http URLs; blank base64 (too large for leaderboard payload)
+                  {
+                    $regexMatch: {
+                      input: { $ifNull: ["$profilePicture", ""] },
+                      regex: "^https?://"
+                    }
+                  },
+                  { $lt: [{ $strLenCP: { $ifNull: ["$profilePicture", ""] } }, 2000] }
                 ]
               },
               then: "$profilePicture",

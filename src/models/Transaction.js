@@ -13,7 +13,21 @@ const transactionSchema = new mongoose.Schema({
   type: {
     type: String,
     required: true,
-    enum: ['recharge', 'withdraw', 'daily_income', 'referral_income', 'coupon_redeem', 'signup_bonus', 'level_reward', 'social_task_reward', 'ecommerce_purchase']
+    enum: [
+      'recharge',
+      'withdraw',
+      'daily_income',
+      'referral_income',
+      'coupon_redeem',
+      'signup_bonus',
+      'level_reward',
+      'social_task_reward',
+      'ecommerce_purchase',
+      'spin_reward',
+      'mystery_box_reward',
+      'streak_reward',
+      'bonus'
+    ]
   },
   amount: {
     type: Number,

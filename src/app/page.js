@@ -1760,6 +1760,10 @@ export default function Page() {
               localStorage.setItem('hmh-profile', JSON.stringify(next))
               return next
             })
+            // Show Lucky Spin in Transaction History immediately
+            if (data.transaction) {
+              setTxHistory(prev => [data.transaction, ...(Array.isArray(prev) ? prev : [])])
+            }
           }
         } catch (err) {
           console.error('Failed to credit spin reward:', err)
@@ -2118,7 +2122,7 @@ export default function Page() {
         localStorage.setItem('user', JSON.stringify({ ...user, name: nextProfile.name, email: nextProfile.email, profilePicture: nextProfile.profilePicture }))
       }
 
-      // Persist to database
+      // Persist to database (base64 DP is uploaded to Cloudinary on the server)
       const res = await fetch('/api/user/profile', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -2137,6 +2141,19 @@ export default function Page() {
         const errData = await res.json().catch(() => ({}))
         console.error('Failed to save profile to database:', errData)
         showToast('Profile saved locally, but database update failed.')
+      } else {
+        const saved = await res.json().catch(() => ({}))
+        if (saved?.profilePicture && saved.profilePicture !== nextProfile.profilePicture) {
+          const synced = { ...nextProfile, profilePicture: saved.profilePicture }
+          setProfile(synced)
+          setProfileDraft(synced)
+          localStorage.setItem('hmh-profile', JSON.stringify(synced))
+          const userData = localStorage.getItem('user')
+          if (userData) {
+            const user = JSON.parse(userData)
+            localStorage.setItem('user', JSON.stringify({ ...user, profilePicture: saved.profilePicture }))
+          }
+        }
       }
     } catch (e) {
       console.error('Error saving profile:', e)
@@ -2746,9 +2763,10 @@ export default function Page() {
                     return 'Direct Referral';
                   }
 
-                  // Lucky Spin
+                  // Lucky Spin (e.g. "Lucky Spin $2")
                   if (type === 'spin_reward' || type === 'spin_income' || type === 'spin_earning' || desc.includes('spin')) {
-                    return 'Lucky Spin';
+                    const won = desc.match(/\$(\d+(\.\d+)?)/);
+                    return won ? `Lucky Spin ${won[0]}` : 'Lucky Spin';
                   }
 
                   // Social Task Earning ("social task income")

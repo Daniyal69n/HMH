@@ -374,26 +374,29 @@ export default function AdminDashboard() {
   const getPakistanDateParts = (value) => {
     try {
       const d = value ? new Date(value) : new Date()
-      const date = new Intl.DateTimeFormat('en-CA', {
+      const parts = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'Asia/Karachi',
         year: 'numeric',
         month: '2-digit',
-        day: '2-digit'
-      }).format(d)
-      const time = new Intl.DateTimeFormat('en-GB', {
-        timeZone: 'Asia/Karachi',
+        day: '2-digit',
         hour: '2-digit',
         minute: '2-digit',
         hour12: false
-      }).format(d)
+      }).formatToParts(d)
+
+      const get = (type) => parts.find((p) => p.type === type)?.value || ''
+      const date = `${get('year')}-${get('month')}-${get('day')}`
+      const time = `${get('hour')}:${get('minute')}`
       return { date, time }
     } catch {
       return { date: '', time: '' }
     }
   }
 
+  const getReviewDisplayDate = (review) => review?.reviewedAt || review?.createdAt
+
   const openEditReview = (review) => {
-    const parts = getPakistanDateParts(review.createdAt)
+    const parts = getPakistanDateParts(getReviewDisplayDate(review))
     setEditingReview({
       _id: review._id,
       name: review.name || '',
@@ -405,6 +408,14 @@ export default function AdminDashboard() {
       date: parts.date,
       time: parts.time
     })
+  }
+
+  const stepEditReview = (direction) => {
+    if (!editingReview?._id || editingReview.isNew) return
+    const idx = adminReviews.findIndex((r) => String(r._id) === String(editingReview._id))
+    if (idx < 0) return
+    const next = adminReviews[idx + direction]
+    if (next) openEditReview(next)
   }
 
   const openAddReview = () => {
@@ -436,6 +447,11 @@ export default function AdminDashboard() {
 
     setReviewSaving(true)
     try {
+      const timeValue = String(editingReview.time || '').trim()
+      const normalizedTime = /^\d{1,2}:\d{2}$/.test(timeValue)
+        ? `${timeValue}:00`
+        : timeValue
+
       const payload = {
         name: editingReview.name.trim(),
         text: editingReview.text.trim(),
@@ -444,7 +460,7 @@ export default function AdminDashboard() {
         isVisible: editingReview.isVisible !== false,
         profilePicture: editingReview.profilePicture || '',
         date: editingReview.date,
-        time: editingReview.time
+        time: normalizedTime
       }
 
       let res
@@ -469,11 +485,15 @@ export default function AdminDashboard() {
       }
 
       if (editingReview.isNew || !editingReview._id) {
-        setAdminReviews((prev) => [data.review, ...prev])
+        setAdminReviews((prev) => [data.review, ...prev].sort(
+          (a, b) => new Date(getReviewDisplayDate(b) || 0) - new Date(getReviewDisplayDate(a) || 0)
+        ))
         showSuccess('Review added')
       } else {
         setAdminReviews((prev) =>
-          prev.map((item) => (item._id === editingReview._id ? data.review : item))
+          prev
+            .map((item) => (String(item._id) === String(editingReview._id) ? data.review : item))
+            .sort((a, b) => new Date(getReviewDisplayDate(b) || 0) - new Date(getReviewDisplayDate(a) || 0))
         )
         showSuccess('Review updated')
       }
@@ -5381,7 +5401,9 @@ export default function AdminDashboard() {
                     <div style={{ minWidth: 0 }}>
                       <div className={styles.planName}>{review.name}</div>
                       <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
-                        {review.createdAt ? `${formatPakistanDate(review.createdAt)} · ${formatPakistanTime(review.createdAt)}` : ''}
+                        {getReviewDisplayDate(review)
+                          ? `${formatPakistanDate(getReviewDisplayDate(review))} · ${formatPakistanTime(getReviewDisplayDate(review))}`
+                          : ''}
                         {review.isVisible === false ? ' · Hidden' : ''}
                       </div>
                     </div>
@@ -5436,9 +5458,38 @@ export default function AdminDashboard() {
               >
                 <div className={styles.planRowHead}>
                   <span className={styles.planName}>{editingReview.isNew ? 'Add review' : 'Edit review'}</span>
-                  <button type="button" className={`${styles.btn} ${styles.btnOutline}`} onClick={() => setEditingReview(null)}>
-                    Close
-                  </button>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                    {!editingReview.isNew && editingReview._id && (
+                      <>
+                        <button
+                          type="button"
+                          className={`${styles.btn} ${styles.btnOutline}`}
+                          onClick={() => stepEditReview(-1)}
+                          disabled={
+                            adminReviews.findIndex((r) => String(r._id) === String(editingReview._id)) <= 0
+                          }
+                          aria-label="Previous review"
+                        >
+                          ← Prev
+                        </button>
+                        <button
+                          type="button"
+                          className={`${styles.btn} ${styles.btnOutline}`}
+                          onClick={() => stepEditReview(1)}
+                          disabled={
+                            adminReviews.findIndex((r) => String(r._id) === String(editingReview._id)) >=
+                            adminReviews.length - 1
+                          }
+                          aria-label="Next review"
+                        >
+                          Next →
+                        </button>
+                      </>
+                    )}
+                    <button type="button" className={`${styles.btn} ${styles.btnOutline}`} onClick={() => setEditingReview(null)}>
+                      Close
+                    </button>
+                  </div>
                 </div>
 
                 <div className={styles.field}>

@@ -35,6 +35,20 @@ export async function GET(request) {
       await user.save();
     }
 
+    // Lazy-migrate base64 profile pictures to Cloudinary
+    if (typeof user.profilePicture === 'string' && user.profilePicture.startsWith('data:image')) {
+      try {
+        const { uploadBase64ToCloudinary } = await import('@/lib/cloudinaryHelper');
+        const cloudUrl = await uploadBase64ToCloudinary(user.profilePicture, 'profile-pictures');
+        if (cloudUrl) {
+          user.profilePicture = cloudUrl;
+          await user.save();
+        }
+      } catch (migrateErr) {
+        console.warn('Failed to migrate profile picture to Cloudinary:', migrateErr.message);
+      }
+    }
+
     // Auto-ensure adWatchDaysLeft is initialized for active plan holders (only if undefined/null)
     const hasActiveInvestment = (user.investmentPlans || []).some(p => p.status === 'active');
     let needsSave = false;
@@ -205,6 +219,23 @@ export async function PUT(request) {
     // Email cannot be modified by user from profile settings (only admin can change email)
     if (updates && updates.email) {
       delete updates.email;
+    }
+
+    // Upload base64 DP to Cloudinary so leaderboard can show short CDN URLs
+    if (updates?.profilePicture && typeof updates.profilePicture === 'string' && updates.profilePicture.startsWith('data:image')) {
+      try {
+        const { uploadBase64ToCloudinary } = await import('@/lib/cloudinaryHelper');
+        const cloudUrl = await uploadBase64ToCloudinary(updates.profilePicture, 'profile-pictures');
+        if (cloudUrl) {
+          updates.profilePicture = cloudUrl;
+        } else {
+          // Do not persist huge base64 blobs — keep existing pic if upload fails
+          delete updates.profilePicture;
+        }
+      } catch (uploadErr) {
+        console.warn('Profile picture Cloudinary upload failed:', uploadErr.message);
+        delete updates.profilePicture;
+      }
     }
 
     const user = await User.findOneAndUpdate(

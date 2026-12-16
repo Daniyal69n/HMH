@@ -64,13 +64,20 @@ export async function GET(request) {
               }
             }
           },
-          // Strip massive Base64 profile pictures at the database level!
+          // Keep CDN/http profile pictures; blank base64 blobs
           profilePicture: {
             $cond: {
               if: {
                 $and: [
                   { $eq: [{ $type: "$profilePicture" }, "string"] },
-                  { $lt: [{ $strLenCP: { $ifNull: ["$profilePicture", ""] } }, 1000] }
+                  { $gt: [{ $strLenCP: { $ifNull: ["$profilePicture", ""] } }, 0] },
+                  {
+                    $regexMatch: {
+                      input: { $ifNull: ["$profilePicture", ""] },
+                      regex: "^https?://"
+                    }
+                  },
+                  { $lt: [{ $strLenCP: { $ifNull: ["$profilePicture", ""] } }, 2000] }
                 ]
               },
               then: "$profilePicture",

@@ -37,6 +37,11 @@ const reviewSchema = new mongoose.Schema(
     isVisible: {
       type: Boolean,
       default: true
+    },
+    // Admin-editable display date (createdAt is immutable under mongoose timestamps)
+    reviewedAt: {
+      type: Date,
+      default: null
     }
   },
   { timestamps: true }

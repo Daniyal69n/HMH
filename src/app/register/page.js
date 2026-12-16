@@ -38,7 +38,6 @@ export default function RegisterPage() {
   const [plansList, setPlansList] = useState(DEFAULT_PLANS_LIST)
   const [tutorialVideoUrl, setTutorialVideoUrl] = useState('/tutorial.mp4.mp4')
   const [tutorialPosterUrl, setTutorialPosterUrl] = useState('/tutorial-thumb.jpeg')
-  const [tutorialMuted, setTutorialMuted] = useState(true)
   const tutorialVideoRef = useRef(null)
 
   useEffect(() => {
@@ -506,7 +505,7 @@ export default function RegisterPage() {
                 ref={tutorialVideoRef}
                 controls
                 autoPlay
-                muted={tutorialMuted}
+                muted
                 playsInline
                 preload="auto"
                 poster={tutorialPosterUrl || undefined}
@@ -515,35 +514,6 @@ export default function RegisterPage() {
                 <source src={tutorialVideoUrl} type="video/mp4" />
                 Your browser does not support the video tag.
               </video>
-              {tutorialMuted && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setTutorialMuted(false)
-                    const el = tutorialVideoRef.current
-                    if (el) {
-                      el.muted = false
-                      el.play().catch(() => { })
-                    }
-                  }}
-                  style={{
-                    position: 'absolute',
-                    right: 12,
-                    bottom: 52,
-                    border: 'none',
-                    borderRadius: 999,
-                    padding: '8px 12px',
-                    background: 'rgba(15, 35, 66, 0.82)',
-                    color: '#fff',
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    cursor: 'pointer',
-                    zIndex: 2
-                  }}
-                >
-                  Tap for sound
-                </button>
-              )}
             </div>
           </div>
 

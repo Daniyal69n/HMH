@@ -1,8 +1,39 @@
+import mongoose from 'mongoose';
 import { connectDB } from '@/lib/mongodb';
 import Review from '@/models/Review';
 import User from '@/models/User';
 
 export const dynamic = 'force-dynamic';
+
+function parseAdminDateTime(dateStr, timeStr) {
+  const date = String(dateStr || '').trim();
+  let time = String(timeStr || '').trim().replace(/\./g, ':').replace(/\u202f|\u00a0/g, ' ').trim();
+
+  // Normalize "4:05" / "04:05:00" / "04:05 PM" → 24h HH:mm:ss
+  const ampm = time.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM|am|pm)?$/);
+  if (ampm) {
+    let hour = Number(ampm[1]);
+    const minute = ampm[2];
+    const second = ampm[3] || '00';
+    const meridiem = ampm[4]?.toUpperCase();
+    if (meridiem === 'PM' && hour < 12) hour += 12;
+    if (meridiem === 'AM' && hour === 12) hour = 0;
+    time = `${String(hour).padStart(2, '0')}:${minute}:${second}`;
+  } else if (/^\d{1,2}:\d{2}$/.test(time)) {
+    const [h, m] = time.split(':');
+    time = `${h.padStart(2, '0')}:${m}:00`;
+  } else if (/^\d{1,2}:\d{2}:\d{2}$/.test(time)) {
+    const [h, m, s] = time.split(':');
+    time = `${h.padStart(2, '0')}:${m}:${s}`;
+  }
+
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  if (!/^\d{2}:\d{2}:\d{2}$/.test(time)) return null;
+
+  const parsed = new Date(`${date}T${time}+05:00`);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed;
+}
 
 export async function GET(request) {
   try {
@@ -11,7 +42,10 @@ export async function GET(request) {
     const all = searchParams.get('all') === 'true';
 
     const query = all ? {} : { isVisible: true };
-    const reviews = await Review.find(query).sort({ createdAt: -1 }).lean().limit(all ? 500 : 100);
+    const reviews = await Review.find(query)
+      .sort({ reviewedAt: -1, createdAt: -1 })
+      .lean()
+      .limit(all ? 500 : 100);
 
     return Response.json(reviews, {
       headers: {
@@ -69,10 +103,10 @@ export async function POST(request) {
       return Response.json({ message: 'Review is too long (max 1000 characters)' }, { status: 400 });
     }
 
-    let createdAt = new Date();
+    let reviewedAt = new Date();
     if (body.date && body.time) {
-      const parsed = new Date(`${body.date}T${body.time}:00+05:00`);
-      if (!Number.isNaN(parsed.getTime())) createdAt = parsed;
+      const parsed = parseAdminDateTime(body.date, body.time);
+      if (parsed) reviewedAt = parsed;
     }
 
     const review = await Review.create({
@@ -83,15 +117,20 @@ export async function POST(request) {
       userPhone: user?.phone || userPhone || '',
       userId: user?._id ? String(user._id) : userId || '',
       isVerified,
-      isVisible
+      isVisible,
+      reviewedAt
     });
 
+    // Keep createdAt in sync for sorting when admin supplies a custom date
     if (body.date && body.time) {
-      review.createdAt = createdAt;
-      await review.save({ timestamps: false });
+      await Review.collection.updateOne(
+        { _id: review._id },
+        { $set: { createdAt: reviewedAt, reviewedAt } }
+      );
     }
 
-    return Response.json({ success: true, review }, { status: 201 });
+    const saved = await Review.findById(review._id).lean();
+    return Response.json({ success: true, review: saved }, { status: 201 });
   } catch (error) {
     console.error('Review create error:', error);
     return Response.json({ message: 'Internal server error' }, { status: 500 });
@@ -118,18 +157,20 @@ export async function PUT(request) {
     if (updates.isVerified != null) allowed.isVerified = Boolean(updates.isVerified);
     if (updates.isVisible != null) allowed.isVisible = Boolean(updates.isVisible);
 
-    if (updates.createdAt != null || (updates.date && updates.time)) {
+    if (updates.createdAt != null || updates.reviewedAt != null || (updates.date && updates.time)) {
       let nextDate = null;
       if (updates.date && updates.time) {
-        // Treat admin-entered Pakistan local date+time as Asia/Karachi wall time
-        const isoGuess = `${updates.date}T${updates.time}:00+05:00`;
-        nextDate = new Date(isoGuess);
+        nextDate = parseAdminDateTime(updates.date, updates.time);
+      } else if (updates.reviewedAt) {
+        nextDate = new Date(updates.reviewedAt);
       } else if (updates.createdAt) {
         nextDate = new Date(updates.createdAt);
       }
       if (!nextDate || Number.isNaN(nextDate.getTime())) {
         return Response.json({ message: 'Invalid date/time' }, { status: 400 });
       }
+      // reviewedAt is the editable display date; also sync createdAt for sort order
+      allowed.reviewedAt = nextDate;
       allowed.createdAt = nextDate;
     }
 
@@ -140,17 +181,22 @@ export async function PUT(request) {
       return Response.json({ message: 'Please write a longer review' }, { status: 400 });
     }
 
-    const review = await Review.findByIdAndUpdate(id, allowed, { new: true, timestamps: false });
-    if (!review) {
+    // Native driver update so immutable createdAt is not stripped by mongoose
+    const result = await Review.collection.updateOne(
+      { _id: new mongoose.Types.ObjectId(id) },
+      {
+        $set: {
+          ...allowed,
+          updatedAt: new Date()
+        }
+      }
+    );
+
+    if (!result.matchedCount) {
       return Response.json({ message: 'Review not found' }, { status: 404 });
     }
 
-    // Ensure createdAt sticks even with timestamps schema
-    if (allowed.createdAt) {
-      review.createdAt = allowed.createdAt;
-      await review.save({ timestamps: false });
-    }
-
+    const review = await Review.findById(id).lean();
     return Response.json({ success: true, review });
   } catch (error) {
     console.error('Review update error:', error);

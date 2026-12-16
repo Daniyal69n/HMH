@@ -151,23 +151,38 @@ export async function PUT(request) {
 
         await user.save();
 
-        // Create transaction log
-        await Transaction.create({
-          userId: userId,
-          userName: user.name,
-          userPhone: user.phone,
-          amount: rewardPKR,
-          type: 'spin_reward',
-          status: 'completed',
-          description: `Lucky Spin Reward ($${rewardUSD})`,
-          createdAt: new Date()
-        });
+        // Create transaction log (must include allowed type + transactionId)
+        let spinTx = null;
+        try {
+          spinTx = await Transaction.create({
+            userId: userId,
+            userName: user.name,
+            amount: rewardPKR,
+            type: 'spin_reward',
+            status: 'completed',
+            description: `Lucky Spin Reward ($${rewardUSD})`,
+            transactionId: 'TXN-SPIN-' + Date.now() + Math.random().toString(36).substr(2, 9).toUpperCase()
+          });
+        } catch (spinTxErr) {
+          console.error('Failed to log spin_reward transaction:', spinTxErr.message);
+        }
 
         return NextResponse.json({
           message: 'Spin reward added successfully',
           newBalance: user.balance,
           newEarnBalance: user.earnBalance,
-          newTotalCommissionEarned: user.totalCommissionEarned
+          newTotalCommissionEarned: user.totalCommissionEarned,
+          transaction: spinTx
+            ? {
+                _id: spinTx._id,
+                type: spinTx.type,
+                amount: spinTx.amount,
+                status: spinTx.status,
+                description: spinTx.description,
+                createdAt: spinTx.createdAt,
+                transactionId: spinTx.transactionId
+              }
+            : null
         });
       }
 

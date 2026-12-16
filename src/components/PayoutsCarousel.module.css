@@ -139,12 +139,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   padding: 20px;
 }
 
 .lightboxInner {
   position: relative;
-  max-width: min(420px, 94vw);
+  max-width: min(420px, 78vw);
   max-height: 90vh;
   width: 100%;
 }
@@ -157,6 +158,43 @@
   background: #0b1729;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
   display: block;
+}
+
+.lightboxNav {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #cfe0f5;
+  background: #ffffff;
+  color: #0f2342;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15, 38, 72, 0.2);
+  display: grid;
+  place-items: center;
+  z-index: 3;
+}
+
+.lightboxNav:hover {
+  background: #f4f8fe;
+}
+
+.lightboxPrev,
+.lightboxNext {
+  position: relative;
+}
+
+.lightboxCounter {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .closeBtn {
@@ -195,6 +233,21 @@
   .frame {
     width: min(170px, 48vw);
     border-radius: 14px;
+  }
+
+  .lightbox {
+    gap: 6px;
+    padding: 12px;
+  }
+
+  .lightboxInner {
+    max-width: min(420px, 72vw);
+  }
+
+  .lightboxNav {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
   }
 
   .closeBtn {
