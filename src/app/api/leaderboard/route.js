@@ -265,6 +265,7 @@ export async function GET(request) {
       const top10 = uniqueLeaders.slice(0, 10).map((u, index) => ({
         phone: u.phone,
         name: u.name,
+        profilePicture: u.profilePicture || '',
         rank: index + 1,
         seen: false
       }));

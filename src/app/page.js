@@ -5152,27 +5152,62 @@ export default function Page() {
               👑 CONGRATULATIONS CHAMPION! 👑
             </h2>
 
-            <p style={{ fontSize: '15px', color: '#0f2342', lineHeight: '1.6', marginBottom: '14px' }}>
-              You have proudly secured your place among the<br />
-              <strong style={{ color: '#b87e10' }}>HMHProo Top 10 Official Leaders! 🏆</strong>
+            <p style={{ fontSize: '15px', color: '#0f2342', lineHeight: '1.6', marginBottom: '16px' }}>
+              <strong style={{ color: '#b87e10' }}>
+                HMHProo Top {top10ChampionInfo?.rank || 10} Official Leaders! 🏆
+              </strong>
             </p>
+
+            {(() => {
+              const champName = top10ChampionInfo?.name || profile?.name || ''
+              const champPic = top10ChampionInfo?.profilePicture || profile?.profilePicture || ''
+              const showPic = typeof champPic === 'string' && (champPic.startsWith('http') || champPic.startsWith('data:image'))
+              const initial = (champName || 'U').trim().charAt(0).toUpperCase()
+              return (
+                <div style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '10px',
+                  marginBottom: '18px'
+                }}>
+                  <div style={{
+                    width: '78px',
+                    height: '78px',
+                    borderRadius: '50%',
+                    overflow: 'hidden',
+                    border: '3px solid #e5a91a',
+                    background: '#dbeafe',
+                    display: 'grid',
+                    placeItems: 'center',
+                    boxShadow: '0 8px 20px rgba(184, 126, 16, 0.25)'
+                  }}>
+                    {showPic ? (
+                      <img
+                        src={champPic}
+                        alt={champName || 'Leader'}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                      />
+                    ) : (
+                      <span style={{ fontSize: '28px', fontWeight: 800, color: '#1e40af' }}>{initial}</span>
+                    )}
+                  </div>
+                  <div style={{
+                    fontSize: '16px',
+                    fontWeight: 800,
+                    color: '#0f2342',
+                    textAlign: 'center',
+                    lineHeight: 1.3
+                  }}>
+                    {champName || 'Official Leader'}
+                  </div>
+                </div>
+              )
+            })()}
 
             <p style={{ fontSize: '14px', color: '#4c6484', lineHeight: '1.6', marginBottom: '16px' }}>
               Your dedication consistency and outstanding performance make you a valued part of our community.
             </p>
-
-            <div style={{
-              background: '#fef9e7',
-              border: '1px solid #e5be53',
-              borderRadius: '10px',
-              padding: '12px 14px',
-              marginBottom: '16px',
-              color: '#92400e',
-              fontWeight: '700',
-              fontSize: '14.5px'
-            }}>
-              Keep leading. Keep inspiring. Keep growing! ✨
-            </div>
 
             <div style={{ fontSize: '13px', color: '#1e40af', fontWeight: '600', marginBottom: '20px', letterSpacing: '0.03em' }}>
               HMHProo | Official Leader Recognition 💎

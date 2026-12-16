@@ -1,4 +1,5 @@
 import SystemSettings from '@/models/SystemSettings';
+import User from '@/models/User';
 
 /**
  * Matches two phone numbers either exactly or by their trailing 10 digits.
@@ -9,6 +10,10 @@ export function isPhoneMatch(phoneA, phoneB) {
   const cleanA = String(phoneA).replace(/[^0-9]/g, '');
   const cleanB = String(phoneB).replace(/[^0-9]/g, '');
   return cleanA.length >= 10 && cleanB.length >= 10 && cleanA.slice(-10) === cleanB.slice(-10);
+}
+
+function isHttpProfilePicture(value) {
+  return typeof value === 'string' && /^https?:\/\//i.test(value) && value.length < 2000;
 }
 
 /**
@@ -31,9 +36,39 @@ export async function getUnseenTop10Entry(phone) {
     return null;
   }
 
+  let name = entry.name || '';
+  let profilePicture = isHttpProfilePicture(entry.profilePicture) ? entry.profilePicture : '';
+
+  // Enrich from live user profile when stored winner data is incomplete
+  if (!name || !profilePicture) {
+    try {
+      const clean = String(phone).replace(/[^0-9]/g, '').slice(-10);
+      const matched = await User.findOne({
+        $or: [
+          { phone },
+          { phone: entry.phone },
+          ...(clean.length >= 10 ? [{ phone: { $regex: `${clean}$` } }] : [])
+        ]
+      })
+        .select('name profilePicture')
+        .lean();
+
+      if (matched) {
+        if (!name) name = matched.name || '';
+        if (!profilePicture && isHttpProfilePicture(matched.profilePicture)) {
+          profilePicture = matched.profilePicture;
+        }
+      }
+    } catch (err) {
+      console.warn('Failed to enrich top10 popup profile:', err.message);
+    }
+  }
+
   return {
     cycleEndedAt,
-    rank: entry.rank || null
+    rank: entry.rank || null,
+    name,
+    profilePicture
   };
 }
 
