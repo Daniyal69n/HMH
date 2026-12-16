@@ -30,29 +30,34 @@ export async function POST(request) {
   try {
     await connectDB();
     const body = await request.json();
+    const fromAdmin = body.fromAdmin === true;
 
     const userPhone = String(body.userPhone || '').trim();
     const userId = String(body.userId || '').trim();
 
-    if (!userPhone && !userId) {
-      return Response.json({ message: 'Login required to submit a review' }, { status: 401 });
-    }
-
     let user = null;
-    if (userId && userId.match(/^[0-9a-fA-F]{24}$/)) {
-      user = await User.findById(userId).select('name phone profilePicture').lean();
-    }
-    if (!user && userPhone) {
-      user = await User.findOne({ phone: userPhone }).select('name phone profilePicture').lean();
-    }
-    if (!user) {
-      return Response.json({ message: 'Login required to submit a review' }, { status: 401 });
+    if (!fromAdmin) {
+      if (!userPhone && !userId) {
+        return Response.json({ message: 'Login required to submit a review' }, { status: 401 });
+      }
+
+      if (userId && userId.match(/^[0-9a-fA-F]{24}$/)) {
+        user = await User.findById(userId).select('name phone profilePicture').lean();
+      }
+      if (!user && userPhone) {
+        user = await User.findOne({ phone: userPhone }).select('name phone profilePicture').lean();
+      }
+      if (!user) {
+        return Response.json({ message: 'Login required to submit a review' }, { status: 401 });
+      }
     }
 
-    const name = String(body.name || user.name || '').trim();
+    const name = String(body.name || user?.name || '').trim();
     const text = String(body.text || '').trim();
     const rating = Math.min(5, Math.max(1, Number(body.rating) || 5));
-    const profilePicture = String(body.profilePicture || user.profilePicture || '').trim();
+    const profilePicture = String(body.profilePicture || user?.profilePicture || '').trim();
+    const isVerified = fromAdmin ? body.isVerified !== false : true;
+    const isVisible = fromAdmin ? body.isVisible !== false : true;
 
     if (!name) {
       return Response.json({ message: 'Name is required' }, { status: 400 });
@@ -64,16 +69,27 @@ export async function POST(request) {
       return Response.json({ message: 'Review is too long (max 1000 characters)' }, { status: 400 });
     }
 
+    let createdAt = new Date();
+    if (body.date && body.time) {
+      const parsed = new Date(`${body.date}T${body.time}:00+05:00`);
+      if (!Number.isNaN(parsed.getTime())) createdAt = parsed;
+    }
+
     const review = await Review.create({
       name,
       text,
       rating,
       profilePicture,
-      userPhone: user.phone || userPhone,
-      userId: String(user._id || userId),
-      isVerified: true,
-      isVisible: true
+      userPhone: user?.phone || userPhone || '',
+      userId: user?._id ? String(user._id) : userId || '',
+      isVerified,
+      isVisible
     });
+
+    if (body.date && body.time) {
+      review.createdAt = createdAt;
+      await review.save({ timestamps: false });
+    }
 
     return Response.json({ success: true, review }, { status: 201 });
   } catch (error) {
@@ -102,6 +118,21 @@ export async function PUT(request) {
     if (updates.isVerified != null) allowed.isVerified = Boolean(updates.isVerified);
     if (updates.isVisible != null) allowed.isVisible = Boolean(updates.isVisible);
 
+    if (updates.createdAt != null || (updates.date && updates.time)) {
+      let nextDate = null;
+      if (updates.date && updates.time) {
+        // Treat admin-entered Pakistan local date+time as Asia/Karachi wall time
+        const isoGuess = `${updates.date}T${updates.time}:00+05:00`;
+        nextDate = new Date(isoGuess);
+      } else if (updates.createdAt) {
+        nextDate = new Date(updates.createdAt);
+      }
+      if (!nextDate || Number.isNaN(nextDate.getTime())) {
+        return Response.json({ message: 'Invalid date/time' }, { status: 400 });
+      }
+      allowed.createdAt = nextDate;
+    }
+
     if (allowed.name === '') {
       return Response.json({ message: 'Name cannot be empty' }, { status: 400 });
     }
@@ -109,9 +140,15 @@ export async function PUT(request) {
       return Response.json({ message: 'Please write a longer review' }, { status: 400 });
     }
 
-    const review = await Review.findByIdAndUpdate(id, allowed, { new: true });
+    const review = await Review.findByIdAndUpdate(id, allowed, { new: true, timestamps: false });
     if (!review) {
       return Response.json({ message: 'Review not found' }, { status: 404 });
+    }
+
+    // Ensure createdAt sticks even with timestamps schema
+    if (allowed.createdAt) {
+      review.createdAt = allowed.createdAt;
+      await review.save({ timestamps: false });
     }
 
     return Response.json({ success: true, review });

@@ -371,7 +371,29 @@ export default function AdminDashboard() {
     }
   }
 
+  const getPakistanDateParts = (value) => {
+    try {
+      const d = value ? new Date(value) : new Date()
+      const date = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(d)
+      const time = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Karachi',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(d)
+      return { date, time }
+    } catch {
+      return { date: '', time: '' }
+    }
+  }
+
   const openEditReview = (review) => {
+    const parts = getPakistanDateParts(review.createdAt)
     setEditingReview({
       _id: review._id,
       name: review.name || '',
@@ -379,45 +401,86 @@ export default function AdminDashboard() {
       rating: review.rating || 5,
       isVerified: review.isVerified !== false,
       isVisible: review.isVisible !== false,
-      profilePicture: review.profilePicture || ''
+      profilePicture: review.profilePicture || '',
+      date: parts.date,
+      time: parts.time
+    })
+  }
+
+  const openAddReview = () => {
+    const parts = getPakistanDateParts(new Date())
+    setEditingReview({
+      _id: null,
+      name: '',
+      text: '',
+      rating: 5,
+      isVerified: true,
+      isVisible: true,
+      profilePicture: '',
+      date: parts.date,
+      time: parts.time,
+      isNew: true
     })
   }
 
   const saveEditedReview = async () => {
-    if (!editingReview?._id) return
+    if (!editingReview) return
     if (!editingReview.name?.trim() || !editingReview.text?.trim()) {
       showError('Name and review text are required')
+      return
+    }
+    if (!editingReview.date || !editingReview.time) {
+      showError('Date and time are required')
       return
     }
 
     setReviewSaving(true)
     try {
-      const res = await fetch('/api/reviews', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          id: editingReview._id,
-          name: editingReview.name.trim(),
-          text: editingReview.text.trim(),
-          rating: Number(editingReview.rating) || 5,
-          isVerified: editingReview.isVerified !== false,
-          isVisible: editingReview.isVisible !== false,
-          profilePicture: editingReview.profilePicture || ''
+      const payload = {
+        name: editingReview.name.trim(),
+        text: editingReview.text.trim(),
+        rating: Number(editingReview.rating) || 5,
+        isVerified: editingReview.isVerified !== false,
+        isVisible: editingReview.isVisible !== false,
+        profilePicture: editingReview.profilePicture || '',
+        date: editingReview.date,
+        time: editingReview.time
+      }
+
+      let res
+      if (editingReview.isNew || !editingReview._id) {
+        res = await fetch('/api/reviews', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...payload, fromAdmin: true })
         })
-      })
+      } else {
+        res = await fetch('/api/reviews', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: editingReview._id, ...payload })
+        })
+      }
+
       const data = await res.json().catch(() => ({}))
       if (!res.ok) {
-        showError(data.message || 'Failed to update review')
+        showError(data.message || 'Failed to save review')
         return
       }
-      setAdminReviews((prev) =>
-        prev.map((item) => (item._id === editingReview._id ? data.review : item))
-      )
+
+      if (editingReview.isNew || !editingReview._id) {
+        setAdminReviews((prev) => [data.review, ...prev])
+        showSuccess('Review added')
+      } else {
+        setAdminReviews((prev) =>
+          prev.map((item) => (item._id === editingReview._id ? data.review : item))
+        )
+        showSuccess('Review updated')
+      }
       setEditingReview(null)
-      showSuccess('Review updated')
     } catch (error) {
-      console.warn('Review update failed:', error)
-      showError('Failed to update review')
+      console.warn('Review save failed:', error)
+      showError('Failed to save review')
     } finally {
       setReviewSaving(false)
     }
@@ -5274,8 +5337,15 @@ export default function AdminDashboard() {
 
       {activeTab === 'reviews' && (
         <div className={styles.earningsPage} style={{ maxWidth: 820 }}>
-          <h1 className={styles.pageTitle}>Reviews</h1>
-          <p className={styles.pageSub}>View, edit, or delete member feedback shown on landing, register, and dashboard</p>
+          <div className={styles.pageHeadRow}>
+            <div>
+              <h1 className={styles.pageTitle}>Reviews</h1>
+              <p className={styles.pageSub}>View, edit date/time, update text, add, or delete member reviews</p>
+            </div>
+            <button type="button" className={`${styles.btn} ${styles.btnGold}`} onClick={openAddReview}>
+              Add Review
+            </button>
+          </div>
 
           {reviewsLoading ? (
             <p style={{ color: 'var(--muted)', textAlign: 'center' }}>Loading reviews...</p>
@@ -5365,7 +5435,7 @@ export default function AdminDashboard() {
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className={styles.planRowHead}>
-                  <span className={styles.planName}>Edit review</span>
+                  <span className={styles.planName}>{editingReview.isNew ? 'Add review' : 'Edit review'}</span>
                   <button type="button" className={`${styles.btn} ${styles.btnOutline}`} onClick={() => setEditingReview(null)}>
                     Close
                   </button>
@@ -5391,6 +5461,25 @@ export default function AdminDashboard() {
                   />
                 </div>
 
+                <div className={styles.planFields} style={{ marginBottom: 12 }}>
+                  <div className={styles.field}>
+                    <label>Date</label>
+                    <input
+                      type="date"
+                      value={editingReview.date || ''}
+                      onChange={(e) => setEditingReview((prev) => ({ ...prev, date: e.target.value }))}
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>Time</label>
+                    <input
+                      type="time"
+                      value={editingReview.time || ''}
+                      onChange={(e) => setEditingReview((prev) => ({ ...prev, time: e.target.value }))}
+                    />
+                  </div>
+                </div>
+
                 <div className={styles.field}>
                   <label>Review text</label>
                   <textarea
@@ -5406,7 +5495,8 @@ export default function AdminDashboard() {
                       background: 'var(--panel-2)',
                       color: 'var(--text)',
                       fontFamily: 'inherit',
-                      fontSize: 14
+                      fontSize: 14,
+                      fontWeight: 700
                     }}
                   />
                 </div>
@@ -5448,14 +5538,16 @@ export default function AdminDashboard() {
                   >
                     {reviewSaving ? 'Saving...' : 'Save Changes'}
                   </button>
-                  <button
-                    type="button"
-                    className={`${styles.btn} ${styles.btnOutline}`}
-                    style={{ color: 'var(--red)', borderColor: 'rgba(220,38,38,0.35)' }}
-                    onClick={() => deleteAdminReview(editingReview._id)}
-                  >
-                    Delete
-                  </button>
+                  {!editingReview.isNew && editingReview._id && (
+                    <button
+                      type="button"
+                      className={`${styles.btn} ${styles.btnOutline}`}
+                      style={{ color: 'var(--red)', borderColor: 'rgba(220,38,38,0.35)' }}
+                      onClick={() => deleteAdminReview(editingReview._id)}
+                    >
+                      Delete
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
