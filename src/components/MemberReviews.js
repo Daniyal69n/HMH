@@ -96,7 +96,7 @@ function ReviewCard({ review }) {
   )
 }
 
-export default function MemberReviews({ compact = false }) {
+export default function MemberReviews({ compact = false, allowWrite = false }) {
   const [reviews, setReviews] = useState([])
   const [open, setOpen] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -109,6 +109,7 @@ export default function MemberReviews({ compact = false }) {
   })
 
   const storedUser = useMemo(() => getStoredUser(), [open])
+  const canWrite = allowWrite && Boolean(storedUser?.phone || storedUser?._id)
 
   const loadReviews = async () => {
     try {
@@ -126,15 +127,16 @@ export default function MemberReviews({ compact = false }) {
   }, [])
 
   useEffect(() => {
-    if (!open) return
+    if (!open || !canWrite) return
     const user = getStoredUser()
-    setForm((prev) => ({
-      ...prev,
-      name: prev.name || user?.name || '',
-      profilePicture: prev.profilePicture || user?.profilePicture || ''
-    }))
+    setForm({
+      name: user?.name || '',
+      text: '',
+      rating: 5,
+      profilePicture: user?.profilePicture || ''
+    })
     setError('')
-  }, [open])
+  }, [open, canWrite])
 
   useEffect(() => {
     if (!open) return undefined
@@ -154,7 +156,18 @@ export default function MemberReviews({ compact = false }) {
     e.preventDefault()
     setError('')
 
-    const name = form.name.trim()
+    if (!canWrite) {
+      setError('Please log in to submit a review')
+      return
+    }
+
+    const user = getStoredUser()
+    if (!user?.phone && !user?._id) {
+      setError('Please log in to submit a review')
+      return
+    }
+
+    const name = (form.name.trim() || user?.name || '').trim()
     const text = form.text.trim()
     if (!name) {
       setError('Please enter your name')
@@ -167,7 +180,6 @@ export default function MemberReviews({ compact = false }) {
 
     setSubmitting(true)
     try {
-      const user = getStoredUser()
       const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -178,7 +190,7 @@ export default function MemberReviews({ compact = false }) {
           profilePicture: form.profilePicture || user?.profilePicture || '',
           userPhone: user?.phone || '',
           userId: user?._id || '',
-          isVerified: Boolean(user)
+          isVerified: true
         })
       })
       const data = await res.json().catch(() => ({}))
@@ -206,13 +218,19 @@ export default function MemberReviews({ compact = false }) {
     <section className={`${styles.section} ${compact ? styles.compact : ''}`}>
       <div className={styles.head}>
         <h2 className={styles.title}>Member Reviews</h2>
-        <button type="button" className={styles.writeBtn} onClick={() => setOpen(true)}>
-          Write review
-        </button>
+        {canWrite && (
+          <button type="button" className={styles.writeBtn} onClick={() => setOpen(true)}>
+            Write review
+          </button>
+        )}
       </div>
 
       {reviews.length === 0 ? (
-        <p className={styles.empty}>No reviews yet. Be the first to share your experience.</p>
+        <p className={styles.empty}>
+          {canWrite
+            ? 'No reviews yet. Be the first to share your experience.'
+            : 'No reviews yet.'}
+        </p>
       ) : (
         <div className={styles.list}>
           {reviews.map((review) => (
@@ -221,7 +239,7 @@ export default function MemberReviews({ compact = false }) {
         </div>
       )}
 
-      {open && (
+      {open && canWrite && (
         <div className={styles.overlay} onClick={() => setOpen(false)} role="dialog" aria-modal="true">
           <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
             <div className={styles.modalHead}>

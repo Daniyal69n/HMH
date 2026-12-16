@@ -1,5 +1,6 @@
 import { connectDB } from '@/lib/mongodb';
 import Review from '@/models/Review';
+import User from '@/models/User';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,13 +31,28 @@ export async function POST(request) {
     await connectDB();
     const body = await request.json();
 
-    const name = String(body.name || '').trim();
-    const text = String(body.text || '').trim();
-    const rating = Math.min(5, Math.max(1, Number(body.rating) || 5));
-    const profilePicture = String(body.profilePicture || '').trim();
     const userPhone = String(body.userPhone || '').trim();
     const userId = String(body.userId || '').trim();
-    const isVerified = body.isVerified !== false;
+
+    if (!userPhone && !userId) {
+      return Response.json({ message: 'Login required to submit a review' }, { status: 401 });
+    }
+
+    let user = null;
+    if (userId && userId.match(/^[0-9a-fA-F]{24}$/)) {
+      user = await User.findById(userId).select('name phone profilePicture').lean();
+    }
+    if (!user && userPhone) {
+      user = await User.findOne({ phone: userPhone }).select('name phone profilePicture').lean();
+    }
+    if (!user) {
+      return Response.json({ message: 'Login required to submit a review' }, { status: 401 });
+    }
+
+    const name = String(body.name || user.name || '').trim();
+    const text = String(body.text || '').trim();
+    const rating = Math.min(5, Math.max(1, Number(body.rating) || 5));
+    const profilePicture = String(body.profilePicture || user.profilePicture || '').trim();
 
     if (!name) {
       return Response.json({ message: 'Name is required' }, { status: 400 });
@@ -53,9 +69,9 @@ export async function POST(request) {
       text,
       rating,
       profilePicture,
-      userPhone,
-      userId,
-      isVerified,
+      userPhone: user.phone || userPhone,
+      userId: String(user._id || userId),
+      isVerified: true,
       isVisible: true
     });
 

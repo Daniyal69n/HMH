@@ -2565,7 +2565,7 @@ export default function Page() {
             </div>
 
             <PayoutsCarousel compact />
-            <MemberReviews compact />
+            <MemberReviews compact allowWrite />
           </section>
 
           {/* WITHDRAW */}
