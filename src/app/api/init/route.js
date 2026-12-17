@@ -36,13 +36,24 @@ export async function GET() {
     if (bulkOps.length > 0) {
       await User.bulkWrite(bulkOps);
     }
+
+    // Keep shortId counter in sync so new registrations don't collide
+    const finalCount = allUsers.length;
+    const nextFloor = Math.max(999, 999 + finalCount); // last assigned = HMH(1000+n-1) => seq floor = 999+n
+    const Counter = (await import('@/models/Counter')).default;
+    await Counter.findOneAndUpdate(
+      { _id: 'shortId' },
+      { $set: { seq: nextFloor } },
+      { upsert: true }
+    );
     
     console.log(`Migrated ${migratedCount} users to sequential shortId starting from HMH1000`);
     
     return Response.json({ 
       message: 'Database initialized successfully',
       usersUpdated: result.modifiedCount,
-      usersMigrated: migratedCount
+      usersMigrated: migratedCount,
+      shortIdCounter: nextFloor
     });
   } catch (error) {
     console.error('Database initialization error:', error);

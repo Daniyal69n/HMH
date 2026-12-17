@@ -112,14 +112,11 @@ export async function POST(request) {
       });
     }
 
-    const userShortId = await getNextShortId();
-
-    const user = new User({
+    const baseUserData = {
       name,
       email,
       phone,
       password,
-      shortId: userShortId,
       referralCode: referralCode ? referralCode.trim() : null,
       referredBy: referrer ? referrer.phone : null,
       referralLevel: referrer ? 'A' : null,
@@ -131,9 +128,39 @@ export async function POST(request) {
       withdrawHistory: [],
       couponHistory: [],
       teamMembers: []
-    });
+    };
 
-    await user.save();
+    // Retry on rare shortId collisions (E11000 duplicate key)
+    let user = null;
+    let lastError = null;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      try {
+        const userShortId = await getNextShortId();
+        user = new User({ ...baseUserData, shortId: userShortId });
+        await user.save();
+        lastError = null;
+        break;
+      } catch (saveErr) {
+        lastError = saveErr;
+        const isShortIdDup =
+          saveErr?.code === 11000 &&
+          (String(saveErr?.message || '').includes('shortId') ||
+            Boolean(saveErr?.keyPattern?.shortId));
+        if (isShortIdDup) {
+          console.warn(`[register] shortId collision on attempt ${attempt + 1}, retrying...`);
+          continue;
+        }
+        throw saveErr;
+      }
+    }
+
+    if (!user) {
+      console.error('Registration failed after shortId retries:', lastError);
+      return NextResponse.json(
+        { error: 'Could not create account ID. Please try again.' },
+        { status: 500 }
+      );
+    }
 
     // Fast atomic update to add user to referrer's team
     if (referrer) {
@@ -161,8 +188,16 @@ export async function POST(request) {
 
   } catch (error) {
     console.error('Registration error:', error);
+    const isShortIdDup =
+      error?.code === 11000 &&
+      (String(error?.message || '').includes('shortId') ||
+        Boolean(error?.keyPattern?.shortId));
     return NextResponse.json(
-      { error: error.message || 'Internal server error' },
+      {
+        error: isShortIdDup
+          ? 'Could not create account ID. Please try again.'
+          : (error.message || 'Internal server error')
+      },
       { status: 500 }
     );
   }
